@@ -1,0 +1,12 @@
+# publica somente os arquivos usados pelo site
+*
+!.gitignore
+!index.html
+!assets/
+!assets/icone.png
+!assets/logo-transparente.webp
+!assets/nome.webp
+!assets/simbolo.webp
+!assets/projeto-cuidado.webp
+!assets/projeto-mestre.webp
+!assets/projeto-morada.webp
