@@ -186,6 +186,40 @@ h1 .grad,h2 .grad{background-image:linear-gradient(95deg,var(--cyan),var(--blue)
 @media(max-width:860px){#music{width:44px;padding:0;justify-content:center}#music span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @keyframes eq{to{height:14px}}
 @media(prefers-reduced-motion:reduce){#music b{animation:none!important;height:10px}}
+
+/* mascote e assistente */
+html{overflow-x:clip}
+#mascot-layer{position:absolute;top:0;left:0;width:0;height:0;z-index:24}
+#mascot{position:absolute;top:0;left:0;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none;pointer-events:none;will-change:transform}
+#mascot:active{cursor:grabbing}
+#mascot::after{content:"";position:absolute;left:28%;right:28%;top:28%;bottom:0;pointer-events:auto}
+#mascot span{display:block;width:100%;height:100%;background-repeat:no-repeat;filter:drop-shadow(0 4px 10px #00e5ff55);pointer-events:none}
+#mascot-say{position:absolute;top:0;left:0;width:max-content;max-width:220px;padding:9px 14px;border-radius:14px;border:1px solid var(--cyan);background:#0b1826f2;font-size:.82rem;line-height:1.4;pointer-events:none}
+#mascot-say[hidden],#mascot-layer[hidden]{display:none}
+#mascot-spark{position:absolute;width:90px;height:26px;margin:-13px 0 0 -45px;border-radius:50%;background:radial-gradient(closest-side,#7ff4ffcc,#00e5ff33 55%,transparent);opacity:0;pointer-events:none}
+#mascot-spark.on{animation:spark .55s ease-out}
+@keyframes spark{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.4)}}
+#chat-open{position:fixed;right:18px;bottom:18px;z-index:26;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 12px;border-radius:99px;border:1px solid var(--cyan);background:#0b1826f2;color:var(--txt);font:600 .86rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px #00bfff40}
+#chat-open img{width:34px;height:auto}
+#chat{position:fixed;right:18px;bottom:78px;z-index:27;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100dvh - 170px));padding:0;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:18px;background:#0b121e;box-shadow:0 24px 60px #000a;overflow:hidden}
+#chat[hidden]{display:none}
+.chat-head{position:static;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#0f1a2b;border-bottom:1px solid var(--line)}
+.chat-head strong{display:block;font-family:Sora,sans-serif}.chat-head small{color:var(--cyan);font-size:.72rem}
+.chat-head button{background:none;border:0;color:var(--txt);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px}
+#chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+#chat-log p{max-width:86%;padding:10px 14px;border-radius:14px;font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+#chat-log .bot{align-self:flex-start;background:#152238;color:var(--txt)}
+#chat-log .user{align-self:flex-end;background:linear-gradient(95deg,var(--cyan),var(--blue));color:#03101a;font-weight:500}
+.chat-actions,#chat-chips{display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0}
+#chat-chips{padding:0 14px 10px}
+.chat-actions button,#chat-chips button{padding:7px 12px;border-radius:99px;border:1px solid #00e5ff66;background:transparent;color:var(--txt);font:500 .76rem Inter,system-ui,sans-serif;cursor:pointer}
+.chat-actions button:hover,#chat-chips button:hover{background:#00e5ff1f}
+#chat #chat-form{display:flex;gap:8px;padding:10px 14px;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+#chat-input{flex:1;min-width:0;padding:10px 12px}
+#chat-form button{padding:0 16px;border:0;border-radius:10px;background:var(--cyan);color:#03101a;font:700 .85rem Inter,system-ui,sans-serif;cursor:pointer}
+.chat-foot{display:flex;justify-content:space-between;gap:8px;padding:0 14px 10px;font-size:.68rem;color:var(--muted)}
+.chat-foot button{background:none;border:0;color:var(--cyan);font:inherit;cursor:pointer;text-decoration:underline}
+@media(max-width:700px){#chat{right:12px;left:12px;width:auto;height:min(520px,calc(100dvh - 200px))}#chat-open span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#chat-open{width:52px;height:52px;padding:0;justify-content:center}}
 </style>
 </head>
 <body>
@@ -318,11 +352,17 @@ h1 .grad,h2 .grad{background-image:linear-gradient(95deg,var(--cyan),var(--blue)
 
 <button id="music" type="button" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Ativar música</span></button>
 
-<div class="zen off" id="zen">
-  <div id="bubble" hidden><h3>Olá, sou o ZEN.</h3><p>Conheça nossas soluções ou prepare seu briefing para começar.</p><a class="btn" href="#contato">Iniciar projeto</a></div>
-  <button id="zenbtn" aria-label="Abrir assistente ZEN" aria-expanded="false" aria-controls="bubble"><img src="assets/simbolo.webp" alt=""></button>
-</div>
+<button id="chat-open" type="button" aria-expanded="false" aria-controls="chat"><img src="assets/simbolo.webp" alt="" width="42" height="24"><span>Falar com o ZEN</span></button>
+<section id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+  <header class="chat-head"><div><strong id="chat-title">ZEN</strong><small>Assistente virtual automático</small></div><button id="chat-close" type="button" aria-label="Fechar assistente">×</button></header>
+  <div id="chat-log" role="log" aria-live="polite"></div>
+  <div id="chat-chips"><button type="button">Quais são as soluções?</button><button type="button">Ver portfólio</button><button type="button">Quanto custa?</button><button type="button">Como funciona?</button></div>
+  <form id="chat-form"><input id="chat-input" aria-label="Sua pergunta" placeholder="Escreva sua pergunta" maxlength="200" autocomplete="off"><button type="submit">Enviar</button></form>
+  <div class="chat-foot"><span>Respostas automáticas. Nada é enviado.</span><button id="chat-mascot" type="button">Esconder mascote</button></div>
+</section>
 
 <script src="app.js"></script>
+<script src="mascot.js"></script>
+<script src="assistant.js"></script>
 </body>
 </html>

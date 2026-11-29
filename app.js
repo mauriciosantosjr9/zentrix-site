@@ -4,11 +4,6 @@ $("ano").textContent = new Date().getFullYear();
 function setOpen(button, panelOpen) { button.setAttribute("aria-expanded", panelOpen); }
 $("menu").onclick = () => setOpen($("menu"), $("links").classList.toggle("open"));
 $("links").onclick = e => { if (e.target.closest("a")) { $("links").classList.remove("open"); setOpen($("menu"), false); } };
-$("zenbtn").onclick = () => { $("bubble").hidden = !$("bubble").hidden; setOpen($("zenbtn"), !$("bubble").hidden); };
-$("bubble").onclick = e => { if (e.target.closest("a")) { $("bubble").hidden = true; setOpen($("zenbtn"), false); } };
-// o botão ZEN só aparece depois do topo, para não cobrir os botões principais
-const onScroll = () => $("zen").classList.toggle("off", scrollY < 500);
-addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
 // campos obrigatórios não aceitam somente espaços
 const required = [...$("brief").querySelectorAll("[required]")];
@@ -170,9 +165,8 @@ if (!calm) {
   });
 })();
 
-// a tecla Esc fecha o menu e o assistente
+// a tecla Esc fecha o menu
 addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   if ($("links").classList.contains("open")) { $("links").classList.remove("open"); setOpen($("menu"), false); $("menu").focus(); }
-  if (!$("bubble").hidden) { $("bubble").hidden = true; setOpen($("zenbtn"), false); $("zenbtn").focus(); }
 });
