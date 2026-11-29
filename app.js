@@ -1,0 +1,178 @@
+const $ = id => document.getElementById(id);
+$("ano").textContent = new Date().getFullYear();
+
+function setOpen(button, panelOpen) { button.setAttribute("aria-expanded", panelOpen); }
+$("menu").onclick = () => setOpen($("menu"), $("links").classList.toggle("open"));
+$("links").onclick = e => { if (e.target.closest("a")) { $("links").classList.remove("open"); setOpen($("menu"), false); } };
+$("zenbtn").onclick = () => { $("bubble").hidden = !$("bubble").hidden; setOpen($("zenbtn"), !$("bubble").hidden); };
+$("bubble").onclick = e => { if (e.target.closest("a")) { $("bubble").hidden = true; setOpen($("zenbtn"), false); } };
+// o botão ZEN só aparece depois do topo, para não cobrir os botões principais
+const onScroll = () => $("zen").classList.toggle("off", scrollY < 500);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// campos obrigatórios não aceitam somente espaços
+const required = [...$("brief").querySelectorAll("[required]")];
+required.forEach(field => field.addEventListener("input", () => field.setCustomValidity("")));
+
+$("brief").addEventListener("submit", e => {
+  e.preventDefault();
+  required.forEach(field => field.setCustomValidity(field.value.trim() ? "" : "Preencha este campo."));
+  if (!e.target.reportValidity()) return;
+  const d = new FormData(e.target);
+  $("result").value = `Olá, Zentrix!\nNome: ${d.get("nome")}\nEmpresa: ${d.get("empresa")}\nSolução: ${d.get("solucao")}\nProjeto: ${d.get("projeto")}${d.get("projeto_referencia") ? "\nReferência: " + d.get("projeto_referencia") : ""}`;
+  $("result").hidden = $("copy").hidden = false;
+  $("status").textContent = "Briefing preparado. Copie para enviar pelo seu canal de contato.";
+});
+$("copy").onclick = async () => {
+  let copied = false;
+  try { await navigator.clipboard.writeText($("result").value); copied = true; }
+  catch {
+    $("result").focus(); $("result").select();
+    try { copied = document.execCommand("copy"); } catch {}
+  }
+  $("status").textContent = copied ? "Briefing copiado." : "Selecione e copie o texto manualmente.";
+};
+// leva o projeto escolhido no portfólio para o formulário
+document.querySelectorAll("[data-zp-project]").forEach(a => a.addEventListener("click", () => {
+  $("brief").elements.projeto_referencia.value = a.dataset.zpProject;
+}));
+// entrada suave das seções
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const reveal = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add("in"); reveal.unobserve(x.target); }
+  }), { threshold: .08 });
+  document.querySelectorAll(".head,.card,.zp-card,.flow li,.steps li,details,#brief").forEach(el => { el.classList.add("reveal"); reveal.observe(el); });
+  // destaca no menu a seção visível
+  const spy = new IntersectionObserver(list => list.forEach(x => {
+    const a = document.querySelector(`#links a:not(.btn)[href="#${x.target.id}"]`);
+    if (a) x.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("section[id]").forEach(s => spy.observe(s));
+}
+// barra de progresso de leitura
+const progress = () => $("progress").style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+addEventListener("scroll", progress, { passive: true }); progress();
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!calm) {
+  // luz que acompanha o mouse nos cartões
+  document.querySelectorAll(".card,.zp-card,.flow li,#brief").forEach(el => {
+    el.classList.add("glow");
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--x", e.clientX - r.left + "px");
+      el.style.setProperty("--y", e.clientY - r.top + "px");
+    });
+  });
+
+  // rede de partículas conectadas no topo
+  const canvas = $("net"), ctx = canvas.getContext("2d"), hero = canvas.parentElement;
+  let w, h, dots = [], frame = 0, visible = true, mouse = null;
+  const size = () => {
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    w = hero.clientWidth; h = hero.clientHeight;
+    canvas.width = w * ratio; canvas.height = h * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    dots = Array.from({ length: Math.min(80, Math.round(w * h / 14000)) }, () => ({
+      x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 }));
+  };
+  const line = (a, b, max, alpha) => {
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d >= max) return;
+    ctx.strokeStyle = `rgba(0,229,255,${(1 - d / max) * alpha})`;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, w, h);
+    dots.forEach((p, i) => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.fillStyle = "rgba(0,229,255,.55)";
+      ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
+      for (let j = i + 1; j < dots.length; j++) line(p, dots[j], 120, .2);
+      if (mouse) line(p, mouse, 170, .55);
+    });
+    frame = visible ? requestAnimationFrame(draw) : 0;
+  };
+  size(); draw();
+  new ResizeObserver(size).observe(hero);
+  // pausa fora da tela para poupar bateria
+  if ("IntersectionObserver" in window) new IntersectionObserver(([x]) => {
+    visible = x.isIntersecting;
+    if (visible && !frame) draw();
+  }).observe(hero);
+
+  // o "Z" inclina conforme o mouse
+  hero.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const r = hero.getBoundingClientRect();
+    mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+    $("stage").style.transform = `perspective(900px) rotateY(${(mouse.x / r.width - .5) * 16}deg) rotateX(${(.5 - mouse.y / r.height) * 12}deg)`;
+  });
+  hero.addEventListener("pointerleave", () => { mouse = null; $("stage").style.transform = ""; });
+}
+// trilha ambiente original, sintetizada no navegador (sem gravações de terceiros)
+(() => {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  const button = $("music");
+  if (!Audio) { button.hidden = true; return; }
+  const chords = [[57, 60, 64, 71], [53, 57, 60, 64], [48, 55, 64, 71], [55, 59, 62, 69]];
+  const beat = 0.375, bar = beat * 16;
+  let ctx, master, echo, timer, next = 0, step = 0, on = false;
+  const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+
+  function note(n, start, length, volume, type, attack, delayed) {
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = type; osc.frequency.value = hz(n);
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(volume, start + attack);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+    osc.connect(gain); gain.connect(master);
+    if (delayed) gain.connect(echo);
+    osc.start(start); osc.stop(start + length + 0.05);
+  }
+  function schedule() {
+    while (next < ctx.currentTime + 1) {
+      const chord = chords[step % chords.length];
+      chord.forEach(n => note(n, next, bar + 1.5, 0.07, "triangle", 1.8));
+      note(chord[0] - 12, next, bar, 0.14, "sine", 0.4);
+      [0, 2, 1, 3, 2, 1, 3, 0].forEach((k, i) => note(chord[k] + 12, next + i * beat * 2, 0.9, 0.05, "sine", 0.02, true));
+      next += bar; step++;
+    }
+  }
+  function setup() {
+    ctx = new Audio();
+    master = ctx.createGain(); master.gain.value = 0;
+    const filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 2200;
+    master.connect(filter); filter.connect(ctx.destination);
+    echo = ctx.createDelay(2); echo.delayTime.value = beat * 1.5;
+    const feedback = ctx.createGain(); feedback.gain.value = 0.35;
+    echo.connect(feedback); feedback.connect(echo); echo.connect(master);
+    next = ctx.currentTime + 0.1;
+  }
+  button.addEventListener("click", async () => {
+    on = !on;
+    button.setAttribute("aria-pressed", on);
+    button.querySelector("span").textContent = on ? "Pausar música" : "Ativar música";
+    if (!ctx) setup();
+    clearInterval(timer);
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    if (on) {
+      await ctx.resume();
+      master.gain.setTargetAtTime(0.6, ctx.currentTime, 0.4);
+      schedule(); timer = setInterval(schedule, 250);
+    } else {
+      master.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
+      setTimeout(() => { if (!on) ctx.suspend(); }, 450);
+    }
+  });
+})();
+
+// a tecla Esc fecha o menu e o assistente
+addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if ($("links").classList.contains("open")) { $("links").classList.remove("open"); setOpen($("menu"), false); $("menu").focus(); }
+  if (!$("bubble").hidden) { $("bubble").hidden = true; setOpen($("zenbtn"), false); $("zenbtn").focus(); }
+});
