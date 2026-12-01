@@ -12,20 +12,20 @@
 
   // frases por situação; combinam com o jeito tecnológico da Zentrix
   const PHRASES = {
-    enter:  ["Oi! Eu sou o ZEN. Toque em mim para conversar.", "Sistema online. Bem-vindo à Zentrix!", "Cheguei! Vamos transformar sua marca?"],
-    climb:  ["Subindo pelas letras!", "Que título forte! Vou ver de perto.", "Escalando a tipografia... literalmente."],
-    sit:    ["Vista boa daqui de cima.", "Dá para ver o site inteiro daqui.", "Pausa estratégica. Já volto!"],
-    fly:    ["Modo voo ativado!", "Decolando! Rumo ao próximo título.", "Quem precisa de escada?"],
-    vanish: ["Teleporte digital em 3, 2, 1...", "Já volto, vou compilar uma ideia.", "Desconectando por um instante..."],
-    appear: ["Reconectado!", "Voltei! Bits no lugar.", "Materializando... pronto!"],
-    land:   ["Aterrissagem perfeita!", "Pouso confirmado."],
-    trip:   ["Opa! Tropecei no código.", "Ops! Faz parte do teste."],
-    shock:  ["Alerta de boa ideia!", "Ei! Já viu o portfólio?"],
-    crown:  ["Sua marca também merece uma coroa.", "Rei dos pixels, às suas ordens!"],
-    dab:    ["Projeto entregue no prazo!", "Missão cumprida!"],
-    glitch: ["Pequeno glitch. Já passou!", "Glitch proposital. Tecnologia também é arte."],
-    idle:   ["Quer um site que vende? Fale comigo.", "Personagens dão vida à marca. Eu sou um exemplo!", "NFC: um toque e o cliente chega até você.", "Toque em mim para conversar."],
-    drag:   ["Ei! Me solta com carinho.", "Uau, que altura!"]
+    enter:  ["Oi! Eu sou o ZEN. Não mordo, só escalo!", "Cheguei! Alguém pediu um robô com estilo?", "Sistema online. Café? Só aceito eletricidade."],
+    climb:  ["Escalando! Meu personal trainer é o Wi-Fi.", "Essa letra é lisa! Segura, ZEN!", "Subindo pelo título, sem corda e sem plano B."],
+    sit:    ["Vista boa! Só falta uma pipoca.", "Pausa pro café. Elétrico, claro.", "Daqui eu vejo todos os seus pixels."],
+    fly:    ["Piuuu! Sem avião e sem aeroporto!", "Voando! Não contem pra gravidade.", "Decolei! Cadê o aplauso?"],
+    vanish: ["Puf! Vou atualizar meu bom humor.", "Teleporte! Não tentem isso em casa.", "Já volto, esqueci uma aba aberta."],
+    appear: ["Tcharam! Sentiram minha falta?", "Voltei! Nem precisou de login.", "Reiniciei e estou novinho em folha!"],
+    land:   ["Nota 10! O juiz deu 6, mas tudo bem.", "Pousei! Sem turbulência e sem atraso."],
+    trip:   ["Ops! Foi o cabo. Sempre é o cabo.", "Tropecei no código! Já corrigi o bug.", "Tá tudo sob controle! (Não está.)"],
+    shock:  ["Eita! Acabei de ter uma ideia genial!", "Alerta! Queimou um fusível de tanta ideia."],
+    crown:  ["Todo rei começou pelo CSS.", "Reverenciem o ZEN! Ou só cliquem em mim."],
+    dab:    ["Missão cumprida! Pago em baterias.", "Entreguei no prazo. Até eu me surpreendi!"],
+    glitch: ["Glitch? Que glitch? Foi de propósito!", "A tela tremeu? Ensaio de holograma."],
+    idle:   ["Quer um site que vende? Fale com a gente!", "Sou um personagem digital. Seu negócio também pode ter um!", "NFC: encosta e pronto. Mágica com ciência.", "Me chama pra conversar. Respondo rapidinho!"],
+    drag:   ["Ei! Me solta com carinho, sou delicado.", "Uau, que altura! Meu GPS ficou tonto."]
   };
   let lastSpeak = 0, lastPhrase = "";
   function speak(kind, force) {
