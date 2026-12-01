@@ -24,7 +24,7 @@
   const TOPICS = [
     { keys: /preco|valor|custa|quanto|orcamento/, text: "O orçamento depende das funcionalidades, do conteúdo e da complexidade. Monte seu briefing para definirmos o escopo.", actions: [want("Montar briefing")] },
     { keys: /prazo|demora|quando fica|tempo para/, text: "Ainda não tenho um prazo padrão para informar. Ele depende do escopo do projeto. Descreva sua ideia no briefing.", actions: [want("Montar briefing")] },
-    { keys: /whats|contato|telefone|email|e-mail|falar com|atendente|humano/, text: "O envio direto ainda não está disponível neste site. O formulário monta o texto do seu briefing para você copiar.", actions: [want("Ir ao formulário")] },
+    { keys: /whats|contato|telefone|email|e-mail|falar com|atendente|humano/, text: "Você pode falar com a Zentrix pelo WhatsApp, ou preencher o formulário para enviar seu briefing.", actions: [["Abrir WhatsApp", () => window.open($("whats").href, "_blank", "noopener,noreferrer")], want("Ir ao formulário")] },
     { keys: /nfc|chaveiro|tag|aproxima/, text: "No NFC, um chaveiro ou tag configurado abre o seu endereço digital quando é aproximado de um aparelho compatível.", actions: [want("Quero NFC", "NFC")] },
     { keys: /personagem|mascote|avatar|robo/, text: "Criamos personagens personalizados para representar a sua empresa e gerar reconhecimento. Eu sou um exemplo de personagem no site!", actions: [want("Quero um personagem", "Personagem digital")], move: "cheer" },
     { keys: /aplicativo|\bapps?\b|android/, text: "Planejamos aplicativos e experiências interativas que aproximam a sua marca do dia a dia do cliente.", actions: [want("Quero um aplicativo", "Aplicativo")] },

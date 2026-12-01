@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const WHATSAPP = "553182498648"; // número da Zentrix: país + DDD + telefone
 $("ano").textContent = new Date().getFullYear();
 
 function setOpen(button, panelOpen) { button.setAttribute("aria-expanded", panelOpen); }
@@ -16,7 +17,9 @@ $("brief").addEventListener("submit", e => {
   const d = new FormData(e.target);
   $("result").value = `Olá, Zentrix!\nNome: ${d.get("nome")}\nEmpresa: ${d.get("empresa")}\nSolução: ${d.get("solucao")}\nProjeto: ${d.get("projeto")}${d.get("projeto_referencia") ? "\nReferência: " + d.get("projeto_referencia") : ""}`;
   $("result").hidden = $("copy").hidden = false;
-  $("status").textContent = "Briefing preparado. Copie para enviar pelo seu canal de contato.";
+  // abre a conversa com o briefing preenchido; a pessoa confirma o envio no WhatsApp
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent($("result").value)}`, "_blank", "noopener,noreferrer");
+  $("status").textContent = "Abrindo o WhatsApp. Toque em enviar na conversa. Se não abrir, use o botão verde ou copie o texto.";
 });
 $("copy").onclick = async () => {
   let copied = false;
