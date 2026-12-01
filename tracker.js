@@ -85,6 +85,7 @@
   }, true);
 
   document.addEventListener("zx:briefing", () => send("briefing"));
+  document.addEventListener("zx:video", () => send("clique", "video"));
   document.addEventListener("zx:assunto", e => send("assunto", e.detail));
 
   // tempo com a página visível

@@ -229,6 +229,12 @@ body.chat-open #whats{display:none}
 .social a:hover{border-color:var(--cyan);transform:translateY(-2px)}
 .social svg{width:20px;height:20px;fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .medicao{background:none;border:0;color:var(--cyan);font:inherit;text-decoration:underline;cursor:pointer}
+.vhead{margin-inline:auto;text-align:center;max-width:720px}
+.video-wrap{max-width:960px;margin-inline:auto;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:#000;box-shadow:0 24px 70px #00bfff1f}
+.video-wrap video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.video-wrap[data-fmt=vertical]{max-width:min(380px,100%)}
+.video-wrap[data-fmt=vertical] video{aspect-ratio:9/16;max-height:78vh;margin-inline:auto}
+.vcta{text-align:center;margin-top:30px}
 </style>
 </head>
 <body>
@@ -270,6 +276,20 @@ body.chat-open #whats{display:none}
 </div>
 
 <div class="strip"><ul class="wrap"><li>Desenvolvimento web</li><li>Personagens digitais</li><li>Aplicativos</li><li>Conectividade NFC</li></ul></div>
+
+<section id="video" class="alt">
+  <div class="wrap">
+    <div class="head vhead">
+      <span class="eyebrow">Zentrix em ação</span>
+      <h2>Veja como transformamos <span class="grad">ideias em presença digital.</span></h2>
+      <p>Em 50 segundos, conheça nossas soluções, nossos personagens e projetos reais. O vídeo não tem narração.</p>
+    </div>
+    <div class="video-wrap" id="clipbox" data-fmt="horizontal">
+      <video id="clip" controls preload="none" playsinline controlslist="nodownload" poster="assets/video/capa-horizontal.jpg" src="assets/video/promo-horizontal.mp4" aria-label="Vídeo institucional da Zentrix"></video>
+    </div>
+    <p class="vcta"><a class="btn" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a></p>
+  </div>
+</section>
 
 <section id="solucoes">
   <div class="wrap">

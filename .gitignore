@@ -18,3 +18,8 @@
 !assets/mascote/
 !assets/mascote/*.webp
 !tracker.js
+!assets/video/
+!assets/video/promo-horizontal.mp4
+!assets/video/promo-vertical.mp4
+!assets/video/capa-horizontal.jpg
+!assets/video/capa-vertical.jpg

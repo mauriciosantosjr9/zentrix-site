@@ -49,6 +49,25 @@ if ("IntersectionObserver" in window) {
   }), { rootMargin: "-45% 0px -50% 0px" });
   document.querySelectorAll("section[id]").forEach(s => spy.observe(s));
 }
+// vídeo institucional: carrega só quando tocado; celular usa a versão vertical
+const clip = $("clip");
+if (clip) {
+  const narrow = matchMedia("(max-width: 700px)");
+  const pick = () => {
+    if (clip.dataset.started) return;
+    const fmt = narrow.matches ? "vertical" : "horizontal";
+    if ($("clipbox").dataset.fmt === fmt) return;
+    $("clipbox").dataset.fmt = fmt;
+    clip.poster = `assets/video/capa-${fmt}.jpg`;
+    clip.src = `assets/video/promo-${fmt}.mp4`;
+  };
+  pick(); narrow.addEventListener("change", pick);
+  clip.addEventListener("play", () => {
+    clip.dataset.started = "1";
+    if ($("music").getAttribute("aria-pressed") === "true") $("music").click();   // pausa a música do site
+  });
+  clip.addEventListener("play", () => document.dispatchEvent(new CustomEvent("zx:video")), { once: true });
+}
 // barra de progresso de leitura
 const progress = () => $("progress").style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
 addEventListener("scroll", progress, { passive: true }); progress();
