@@ -4,6 +4,40 @@
   "use strict";
   const FRAMES = { walk: 24, stand: 16, sit: 16, climb: 18, jump: 10, fall: 8, land: 10, cheer: 16, point: 16, wave: 16, love: 16 };
   const LOOP_MS = { walk: 960, stand: 2600, sit: 2200, climb: 1500, jump: 700, fall: 500, land: 520, cheer: 1700, point: 1700, wave: 1900, love: 1900 };
+  // animações extras (carregadas depois que a página fica pronta). ONCE = tocam uma vez.
+  Object.assign(FRAMES, { vanish: 12, appear: 14, glitch: 22, shock: 26, crown: 46, dab: 30, trip: 30, fly: 6 });
+  Object.assign(LOOP_MS, { vanish: 1200, appear: 1350, glitch: 2190, shock: 2610, crown: 4590, dab: 3000, trip: 3000, fly: 720 });
+  const ONCE = new Set(["vanish", "appear", "glitch", "shock", "crown", "dab", "trip"]);
+  const EXTRA = ["vanish", "appear", "glitch", "shock", "crown", "dab", "trip", "fly"];
+
+  // frases por situação; combinam com o jeito tecnológico da Zentrix
+  const PHRASES = {
+    enter:  ["Oi! Eu sou o ZEN. Toque em mim para conversar.", "Sistema online. Bem-vindo à Zentrix!", "Cheguei! Vamos transformar sua marca?"],
+    climb:  ["Subindo pelas letras!", "Que título forte! Vou ver de perto.", "Escalando a tipografia... literalmente."],
+    sit:    ["Vista boa daqui de cima.", "Dá para ver o site inteiro daqui.", "Pausa estratégica. Já volto!"],
+    fly:    ["Modo voo ativado!", "Decolando! Rumo ao próximo título.", "Quem precisa de escada?"],
+    vanish: ["Teleporte digital em 3, 2, 1...", "Já volto, vou compilar uma ideia.", "Desconectando por um instante..."],
+    appear: ["Reconectado!", "Voltei! Bits no lugar.", "Materializando... pronto!"],
+    land:   ["Aterrissagem perfeita!", "Pouso confirmado."],
+    trip:   ["Opa! Tropecei no código.", "Ops! Faz parte do teste."],
+    shock:  ["Alerta de boa ideia!", "Ei! Já viu o portfólio?"],
+    crown:  ["Sua marca também merece uma coroa.", "Rei dos pixels, às suas ordens!"],
+    dab:    ["Projeto entregue no prazo!", "Missão cumprida!"],
+    glitch: ["Pequeno glitch. Já passou!", "Glitch proposital. Tecnologia também é arte."],
+    idle:   ["Quer um site que vende? Fale comigo.", "Personagens dão vida à marca. Eu sou um exemplo!", "NFC: um toque e o cliente chega até você.", "Toque em mim para conversar."],
+    drag:   ["Ei! Me solta com carinho.", "Uau, que altura!"]
+  };
+  let lastSpeak = 0, lastPhrase = "";
+  function speak(kind, force) {
+    const now = performance.now();
+    if (!PHRASES[kind] || document.body.classList.contains("chat-open") || drag?.moved && kind !== "drag") return;
+    if (!force && now - lastSpeak < 6500) return;
+    const list = PHRASES[kind].filter(t => t !== lastPhrase);
+    const text = list[Math.floor(Math.random() * list.length)];
+    lastSpeak = now; lastPhrase = text;
+    api.say(text, 2600 + text.length * 40);
+  }
+
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -28,11 +62,14 @@
   let x = 0, y = 0, anim = "", animStart = 0, flip = false, steps = null, step = null, hidden = false, drag = null, last = 0, lostSince = 0;
 
   const sheets = {};
-  Object.keys(FRAMES).forEach(name => {
+  const load = name => {
     const img = new Image();
     img.src = `assets/mascote/${name}-hd.webp`;
     img.decode().then(() => sheets[name] = img).catch(() => {});
-  });
+  };
+  Object.keys(FRAMES).filter(n => !EXTRA.includes(n)).forEach(load);
+  setTimeout(() => EXTRA.forEach(load), 2500);                    // extras depois, para o site abrir rápido
+  const have = (...names) => names.every(n => sheets[n]);
 
   function play(name, now) {
     if (anim === name) return;
@@ -74,7 +111,10 @@
 
   /* ---------- passos de um roteiro ---------- */
   const walkTo = tx => ({ type: "walk", tx: clampX(tx) });
-  const act = (name, ms) => ({ type: "act", name, ms });
+  const act = (name, ms, say) => ({ type: "act", name, ms, say });
+  const once = (name, say) => act(name, LOOP_MS[name] + 60, say);
+  const flyTo = (tx, ty, say) => ({ type: "fly", tx, ty, say });
+  const warp = (tx, ty) => ({ type: "warp", tx, ty });
   const jumpTo = (tx, ty) => ({ type: "jump", tx, ty });
   const climbTo = (wall, side, ty) => ({ type: "climb", wall, side, ty });
   const fall = () => ({ type: "fall", v: 0 });
@@ -93,14 +133,23 @@
     const startY = Math.min(p.bottom + size * .45, floor());
     const inner = Math.min(size * .18, (p.right - p.left) / 2);
     const far = side < 0 ? p.right - inner : p.left + inner;
-    const rest = Math.random() < .5 ? [act("sit", rnd(2600, 4800))] : [act(["cheer", "love", "wave", "point"][Math.floor(rnd(0, 4))], 1900)];
-    return [walkTo(hang), jumpTo(hang, startY), climbTo(wall, side, p.top + size * .12),
-      jumpTo(clampX(wall - side * inner), p.top), walkTo(far), ...rest, walkTo(far + side * rnd(20, 160)), fall(), act("stand", rnd(600, 1800))];
+    const rest = Math.random() < .5 ? [act("sit", rnd(2600, 4800), "sit")] : [act(["cheer", "love", "wave", "point"][Math.floor(rnd(0, 4))], 1900)];
+    const roll = Math.random(), onTop = clampX(rnd(p.left + inner, p.right - inner)), leave = [walkTo(onTop + side * rnd(20, 140)), fall(), act("stand", rnd(600, 1600))];
+    if (have("fly") && roll < .22) return [act("stand", 500, "fly"), flyTo(onTop, p.top), ...rest, ...leave];
+    if (have("vanish", "appear") && roll < .40) return [once("vanish", "vanish"), warp(onTop, p.top), once("appear", "appear"), ...rest, ...leave];
+    if (roll < .52) {
+      const gestures = ["shock", "crown", "dab", "glitch", "trip"].filter(g => have(g));
+      if (gestures.length) { const g = gestures[Math.floor(rnd(0, gestures.length))]; return [once(g, g), walkTo(x + rnd(-220, 220)), act("stand", rnd(800, 1800), "idle")]; }
+    }
+    return [act("stand", 200, "climb"), walkTo(hang), jumpTo(hang, startY), climbTo(wall, side, p.top + size * .12),
+      jumpTo(clampX(wall - side * inner), p.top), walkTo(far), ...rest, walkTo(far + side * rnd(20, 160)), fall(), act("stand", rnd(600, 1800), "idle")];
   }
 
   function next(now) {
     if (!steps || !steps.length) steps = calm ? [act("stand", 4000)] : plan();
     step = steps.shift(); step.start = now; step.fx = x; step.fy = y;
+    if (step.say) speak(step.say);
+    if (step.type === "warp") { x = step.tx; y = step.ty; el.style.visibility = "hidden"; }
   }
 
   function update(now, dt) {
@@ -129,12 +178,23 @@
       y = Math.max(s.ty, y - 75 * dt);
       touch(s.wall, y - size * .5);
       done = y === s.ty;
+    } else if (s.type === "fly") {
+      play("fly", now);
+      const dist = Math.hypot(s.tx - s.fx, s.ty - s.fy), dur = Math.min(1800, 900 + dist * .9), k = Math.min(1, t / dur), e = k * k * (3 - 2 * k);
+      flip = s.tx > s.fx;
+      x = s.fx + (s.tx - s.fx) * e;
+      y = s.fy + (s.ty - s.fy) * e - Math.sin(Math.PI * k) * Math.min(320, 120 + dist * .25);
+      touch(x, y - size * .35);                                   // rastro de brilho durante o voo
+      done = k === 1;
+      if (done) touch(x, s.ty);
+    } else if (s.type === "warp") {
+      done = t > 420; if (done) el.style.visibility = "";
     } else if (s.type === "fall") {
       play("fall", now);
       s.v = Math.min(900, s.v + 1500 * dt);
       const target = landing(x, y);
       y = Math.min(target, y + s.v * dt);
-      if (y >= target) { touch(x, y); steps = [act("land", 520), ...(steps || [])]; done = true; }
+      if (y >= target) { touch(x, y); steps = [act("land", 520, Math.random() < .5 ? "land" : ""), ...(steps || [])]; done = true; }
     }
     if (done) step = null;
   }
@@ -157,7 +217,8 @@
     if (now - lostSince > 700) {
       x = clampX(rnd(.55, .9) * document.documentElement.clientWidth);
       y = scrollY + 90;
-      steps = [fall(), act("wave", 1600)]; step = null; lostSince = 0;
+      steps = have("appear") ? [once("appear", "appear"), fall(), act("wave", 1600)] : [fall(), act("wave", 1600)];
+      step = null; lostSince = 0; el.style.visibility = "";
     }
   }
 
@@ -175,7 +236,8 @@
   }
 
   function render(now) {
-    const frame = Math.floor(((now - animStart) % LOOP_MS[anim]) / LOOP_MS[anim] * FRAMES[anim]);
+    const span = LOOP_MS[anim], t = now - animStart;
+    const frame = Math.floor((ONCE.has(anim) ? Math.min(.999, t / span) : (t % span) / span) * FRAMES[anim]);
     paint(Math.max(0, Math.min(FRAMES[anim] - 1, frame)));
     el.style.width = el.style.height = size + "px";
     el.style.transform = `translate(${x - size / 2}px, ${y - size}px)`;
@@ -195,7 +257,7 @@
         const wide = innerWidth > 700;
         x = wide ? document.documentElement.clientWidth - 470 : document.documentElement.clientWidth - size * .45;
         y = wide ? floor() : scrollY + 76 + size;
-        flip = wide; step = null; steps = null;
+        flip = wide; step = null; steps = null; el.style.visibility = "";
       } else if (calm) {
         play("stand", now); x = maxX() - 70; y = floor(); flip = false;
       } else { update(now, dt); keepNear(now); }
@@ -212,7 +274,7 @@
   el.addEventListener("pointermove", e => {
     if (!drag) return;
     if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 8) drag.moved = true;
-    if (drag.moved) { x = clampX(e.pageX - drag.dx); y = e.pageY - drag.dy; say.hidden = true; }
+    if (drag.moved) { x = clampX(e.pageX - drag.dx); y = e.pageY - drag.dy; if (!drag.said) { drag.said = true; say.hidden = true; setTimeout(() => speak("drag", true), 150); } }
   });
   const release = () => {
     if (!drag) return;
@@ -229,6 +291,15 @@
     say(text, ms = 3800) { if (hidden) return; say.textContent = text; say.hidden = false; clearTimeout(sayTimer); sayTimer = setTimeout(() => say.hidden = true, ms); },
     hush() { say.hidden = true; },
     react(name) { steps = [act(name, 1900)]; step = null; },
+    // dispara um movimento específico (usado em testes e demonstrações)
+    demo(kind) {
+      const top = platforms().filter(p => p.word && p.top > scrollY + 76 + size * .75 && p.top < floor() - 20)[0];
+      const tx = top ? clampX((top.left + top.right) / 2) : clampX(x), ty = top ? top.top : y;
+      el.style.visibility = ""; step = null;
+      if (kind === "fly") steps = [act("stand", 300, "fly"), flyTo(tx, ty), act("sit", 1800, "sit"), fall()];
+      else if (kind === "vanish") steps = [once("vanish", "vanish"), warp(tx, ty), once("appear", "appear"), act("stand", 1200), fall()];
+      else steps = [once(kind, kind), act("stand", 800)];
+    },
     setHidden(v) { hidden = v; layer.hidden = v; },
     get hidden() { return hidden; }
   };
@@ -237,6 +308,6 @@
   // entra caindo do alto
   x = clampX(document.documentElement.clientWidth * .82); y = scrollY + 90;
   steps = [fall(), act("wave", 1900)];
-  setTimeout(() => api.say("Oi! Eu sou o ZEN. Toque em mim para conversar."), 1800);
+  setTimeout(() => speak("enter", true), 1800);
   requestAnimationFrame(tick);
 })();
