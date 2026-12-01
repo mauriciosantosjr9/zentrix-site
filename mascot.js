@@ -12,7 +12,9 @@
   const el = document.createElement("button");
   el.id = "mascot"; el.type = "button";
   el.setAttribute("aria-label", "ZEN, mascote da Zentrix. Abrir assistente virtual");
-  const sprite = document.createElement("span");
+  // o canvas mantém o último quadro desenhado: a troca de animação não deixa a tela em branco
+  const sprite = document.createElement("canvas");
+  const pen = sprite.getContext("2d");
   const say = document.createElement("span");
   say.id = "mascot-say"; say.hidden = true;
   const spark = document.createElement("span");
@@ -21,17 +23,20 @@
   layer.append(spark, el, say);
   document.body.append(layer);
 
-  let size = innerWidth < 600 ? 112 : 150;
+  const bigness = () => innerWidth < 600 ? 140 : 195;
+  let size = bigness(), drawn = "";
   let x = 0, y = 0, anim = "", animStart = 0, flip = false, steps = null, step = null, hidden = false, drag = null, last = 0, lostSince = 0;
 
-  const loaded = new Set();
-  Object.keys(FRAMES).forEach(name => { const img = new Image(); img.onload = () => loaded.add(name); img.src = `assets/mascote/${name}.webp`; });
+  const sheets = {};
+  Object.keys(FRAMES).forEach(name => {
+    const img = new Image();
+    img.src = `assets/mascote/${name}-hd.webp`;
+    img.decode().then(() => sheets[name] = img).catch(() => {});
+  });
 
   function play(name, now) {
     if (anim === name) return;
     anim = name; animStart = now;
-    sprite.style.backgroundImage = `url(assets/mascote/${name}.webp)`;
-    sprite.style.backgroundSize = `${FRAMES[name] * 100}% 100%`;
   }
 
   /* ---------- apoios: o topo de cada palavra dos títulos, botões e cartões ---------- */
@@ -156,9 +161,22 @@
     }
   }
 
+  function paint(frame) {
+    const sheet = sheets[anim];
+    if (!sheet) return;                                          // ainda carregando: fica o quadro anterior
+    const px = Math.round(size * Math.min(devicePixelRatio || 1, 2));
+    const key = `${anim}:${frame}:${px}`;
+    if (key === drawn) return;
+    drawn = key;
+    if (sprite.width !== px) sprite.width = sprite.height = px;
+    pen.imageSmoothingQuality = "high";
+    pen.clearRect(0, 0, px, px);
+    pen.drawImage(sheet, (frame % 6) * 360, Math.floor(frame / 6) * 360, 360, 360, 0, 0, px, px);
+  }
+
   function render(now) {
     const frame = Math.floor(((now - animStart) % LOOP_MS[anim]) / LOOP_MS[anim] * FRAMES[anim]);
-    sprite.style.backgroundPosition = `${frame / (FRAMES[anim] - 1) * 100}% 0`;
+    paint(Math.max(0, Math.min(FRAMES[anim] - 1, frame)));
     el.style.width = el.style.height = size + "px";
     el.style.transform = `translate(${x - size / 2}px, ${y - size}px)`;
     sprite.style.transform = flip ? "scaleX(-1)" : "";
@@ -215,7 +233,7 @@
     get hidden() { return hidden; }
   };
 
-  addEventListener("resize", () => { size = innerWidth < 600 ? 112 : 150; step = null; steps = null; });
+  addEventListener("resize", () => { size = bigness(); step = null; steps = null; });
   // entra caindo do alto
   x = clampX(document.documentElement.clientWidth * .82); y = scrollY + 90;
   steps = [fall(), act("wave", 1900)];
