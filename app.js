@@ -17,6 +17,7 @@ $("brief").addEventListener("submit", e => {
   const d = new FormData(e.target);
   $("result").value = `Olá, Zentrix!\nNome: ${d.get("nome")}\nEmpresa: ${d.get("empresa")}\nSolução: ${d.get("solucao")}\nProjeto: ${d.get("projeto")}${d.get("projeto_referencia") ? "\nReferência: " + d.get("projeto_referencia") : ""}`;
   $("result").hidden = $("copy").hidden = false;
+  document.dispatchEvent(new CustomEvent("zx:briefing"));
   // abre a conversa com o briefing preenchido; a pessoa confirma o envio no WhatsApp
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent($("result").value)}`, "_blank", "noopener,noreferrer");
   $("status").textContent = "Abrindo o WhatsApp. Toque em enviar na conversa. Se não abrir, use o botão verde ou copie o texto.";

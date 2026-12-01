@@ -48,6 +48,8 @@
   function answer(question) {
     add(question, "user");
     const topic = TOPICS.find(t => t.keys.test(plain(question))) || UNKNOWN;
+    // só o assunto é medido; o texto digitado não sai do navegador
+    document.dispatchEvent(new CustomEvent("zx:assunto", { detail: topic.keys ? topic.keys.source.split("|")[0].replace(/[^a-z ]/g, "") : "outros" }));
     setTimeout(() => {
       add(topic.text, "bot");
       if (topic.actions) {
