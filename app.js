@@ -270,3 +270,40 @@ addEventListener("keydown", e => {
   document.addEventListener("click", (e) => { if (!e.target.closest(".dd")) fecha(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dds.some((d) => d.classList.contains("open"))) { const d = dds.find((x) => x.classList.contains("open")); fecha(); d.querySelector(".dd-t").focus(); } });
 })();
+
+/* Barra: indicador deslizante sob o item ativo ou sob o mouse */
+(() => {
+  const links = document.getElementById("links"), ind = links && links.querySelector(".nav-ind");
+  if (!ind) return;
+  const itens = [...links.querySelectorAll(":scope > a:not(.btn), .dd-t")];
+  const ir = (el) => {
+    if (!el) { ind.style.opacity = 0; return; }
+    const r = el.getBoundingClientRect(), b = links.getBoundingClientRect();
+    ind.style.left = r.left - b.left + "px"; ind.style.width = r.width + "px"; ind.style.opacity = 1;
+  };
+  const ativo = () => links.querySelector(':scope > a[aria-current]:not(.btn)');
+  itens.forEach((el) => el.addEventListener("mouseenter", () => ir(el)));
+  links.addEventListener("mouseleave", () => ir(ativo()));
+  new MutationObserver(() => { if (!links.matches(":hover")) ir(ativo()); }).observe(links, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+  addEventListener("resize", () => ir(ativo()));
+})();
+
+/* Profundidade: objetos 3D se deslocam em velocidades diferentes ao rolar e seguem levemente o mouse */
+(() => {
+  const objs = [...document.querySelectorAll("#depth .obj")];
+  if (!objs.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const vel = [0.35, -0.22, 0.5, -0.4, 0.28, -0.15];
+  let mx = 0, my = 0, pend = false;
+  const draw = () => {
+    pend = false;
+    const y = scrollY;
+    objs.forEach((o, i) => {
+      const z = (i % 3) * 80 - 60, ty = Math.sin(y * 0.0015 * Math.abs(vel[i]) + i) * 160 * Math.sign(vel[i]);
+      o.style.transform = `translate3d(${mx * (i + 1) * 4}px, ${ty + my * (i + 1) * 3}px, ${z}px) rotateZ(${y * 0.04 * (i % 2 ? 1 : -1)}deg)`;
+    });
+  };
+  const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(draw); } };
+  addEventListener("scroll", pedir, { passive: true });
+  if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; pedir(); }, { passive: true });
+  draw();
+})();

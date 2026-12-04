@@ -25,7 +25,7 @@
 :root{--bg:#05070d;--bg2:#090d17;--card:#0c121e;--line:#ffffff14;--line2:#ffffff26;--cyan:#00e5ff;--blue:#2f8cff;--txt:#f4f7fb;--muted:#9aa8bd}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--bg);color:var(--txt);font:16px/1.7 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font:16px/1.7 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 .wrap{width:min(1140px,100% - 40px);margin-inline:auto}
@@ -345,6 +345,45 @@ header:has(.dd.open),header:has(.links.open){z-index:30}
 /* ===== títulos legíveis ===== */
 h2 .grad{background-image:none!important;animation:none!important;color:var(--cyan)}
 .bf-head h2 .grad{color:#ff4d63;-webkit-text-fill-color:#ff4d63;text-shadow:0 0 28px #ff2a4a66;font-size:1.12em}
+
+/* ===== barra flutuante ===== */
+@media(min-width:861px){
+header{transition:margin .45s cubic-bezier(.2,.8,.2,1),border-radius .45s,background .3s,box-shadow .45s,border-color .45s}
+header.min{margin:10px auto 0;width:min(1180px,100% - 32px);border:1px solid #ffffff1f;border-radius:18px;background:#070b14cc;backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 18px 50px -20px #000,inset 0 1px 0 #ffffff12}
+header.min nav{height:60px;padding-inline:18px}
+header.min .wrap{width:100%}
+.links{position:relative}
+.nav-ind{position:absolute;bottom:-8px;left:0;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 12px var(--cyan);opacity:0;transition:left .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),opacity .25s;pointer-events:none}
+.links>a:not(.btn),.dd-t{position:relative;transition:color .2s}
+.links .btn{position:relative;overflow:hidden}
+.links .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff80 50%,transparent 70%);transform:translateX(-120%);animation:navShine 5s ease-in-out infinite}
+@keyframes navShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+}
+.nav-ind{display:none}@media(min-width:861px){.nav-ind{display:block}}
+/* ===== profundidade 3D ===== */
+#depth{position:fixed;inset:0;z-index:1;pointer-events:none;perspective:900px;overflow:hidden}
+main,footer{position:relative;z-index:2}
+.obj{position:absolute;width:90px;height:90px;transform-style:preserve-3d;will-change:transform;opacity:.85;filter:drop-shadow(0 0 10px #22e5ff55)}
+.obj.big{width:140px;height:140px;opacity:.7}
+.spin{width:100%;height:100%;transform-style:preserve-3d;animation:spin3 var(--t,22s) linear infinite}
+@keyframes spin3{to{transform:rotateX(360deg) rotateY(720deg)}}
+.o1{left:-50px;top:20%;--t:28s}.o2{right:-20px;top:36%;--t:18s}.o3{left:-10px;top:66%;--t:20s}.o4{right:-30px;top:76%;--t:24s}.o5{left:-30px;top:92%;--t:30s}.o6{right:-60px;top:8%;--t:34s}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.cube i{position:absolute;inset:0;border:1.5px solid #22e5ff;background:linear-gradient(135deg,#22e5ff26,#2f8cff10);box-shadow:inset 0 0 18px #22e5ff22}
+.cube .f0{transform:translateZ(calc(var(--s,45px)))}.cube .f1{transform:rotateY(180deg) translateZ(var(--s,45px))}
+.cube .f2{transform:rotateY(90deg) translateZ(var(--s,45px))}.cube .f3{transform:rotateY(-90deg) translateZ(var(--s,45px))}
+.cube .f4{transform:rotateX(90deg) translateZ(var(--s,45px))}.cube .f5{transform:rotateX(-90deg) translateZ(var(--s,45px))}
+.obj.big .cube{--s:70px}
+.ring{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.ring i{position:absolute;inset:0;border-radius:50%;border:1.5px solid #22e5ff99;box-shadow:0 0 14px #22e5ff33}
+.ring i:nth-child(2){transform:rotateY(60deg)}.ring i:nth-child(3){transform:rotateY(120deg);border-color:#2f8cffaa}
+.pyr{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.pyr i{position:absolute;left:0;bottom:50%;width:100%;height:100%;transform-origin:50% 100%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(#22e5ff30,#2f8cff10)}
+.pyr i:nth-child(1){transform:translateZ(calc(var(--h,45px))) rotateX(30deg)}.pyr i:nth-child(2){transform:rotateY(90deg) translateZ(var(--h,45px)) rotateX(30deg)}
+.pyr i:nth-child(3){transform:rotateY(180deg) translateZ(var(--h,45px)) rotateX(30deg)}.pyr i:nth-child(4){transform:rotateY(270deg) translateZ(var(--h,45px)) rotateX(30deg)}
+.obj.big .pyr{--h:70px}
+@media(max-width:860px){.obj{width:56px;height:56px;opacity:.35}.obj .cube{--s:28px}.obj .pyr{--h:28px}.obj.big{width:80px;height:80px}.obj.big .cube,.obj.big .pyr{--s:40px;--h:40px}.o2,.o5{display:none}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
 </head>
 <body>
@@ -364,11 +403,13 @@ h2 .grad{background-image:none!important;animation:none!important;color:var(--cy
       <a href="#portfolio">Portfólio</a>
       <a href="#processo">Como funciona</a>
       <a href="#duvidas">Dúvidas</a>
+      <span class="nav-ind" aria-hidden="true"></span>
       <a class="btn" href="#contato">Solicitar projeto</a>
     </div>
   </nav>
 </header>
 
+<div id="depth" aria-hidden="true"><div class="obj o1 big"><div class="spin"><div class="cube"><i class="f0"></i><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i></div></div></div><div class="obj o2"><div class="spin"><div class='ring'><i></i><i></i><i></i></div></div></div><div class="obj o3"><div class="spin"><div class="cube"><i class="f0"></i><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i></div></div></div><div class="obj o4"><div class="spin"><div class='pyr'><i></i><i></i><i></i><i></i></div></div></div><div class="obj o5"><div class="spin"><div class='ring'><i></i><i></i><i></i></div></div></div><div class="obj o6 big"><div class="spin"><div class='pyr'><i></i><i></i><i></i><i></i></div></div></div></div>
 <main id="inicio">
 <div class="hero">
   <canvas id="net" aria-hidden="true"></canvas>
