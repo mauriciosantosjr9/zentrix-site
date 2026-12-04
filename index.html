@@ -341,6 +341,10 @@ header:has(.dd.open),header:has(.links.open){z-index:30}
   .dd-p{position:static;width:auto;transform:none!important;opacity:1;visibility:visible;display:none;margin-top:12px;padding:10px;box-shadow:none}
   .dd.open .dd-p{display:block}.dd-p::before{display:none}.dd-g{grid-template-columns:1fr}
 }
+
+/* ===== títulos legíveis ===== */
+h2 .grad{background-image:none!important;animation:none!important;color:var(--cyan)}
+.bf-head h2 .grad{color:#ff4d63;-webkit-text-fill-color:#ff4d63;text-shadow:0 0 28px #ff2a4a66;font-size:1.12em}
 </style>
 </head>
 <body>
@@ -372,13 +376,13 @@ header:has(.dd.open),header:has(.links.open){z-index:30}
     <div>
       <span class="eyebrow">Inteligência e inovação digital</span>
       <h1>Sua marca merece mais que <span class="grad">um site.</span></h1>
-      <p class="lead">Criamos experiências digitais que conectam pessoas, fortalecem marcas e transformam sua presença online em uma oportunidade de negócio.</p>
+      <p class="lead">Sites, personagens 3D, aplicativos e NFC para pequenas e médias empresas. Atendimento direto pelo WhatsApp, do primeiro contato à publicação.</p>
       <div class="actions">
         <a class="btn" href="#contato">Quero transformar minha marca →</a>
         <a class="btn ghost" href="#portfolio">Explorar projetos</a>
       </div>
-      <ul class="checks"><li>Projetos personalizados</li><li>Experiência mobile</li><li>Identidade própria</li></ul>
-      <div class="social in-hero"><a href="https://www.instagram.com/tecnologiazentrix" target="_blank" rel="noopener noreferrer" aria-label="Zentrix no Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@zentrix.tecnologia" target="_blank" rel="noopener noreferrer" aria-label="Zentrix no TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12.2a4 4 0 1 1-4-4M14 3c.4 3 2.4 4.8 5.5 5"/></svg><span>TikTok</span></a></div>
+      
+      
     </div>
     <div class="stage" id="stage"><span class="orbit" aria-hidden="true"></span><span class="orbit two" aria-hidden="true"></span><img class="emblem" src="assets/simbolo.webp" width="900" height="513" alt=""></div>
   </div>
@@ -453,18 +457,18 @@ header:has(.dd.open),header:has(.links.open){z-index:30}
     <div class="head vhead">
       <span class="eyebrow">Zentrix em ação</span>
       <h2>A Zentrix em 50 segundos</h2>
-      <p>Em 50 segundos, conheça nossas soluções, nossos personagens e projetos reais. O vídeo não tem narração.</p>
+      <p>Nossas soluções, personagens e projetos reais. Vídeo sem narração.</p>
     </div>
     <div class="video-wrap" id="clipbox" data-fmt="horizontal">
       <video id="clip" controls preload="none" playsinline controlslist="nodownload" poster="assets/video/capa-horizontal.jpg" src="assets/video/promo-horizontal.mp4" aria-label="Vídeo institucional da Zentrix"></video>
     </div>
-    <p class="vcta"><a class="btn" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a></p>
+    
   </div>
 </section>
 
 <section id="solucoes">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Nosso ecossistema</span><h2>O que fazemos</h2><p>Comece pelo que sua empresa precisa agora. As outras peças podem entrar depois, sem refazer o que já existe.</p></div>
+    <div class="head"><span class="eyebrow">Nosso ecossistema</span><h2>O que fazemos</h2><p>Tudo sai do mesmo estúdio, com as mesmas cores, fontes e tom de voz. Comece pelo que sua empresa precisa agora; as outras peças entram depois, sem refazer o que já existe.</p></div>
     <div class="grid">
       <article class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3>Sites que trabalham pela sua marca</h3><p>Landing pages e sites comerciais responsivos, com navegação clara, conteúdo estratégico e foco em conversão.</p></article>
       <article class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9.5 16h5M2 12v3M22 12v3"/></svg></div><h3>Uma identidade que ganha vida</h3><p>Personagens personalizados para representar sua empresa, criar reconhecimento e enriquecer experiências digitais.</p></article>
@@ -474,20 +478,6 @@ header:has(.dd.open),header:has(.links.open){z-index:30}
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow">O diferencial Zentrix</span>
-      <h2>Tudo com a mesma cara da sua marca.</h2>
-      <p>Site, personagem, aplicativo e NFC saem do mesmo estúdio, com as mesmas cores, fontes e tom de voz. O cliente reconhece sua empresa em qualquer um deles.</p>
-      <p style="margin-top:14px">Cada solução pode funcionar de forma independente ou integrar um projeto completo, conforme sua necessidade.</p>
-      <a class="btn" href="#contato">Construir minha presença digital</a>
-    </div>
-    <ol class="flow" aria-label="Um ecossistema conectado">
-      <li><b>01</b>Site</li><li><b>02</b>Personagem</li><li><b>03</b>Aplicativo</li><li><b>04</b>NFC</li>
-    </ol>
-  </div>
-</section>
 
 <section id="portfolio" class="zp" aria-labelledby="zp-title">
 <div class="zp-inner"><span class="eyebrow">Portfólio</span><h2 id="zp-title">Cada marca, <span>uma experiência.</span></h2><p class="zp-intro">Três segmentos, três identidades. Conheça soluções digitais desenvolvidas para diferentes objetivos comerciais.</p>
@@ -513,8 +503,8 @@ header:has(.dd.open),header:has(.links.open){z-index:30}
   <div class="wrap faq">
     <div class="head"><span class="eyebrow">Perguntas frequentes</span><h2>Antes de começarmos.</h2></div>
     <details><summary>Preciso contratar todas as soluções?</summary><p>Não. O escopo é personalizado e pode começar apenas com um site.</p></details>
-    <details><summary>Quanto custa um projeto?</summary><p>O orçamento depende das funcionalidades, do conteúdo e da complexidade. Envie seu briefing para definir o escopo.</p></details>
-    <details><summary>O site funciona no celular?</summary><p>O desenvolvimento web é planejado para diferentes tamanhos de tela.</p></details>
+    <details><summary>Quanto custa um projeto?</summary><p>Os pacotes começam em R$ 394,50 durante a Black Friday (até 2 de janeiro). Projetos fora dos pacotes recebem orçamento sob medida pelo WhatsApp.</p></details>
+    <details><summary>O site funciona no celular?</summary><p>Sim. Todo site é feito e testado para celular, tablet e computador.</p></details>
     <details><summary>Como funciona o NFC?</summary><p>Uma tag configurada abre um endereço digital quando aproximada de um aparelho compatível.</p></details>
   </div>
 </section>
@@ -524,7 +514,7 @@ header:has(.dd.open),header:has(.links.open){z-index:30}
     <div>
       <span class="eyebrow">Seu próximo passo</span>
       <h2>Conte o que você precisa.</h2>
-      <p>Conte um pouco sobre sua empresa e o que deseja desenvolver. Envie seu briefing pelo WhatsApp para iniciar uma conversa com a gente.</p>
+      <p>Preencha os campos e o WhatsApp abre com a mensagem pronta. Respondemos com os próximos passos e o valor.</p>
       <div class="social in-contact"><a href="https://www.instagram.com/tecnologiazentrix" target="_blank" rel="noopener noreferrer" aria-label="Zentrix no Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@zentrix.tecnologia" target="_blank" rel="noopener noreferrer" aria-label="Zentrix no TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12.2a4 4 0 1 1-4-4M14 3c.4 3 2.4 4.8 5.5 5"/></svg><span>TikTok</span></a></div>
     </div>
     <form id="brief">
