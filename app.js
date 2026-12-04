@@ -227,10 +227,9 @@ addEventListener("keydown", e => {
   sec.querySelectorAll(".bf-card").forEach((c) => {
     c.addEventListener("pointermove", (e) => {
       const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.transform = `rotateX(${(0.5 - y) * 12}deg) rotateY(${(x - 0.5) * 14}deg) scale(1.03)`;
       c.style.setProperty("--mx", x * 100 + "%"); c.style.setProperty("--my", y * 100 + "%");
     });
-    c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+
   });
 })();
 
