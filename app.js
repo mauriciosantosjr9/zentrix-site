@@ -217,3 +217,19 @@ addEventListener("keydown", e => {
   }
   tick(); timer = setInterval(tick, 1000);
 })();
+
+/* Black Friday: cards entram ao aparecer na tela e inclinam com o mouse */
+(() => {
+  const sec = document.getElementById("ofertas");
+  if (!sec) return;
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { sec.classList.add("on"); o.disconnect(); } }, { threshold: 0.15 }).observe(sec);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return;
+  sec.querySelectorAll(".bf-card").forEach((c) => {
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `rotateX(${(0.5 - y) * 12}deg) rotateY(${(x - 0.5) * 14}deg) scale(1.03)`;
+      c.style.setProperty("--mx", x * 100 + "%"); c.style.setProperty("--my", y * 100 + "%");
+    });
+    c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+  });
+})();
