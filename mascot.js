@@ -57,7 +57,7 @@
   layer.append(spark, el, say);
   document.body.append(layer);
 
-  const bigness = () => innerWidth < 600 ? 140 : 195;
+  const bigness = () => innerWidth < 600 ? 190 : 195;
   let size = bigness(), drawn = "";
   let x = 0, y = 0, anim = "", animStart = 0, flip = false, steps = null, step = null, hidden = false, drag = null, last = 0, lostSince = 0;
 
