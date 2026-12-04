@@ -298,7 +298,7 @@ addEventListener("keydown", e => {
     pend = false;
     const y = scrollY;
     objs.forEach((o, i) => {
-      const z = (i % 3) * 80 - 60, ty = Math.sin(y * 0.0015 * Math.abs(vel[i]) + i) * 160 * Math.sign(vel[i]);
+      const z = innerWidth < 861 ? 0 : (i % 3) * 80 - 60, ty = Math.sin(y * 0.0015 * Math.abs(vel[i]) + i) * (innerWidth < 861 ? 90 : 160) * Math.sign(vel[i]);
       o.style.transform = `translate3d(${mx * (i + 1) * 4}px, ${ty + my * (i + 1) * 3}px, ${z}px) rotateZ(${y * 0.04 * (i % 2 ? 1 : -1)}deg)`;
     });
   };
