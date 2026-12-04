@@ -203,7 +203,7 @@ addEventListener("keydown", e => {
   let timer;
   function tick() {
     const agora = Date.now();
-    if (agora >= SAI) { box.hidden = true; document.querySelector('a[href="#ofertas"]')?.remove(); clearInterval(timer); return; }
+    if (agora >= SAI) { box.hidden = true; document.querySelector('.dd-pacotes')?.remove(); document.querySelectorAll('footer a[href="#ofertas"]').forEach(a => a.remove()); clearInterval(timer); return; }
     const falta = Math.max(0, FIM - agora);
     if (!falta) {
       $id("bf-label").textContent = "Última chance: preços válidos até 2 de janeiro";
@@ -253,4 +253,21 @@ addEventListener("keydown", e => {
     const r = c.getBoundingClientRect();
     c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
   }));
+})();
+
+/* Menu com painéis: abre ao passar o mouse (computador) ou ao tocar; Esc e clique fora fecham */
+(() => {
+  const dds = [...document.querySelectorAll(".dd")];
+  const fecha = (x) => dds.forEach((d) => { if (d !== x) { d.classList.remove("open"); d.querySelector(".dd-t").setAttribute("aria-expanded", "false"); } });
+  const abre = (d, v) => { fecha(d); d.classList.toggle("open", v); d.querySelector(".dd-t").setAttribute("aria-expanded", String(v)); };
+  const mouse = matchMedia("(hover: hover) and (min-width: 861px)");
+  dds.forEach((d) => {
+    let t;
+    d.querySelector(".dd-t").addEventListener("click", () => abre(d, !d.classList.contains("open")));
+    d.addEventListener("mouseenter", () => { if (mouse.matches) { clearTimeout(t); abre(d, true); } });
+    d.addEventListener("mouseleave", () => { if (mouse.matches) t = setTimeout(() => abre(d, false), 150); });
+    d.addEventListener("click", (e) => { if (e.target.closest("a")) abre(d, false); });
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".dd")) fecha(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dds.some((d) => d.classList.contains("open"))) { const d = dds.find((x) => x.classList.contains("open")); fecha(); d.querySelector(".dd-t").focus(); } });
 })();
