@@ -289,6 +289,35 @@ body.chat-open #whats{display:none}
 @media(prefers-reduced-motion:reduce){.bf-card,.bf-card::before,.bf-ico svg,.bf-price p,.bf-extra>svg{animation:none!important;opacity:1;translate:none}}
 
 @media(max-width:520px){.bf-count{gap:8px}.bf-count span{min-width:64px;padding:12px 6px}.bf-count b{font-size:1.5rem}}
+
+/* ===== refinamento visual ===== */
+.grad{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--cyan)}
+h1 .grad{background:linear-gradient(95deg,#fff 10%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+header{transition:background .3s,height .3s}header.min nav{height:62px}header.min{background:#05070df2}
+.strip{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite}.strip:hover .mq{animation-play-state:paused}
+.strip .mq ul{display:flex;gap:0;list-style:none;padding:22px 0;text-align:left;grid-template-columns:none}
+.strip .mq li{padding:0 34px;color:var(--muted);font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:34px}
+.strip .mq li::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);opacity:.6;margin-left:34px;margin-right:-34px}
+@keyframes mq{to{transform:translateX(-50%)}}
+#solucoes .grid{grid-template-columns:repeat(6,1fr)}
+#solucoes .card:nth-child(1){grid-column:span 4}#solucoes .card:nth-child(2){grid-column:span 2}
+#solucoes .card:nth-child(3){grid-column:span 2}#solucoes .card:nth-child(4){grid-column:span 4}
+.card{background:#0a0f19;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),#00e5ff14,transparent 60%)}
+.card:hover::after{opacity:1}.card:hover{transform:none;border-color:#00e5ff40}
+.steps{position:relative}
+.steps::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:var(--p,0%);background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width 1.4s cubic-bezier(.2,.8,.2,1);z-index:1}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+footer{padding:64px 0 100px}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:40px}
+.fbrand img{width:190px}.fbrand p{margin:14px 0 18px;font-size:.9rem;max-width:34ch}
+.fcols h4{font:600 .78rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--txt);margin-bottom:14px}
+.fcols nav{display:grid;gap:10px;height:auto;align-content:start}.fcols nav a,.flink{display:block;color:var(--muted);font-size:.92rem;margin-bottom:10px}
+.fcols nav a:hover,.flink:hover,.fbar a:hover{color:var(--cyan)}
+.fbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}.fbar .legal{margin:0}
+@media(max-width:860px){#solucoes .grid{grid-template-columns:1fr}#solucoes .card{grid-column:auto!important}.fcols{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.mq{animation:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -330,7 +359,7 @@ body.chat-open #whats{display:none}
   </div>
 </div>
 
-<div class="strip"><ul class="wrap"><li>Desenvolvimento web</li><li>Personagens digitais</li><li>Aplicativos</li><li>Conectividade NFC</li></ul></div>
+<div class="strip" aria-label="Serviços"><div class="mq"><ul><li>Desenvolvimento web</li><li>Personagens digitais</li><li>Aplicativos Android</li><li>Conectividade NFC</li><li>Identidade visual</li><li>Landing pages</li><li>Painéis administrativos</li></ul><ul aria-hidden="true"><li>Desenvolvimento web</li><li>Personagens digitais</li><li>Aplicativos Android</li><li>Conectividade NFC</li><li>Identidade visual</li><li>Landing pages</li><li>Painéis administrativos</li></ul></div></div>
 
 <section id="ofertas" class="bf" aria-labelledby="bf-title">
   <div class="wrap">
@@ -398,7 +427,7 @@ body.chat-open #whats{display:none}
   <div class="wrap">
     <div class="head vhead">
       <span class="eyebrow">Zentrix em ação</span>
-      <h2>Veja como transformamos <span class="grad">ideias em presença digital.</span></h2>
+      <h2>A Zentrix em 50 segundos</h2>
       <p>Em 50 segundos, conheça nossas soluções, nossos personagens e projetos reais. O vídeo não tem narração.</p>
     </div>
     <div class="video-wrap" id="clipbox" data-fmt="horizontal">
@@ -410,7 +439,7 @@ body.chat-open #whats{display:none}
 
 <section id="solucoes">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Nosso ecossistema</span><h2>Quatro soluções. <span class="grad">Uma visão.</span></h2><p>Escolha o que sua empresa precisa hoje e evolua conforme seu negócio cresce.</p></div>
+    <div class="head"><span class="eyebrow">Nosso ecossistema</span><h2>O que fazemos</h2><p>Comece pelo que sua empresa precisa agora. As outras peças podem entrar depois, sem refazer o que já existe.</p></div>
     <div class="grid">
       <article class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div><h3>Sites que trabalham pela sua marca</h3><p>Landing pages e sites comerciais responsivos, com navegação clara, conteúdo estratégico e foco em conversão.</p></article>
       <article class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9.5 16h5M2 12v3M22 12v3"/></svg></div><h3>Uma identidade que ganha vida</h3><p>Personagens personalizados para representar sua empresa, criar reconhecimento e enriquecer experiências digitais.</p></article>
@@ -424,8 +453,8 @@ body.chat-open #whats{display:none}
   <div class="wrap split">
     <div>
       <span class="eyebrow">O diferencial Zentrix</span>
-      <h2>Não seja apenas encontrado. <span class="grad">Seja lembrado.</span></h2>
-      <p>Uma presença digital consistente vai além de um layout bonito. Unimos identidade, tecnologia e estratégia para criar uma experiência coerente em cada ponto de contato.</p>
+      <h2>Tudo com a mesma cara da sua marca.</h2>
+      <p>Site, personagem, aplicativo e NFC saem do mesmo estúdio, com as mesmas cores, fontes e tom de voz. O cliente reconhece sua empresa em qualquer um deles.</p>
       <p style="margin-top:14px">Cada solução pode funcionar de forma independente ou integrar um projeto completo, conforme sua necessidade.</p>
       <a class="btn" href="#contato">Construir minha presença digital</a>
     </div>
@@ -445,7 +474,7 @@ body.chat-open #whats{display:none}
 
 <section class="alt" id="processo">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Método de trabalho</span><h2>Da ideia ao <span class="grad">lançamento.</span></h2></div>
+    <div class="head"><span class="eyebrow">Método de trabalho</span><h2>Como trabalhamos</h2></div>
     <ol class="steps">
       <li><b>01</b><h3>Diagnóstico</h3><p>Entendemos seu negócio, público e objetivos.</p></li>
       <li><b>02</b><h3>Estratégia</h3><p>Definimos identidade, estrutura e escopo.</p></li>
@@ -469,7 +498,7 @@ body.chat-open #whats{display:none}
   <div class="wrap split">
     <div>
       <span class="eyebrow">Seu próximo passo</span>
-      <h2>Vamos construir algo <span class="grad">extraordinário?</span></h2>
+      <h2>Conte o que você precisa.</h2>
       <p>Conte um pouco sobre sua empresa e o que deseja desenvolver. Envie seu briefing pelo WhatsApp para iniciar uma conversa com a gente.</p>
       <div class="social in-contact"><a href="https://www.instagram.com/tecnologiazentrix" target="_blank" rel="noopener noreferrer" aria-label="Zentrix no Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@zentrix.tecnologia" target="_blank" rel="noopener noreferrer" aria-label="Zentrix no TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12.2a4 4 0 1 1-4-4M14 3c.4 3 2.4 4.8 5.5 5"/></svg><span>TikTok</span></a></div>
     </div>
@@ -490,13 +519,14 @@ body.chat-open #whats{display:none}
 
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <img src="assets/logo-transparente.webp" alt="Zentrix, inteligência e inovação digital" loading="lazy">
-      <nav aria-label="Rodapé"><a href="#solucoes">Soluções</a><a href="#portfolio">Portfólio</a><a href="#processo">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#contato">Solicitar projeto</a><a href="#inicio">Voltar ao topo ↑</a></nav>
+    <div class="fcols">
+      <div class="fbrand"><img src="assets/logo-transparente.webp" alt="Zentrix, inteligência e inovação digital" loading="lazy"><p>Sites, personagens digitais, aplicativos e NFC para empresas que querem ser reconhecidas.</p><div class="social in-footer"><a href="https://www.instagram.com/tecnologiazentrix" target="_blank" rel="noopener noreferrer" aria-label="Zentrix no Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@zentrix.tecnologia" target="_blank" rel="noopener noreferrer" aria-label="Zentrix no TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12.2a4 4 0 1 1-4-4M14 3c.4 3 2.4 4.8 5.5 5"/></svg><span>TikTok</span></a></div>
     </div>
-    <p style="margin-top:24px"><a class="btn ghost" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." target="_blank" rel="noopener noreferrer">Falar no WhatsApp: (31) 8249-8648</a></p>
-    <div class="social in-footer"><a href="https://www.instagram.com/tecnologiazentrix" target="_blank" rel="noopener noreferrer" aria-label="Zentrix no Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@zentrix.tecnologia" target="_blank" rel="noopener noreferrer" aria-label="Zentrix no TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12.2a4 4 0 1 1-4-4M14 3c.4 3 2.4 4.8 5.5 5"/></svg><span>TikTok</span></a></div>
-    <p class="legal">© <span id="ano">2026</span> ZENTRIX. Inteligência e Inovação Digital.</p>
+      <nav aria-label="Soluções"><h4>Soluções</h4><a href="#solucoes">Sites</a><a href="#solucoes">Personagens</a><a href="#solucoes">Aplicativos</a><a href="#solucoes">NFC</a></nav>
+      <nav aria-label="Empresa"><h4>Empresa</h4><a href="#portfolio">Portfólio</a><a href="#processo">Como trabalhamos</a><a href="#duvidas">Dúvidas</a><a href="#ofertas">Black Friday</a></nav>
+      <div><h4>Contato</h4><a class="flink" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." target="_blank" rel="noopener noreferrer">WhatsApp (31) 8249-8648</a><a class="flink" href="#contato">Enviar briefing</a></div>
+    </div>
+    <div class="fbar"><p class="legal">© <span id="ano">2026</span> ZENTRIX. Inteligência e Inovação Digital.</p><a href="#inicio">Voltar ao topo ↑</a></div>
   </div>
 </footer>
 

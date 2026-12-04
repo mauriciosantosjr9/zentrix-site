@@ -233,3 +233,24 @@ addEventListener("keydown", e => {
     c.addEventListener("pointerleave", () => { c.style.transform = ""; });
   });
 })();
+
+/* Refinamento: cabeçalho compacto, revelação ao rolar, brilho nos cards e linha do processo */
+(() => {
+  const hd = document.querySelector("header");
+  const onScroll = () => hd && hd.classList.toggle("min", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const alvos = document.querySelectorAll("section:not(#ofertas):not(#chat) .head, .card, .zp-card, .steps li, .flow li, .faq details, #brief");
+  if (!calmo && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    alvos.forEach((el, i) => { if (el.classList.contains("reveal")) return; el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 80 + "ms"; io.observe(el); });
+    const st = document.querySelector(".steps");
+    if (st) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { st.style.setProperty("--p", "100%"); o.disconnect(); } }, { threshold: 0.3 }).observe(st);
+  } else document.querySelector(".steps")?.style.setProperty("--p", "100%");
+  document.querySelectorAll(".card").forEach((c) => c.addEventListener("pointermove", (e) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
+  }));
+})();
