@@ -193,3 +193,27 @@ addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   if ($("links").classList.contains("open")) { $("links").classList.remove("open"); setOpen($("menu"), false); $("menu").focus(); }
 });
+
+// Black Friday: cronômetro até 1º de janeiro (horário de Brasília); a seção some depois de 2 de janeiro.
+(() => {
+  const box = document.getElementById("ofertas");
+  if (!box) return;
+  const FIM = Date.parse("2027-01-01T00:00:00-03:00"), SAI = Date.parse("2027-01-03T00:00:00-03:00");
+  const $id = id => document.getElementById(id), dois = n => String(n).padStart(2, "0");
+  let timer;
+  function tick() {
+    const agora = Date.now();
+    if (agora >= SAI) { box.hidden = true; document.querySelector('a[href="#ofertas"]')?.remove(); clearInterval(timer); return; }
+    const falta = Math.max(0, FIM - agora);
+    if (!falta) {
+      $id("bf-label").textContent = "Última chance: preços válidos até 2 de janeiro";
+      $id("bf-count").hidden = true; clearInterval(timer); return;
+    }
+    const t = Math.floor(falta / 1000);
+    $id("bf-d").textContent = Math.floor(t / 86400);
+    $id("bf-h").textContent = dois(Math.floor(t / 3600) % 24);
+    $id("bf-m").textContent = dois(Math.floor(t / 60) % 60);
+    $id("bf-s").textContent = dois(t % 60);
+  }
+  tick(); timer = setInterval(tick, 1000);
+})();

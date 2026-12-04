@@ -235,6 +235,17 @@ body.chat-open #whats{display:none}
 .video-wrap[data-fmt=vertical]{max-width:min(380px,100%)}
 .video-wrap[data-fmt=vertical] video{aspect-ratio:9/16;max-height:78vh;margin-inline:auto}
 .vcta{text-align:center;margin-top:30px}
+.bf{background:radial-gradient(60% 40% at 50% 0,#ff2a4a1f,transparent 70%)}
+.bf-head{margin-inline:auto;text-align:center}.bf-head .eyebrow{color:#ff4d63}
+.bf-timer{text-align:center;margin:-20px auto 36px}
+.bf-label{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.bf-count{display:inline-flex;gap:12px}
+.bf-count span{display:grid;min-width:78px;padding:14px 10px;border:1px solid #ff3a5566;border-radius:14px;background:#12070acc;box-shadow:0 0 24px #ff2a4a22}
+.bf-count b{font:800 2rem/1 Inter,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.bf-count small{margin-top:6px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#ff8a98}
+.bf-art{margin:0 auto;max-width:760px}.bf-art img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line2,#ffffff22);box-shadow:0 24px 70px #000a}
+.bf-cta{text-align:center;margin-top:32px}
+@media(max-width:520px){.bf-count{gap:8px}.bf-count span{min-width:64px;padding:12px 6px}.bf-count b{font-size:1.5rem}}
 </style>
 </head>
 <body>
@@ -247,6 +258,7 @@ body.chat-open #whats{display:none}
     </a>
     <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
     <div class="links" id="links">
+      <a href="#ofertas">Black Friday</a>
       <a href="#solucoes">Soluções</a>
       <a href="#portfolio">Portfólio</a>
       <a href="#processo">Como funciona</a>
@@ -276,6 +288,30 @@ body.chat-open #whats{display:none}
 </div>
 
 <div class="strip"><ul class="wrap"><li>Desenvolvimento web</li><li>Personagens digitais</li><li>Aplicativos</li><li>Conectividade NFC</li></ul></div>
+
+<section id="ofertas" class="bf" aria-labelledby="bf-title">
+  <div class="wrap">
+    <div class="head bf-head">
+      <span class="eyebrow">Black Friday Zentrix</span>
+      <h2 id="bf-title">Até <span class="grad">50% de desconto</span> nos pacotes.</h2>
+      <p>Oferta por tempo limitado, válida até 2 de janeiro.</p>
+    </div>
+    <div class="bf-timer" id="bf-timer" role="timer" aria-live="off">
+      <p class="bf-label" id="bf-label">A oferta termina em</p>
+      <div class="bf-count" id="bf-count">
+        <span><b id="bf-d">--</b><small>dias</small></span>
+        <span><b id="bf-h">--</b><small>horas</small></span>
+        <span><b id="bf-m">--</b><small>min</small></span>
+        <span><b id="bf-s">--</b><small>seg</small></span>
+      </div>
+    </div>
+    <figure class="bf-art">
+      <img src="assets/black-friday.webp" width="1199" height="1312" loading="lazy" decoding="async"
+        alt="Tabela de preços Black Friday Zentrix. Zentrix Web: de R$ 789,00 por R$ 394,50. Zentrix Web 3D: de R$ 1.449,00 por R$ 724,50. Zentrix Business: de R$ 2.949,00 por R$ 1.474,50. Zentrix Complete: de R$ 3.999,00 por R$ 1.999,50. Identidade visual adicional: de R$ 590,00 por R$ 295,50. Manutenção mensal a partir de R$ 49,90.">
+    </figure>
+    <p class="bf-cta"><a class="btn" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix!%20Quero%20aproveitar%20a%20Black%20Friday." target="_blank" rel="noopener noreferrer">Quero aproveitar a oferta</a></p>
+  </div>
+</section>
 
 <section id="video" class="alt">
   <div class="wrap">
