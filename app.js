@@ -311,6 +311,7 @@ addEventListener("keydown", e => {
 
 /* ===== Telas: o site deixa de ser uma página longa e passa a trocar de tela com movimento 3D ===== */
 (() => {
+  const main = document.querySelector("main");
   const pages = [...document.querySelectorAll("main > .page")], rail = document.getElementById("rail");
   if (pages.length < 2 || !rail) return;
   document.body.classList.add("paged");
@@ -349,12 +350,17 @@ addEventListener("keydown", e => {
     if (destino) requestAnimationFrame(() => { para.scrollTop = destino.offsetTop - 10; });
     if (!de || calmo) { pages.forEach((p) => p.classList.toggle("ativa", p === para)); avisar(); return; }
     ocupado = true;
-    de.classList.add("anim", frente ? "out-f" : "out-b"); de.classList.remove("ativa");
-    para.classList.add("ativa", "anim", frente ? "in-f" : "in-b");
+    const fx = "fx-" + ids[i], d = frente ? 1 : -1;
+    main.dataset.fx = ids[i]; main.style.setProperty("--d", d);
+    const link = links[i]?.getBoundingClientRect(), mr = main.getBoundingClientRect();
+    if (link) { main.style.setProperty("--cx", ((link.left + link.width / 2 - mr.left) / mr.width * 100) + "%"); main.style.setProperty("--cy", ((link.top + link.height / 2 - mr.top) / mr.height * 100) + "%"); }
+    main.classList.remove("troca"); void main.offsetWidth; main.classList.add("troca");
+    de.classList.add("anim", "sai", fx); de.classList.remove("ativa");
+    para.classList.add("ativa", "anim", "entra", fx);
     setTimeout(() => {
-      de.classList.remove("anim", "out-f", "out-b"); para.classList.remove("anim", "in-f", "in-b");
+      de.classList.remove("anim", "sai", fx); para.classList.remove("anim", "entra", fx);
       ocupado = false; avisar();
-    }, 860);
+    }, 1000);
     setTimeout(avisar, 120);
   }
   const achar = (id) => {

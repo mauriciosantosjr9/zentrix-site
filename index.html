@@ -445,6 +445,46 @@ body.paged #rail{display:flex;flex-direction:column;gap:6px;position:fixed;z-ind
   body.paged #chat{bottom:84px;height:min(520px,calc(100dvh - 160px))}
 }
 @media(prefers-reduced-motion:reduce){.page.in-f,.page.in-b,.page.out-f,.page.out-b{animation-duration:.01s}}
+
+/* ===== uma transição diferente para cada tela (var --d: 1 avançando, -1 voltando) ===== */
+main{--d:1}
+.page.entra,.page.sai{animation-duration:.95s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.16,.84,.24,1)}
+.page.sai{animation-duration:.7s;animation-timing-function:cubic-bezier(.55,0,.8,.35);pointer-events:none}
+/* Início: a câmera recua e a tela surge do fundo, com foco chegando */
+.fx-inicio.entra{animation-name:fxInicioIn}.fx-inicio.sai{animation-name:fxRecua}
+@keyframes fxInicioIn{from{opacity:0;transform:scale(1.35);filter:blur(14px) brightness(1.6)}to{opacity:1;transform:none;filter:none}}
+@keyframes fxRecua{to{opacity:0;transform:scale(.82) translateZ(-200px);filter:blur(8px)}}
+/* Ofertas: abre como uma porta, girando pela lateral */
+.fx-ofertas.entra{transform-origin:calc(50% - 50% * var(--d)) 50%;animation-name:fxPortaIn}.fx-ofertas.sai{transform-origin:calc(50% + 50% * var(--d)) 50%;animation-name:fxPortaOut}
+@keyframes fxPortaIn{from{opacity:0;transform:rotateY(calc(-75deg * var(--d)));filter:brightness(2.2) saturate(1.4)}60%{filter:brightness(1.15)}to{opacity:1;transform:none;filter:none}}
+@keyframes fxPortaOut{to{opacity:0;transform:rotateY(calc(70deg * var(--d)))}}
+/* Soluções: gira como a face de um cubo */
+.fx-solucoes.entra{transform-origin:50% 50% -45vw;animation-name:fxCuboIn}.fx-solucoes.sai{transform-origin:50% 50% -45vw;animation-name:fxCuboOut}
+@keyframes fxCuboIn{from{opacity:.2;transform:rotateY(calc(90deg * var(--d)))}to{opacity:1;transform:none}}
+@keyframes fxCuboOut{to{opacity:.2;transform:rotateY(calc(-90deg * var(--d)))}}
+/* Portfólio: sobe inclinada como uma vitrine chegando */
+.fx-portfolio.entra{transform-origin:50% 100%;animation-name:fxVitrineIn}.fx-portfolio.sai{animation-name:fxDesce}
+@keyframes fxVitrineIn{from{opacity:0;transform:translateY(45%) rotateX(38deg) scale(.9)}to{opacity:1;transform:none}}
+@keyframes fxDesce{to{opacity:0;transform:translateY(-12%) rotateX(-18deg) scale(.94)}}
+/* Método: desdobra de cima para baixo, como uma folha de projeto */
+.fx-processo.entra{transform-origin:50% 0;animation-name:fxDobraIn}.fx-processo.sai{transform-origin:50% 100%;animation-name:fxDobraOut}
+@keyframes fxDobraIn{from{opacity:0;transform:rotateX(-80deg)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes fxDobraOut{to{opacity:0;transform:rotateX(60deg) translateY(10%)}}
+/* Contato: abre em círculo a partir do menu, como uma lente */
+.fx-contato.entra{animation-name:fxLenteIn;animation-duration:1s}.fx-contato.sai{animation-name:fxRecua}
+@keyframes fxLenteIn{from{clip-path:circle(0% at var(--cx,6%) var(--cy,85%));transform:scale(1.08)}to{clip-path:circle(150% at var(--cx,6%) var(--cy,85%));transform:none}}
+/* conteúdo da tela nova chega em cascata */
+.page.entra .head,.page.entra .hero .wrap>div:first-child,.page.entra .bf-timer,.page.entra .grid>*,.page.entra .zp-card,.page.entra .steps li,.page.entra #brief{animation:fxCascata .8s cubic-bezier(.2,.8,.2,1) both}
+.page.entra .grid>*:nth-child(2),.page.entra .zp-card:nth-child(2),.page.entra .steps li:nth-child(2),.page.entra .bf-timer{animation-delay:.32s}
+.page.entra .grid>*:nth-child(3),.page.entra .zp-card:nth-child(3),.page.entra .steps li:nth-child(3),.page.entra #brief{animation-delay:.42s}
+.page.entra .grid>*:nth-child(4),.page.entra .steps li:nth-child(4){animation-delay:.52s}
+.page.entra .head,.page.entra .grid>*:first-child,.page.entra .zp-card:first-child,.page.entra .steps li:first-child{animation-delay:.22s}
+@keyframes fxCascata{from{opacity:0;transform:translate3d(calc(40px * var(--d)),18px,0)}to{opacity:1;transform:none}}
+/* um clarão de luz atravessa a tela durante a troca */
+main::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(calc(100deg * var(--d)),transparent 35%,#22e5ff22 48%,#ffffff18 50%,#22e5ff22 52%,transparent 65%);background-size:250% 100%}
+main.troca::after{animation:fxLuz .9s ease-out}
+@keyframes fxLuz{0%{opacity:1;background-position:100% 0}100%{opacity:0;background-position:-50% 0}}
+@media(prefers-reduced-motion:reduce){.page.entra,.page.sai,.page.entra *{animation-duration:.01s!important;animation-delay:0s!important}main.troca::after{animation:none}}
 </style>
 </head>
 <body>
