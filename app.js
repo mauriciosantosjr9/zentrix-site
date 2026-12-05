@@ -297,7 +297,7 @@ addEventListener("keydown", e => {
   let mx = 0, my = 0, pend = false;
   const draw = () => {
     pend = false;
-    const y = scrollY;
+    const y = window.zxScrollY ? window.zxScrollY() : scrollY;
     objs.forEach((o, i) => {
       const z = innerWidth < 861 ? 0 : (i % 3) * 80 - 60, ty = Math.sin(y * 0.0015 * Math.abs(vel[i]) + i) * (innerWidth < 861 ? 90 : 160) * Math.sign(vel[i]);
       o.style.transform = `translate3d(${mx * (i + 1) * 4}px, ${ty + my * (i + 1) * 3}px, ${z}px) rotateZ(${y * 0.04 * (i % 2 ? 1 : -1)}deg)`;
@@ -307,4 +307,84 @@ addEventListener("keydown", e => {
   addEventListener("scroll", pedir, { passive: true });
   if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; pedir(); }, { passive: true });
   draw();
+})();
+
+/* ===== Telas: o site deixa de ser uma página longa e passa a trocar de tela com movimento 3D ===== */
+(() => {
+  const pages = [...document.querySelectorAll("main > .page")], rail = document.getElementById("rail");
+  if (pages.length < 2 || !rail) return;
+  document.body.classList.add("paged");
+  const ids = pages.map((p) => p.id.replace("pg-", ""));
+  const links = [...rail.querySelectorAll("a[data-pg]")], ind = rail.querySelector(".rail-ind");
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let atual = -1, ocupado = false;
+
+  const moverInd = () => {
+    const a = links[atual]; if (!a || !ind) return;
+    const horiz = innerWidth <= 860;
+    ind.style.transform = horiz ? `translateX(${a.offsetLeft}px)` : `translateY(${a.offsetTop}px)`;
+    if (horiz) { ind.style.width = a.offsetWidth + "px"; ind.style.height = ""; } else { ind.style.height = a.offsetHeight + "px"; ind.style.width = ""; }
+  };
+  const marcar = () => {
+    links.forEach((a, i) => (i === atual ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+    const n = document.getElementById("pg-n"); if (n) n.textContent = String(atual + 1).padStart(2, "0");
+    const pr = document.getElementById("progress"); if (pr) pr.style.transform = `scaleX(${(atual + 1) / pages.length})`;
+    document.title = `${pages[atual].dataset.titulo} | ZENTRIX`;
+    moverInd();
+  };
+  // pede aos efeitos que dependem de rolagem (ZEN, objetos 3D) para se recalcularem
+  const avisar = () => dispatchEvent(new Event("scroll"));
+  pages.forEach((p) => p.addEventListener("scroll", avisar, { passive: true }));
+  window.zxScrollY = () => (pages[atual] ? pages[atual].scrollTop : 0);
+
+  function ir(i, alvo, hist = true) {
+    if (i < 0 || i >= pages.length) return;
+    const destino = alvo && alvo !== pages[i] ? alvo : null;
+    if (i === atual) { if (destino) destino.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" }); else pages[i].scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (ocupado) return;
+    const de = pages[atual], para = pages[i], frente = i > atual;
+    atual = i; marcar();
+    if (hist) history.replaceState(null, "", "#" + (destino && destino.id ? destino.id : "pg-" + ids[i]));
+    para.scrollTop = 0;
+    if (destino) requestAnimationFrame(() => { para.scrollTop = destino.offsetTop - 10; });
+    if (!de || calmo) { pages.forEach((p) => p.classList.toggle("ativa", p === para)); avisar(); return; }
+    ocupado = true;
+    de.classList.add("anim", frente ? "out-f" : "out-b"); de.classList.remove("ativa");
+    para.classList.add("ativa", "anim", frente ? "in-f" : "in-b");
+    setTimeout(() => {
+      de.classList.remove("anim", "out-f", "out-b"); para.classList.remove("anim", "in-f", "in-b");
+      ocupado = false; avisar();
+    }, 860);
+    setTimeout(avisar, 120);
+  }
+  const achar = (id) => {
+    const el = id && document.getElementById(id);
+    if (!el) return null;
+    const pg = el.closest(".page");
+    return pg ? { i: pages.indexOf(pg), el: el === pg ? null : el } : null;
+  };
+  window.zxGo = (id) => { const r = achar(id); if (r) ir(r.i, r.el); return !!r; };
+
+  // todo link interno (#algo) troca de tela em vez de rolar
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    const id = a.getAttribute("href").slice(1);
+    if (id === "inicio") { e.preventDefault(); ir(0); return; }
+    const r = achar(id);
+    if (r) { e.preventDefault(); ir(r.i, r.el); }
+  });
+  addEventListener("keydown", (e) => {
+    if (e.target.closest("input,textarea,select,[contenteditable]") || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!document.getElementById("chat")?.hidden) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" && pages[atual].scrollTop + pages[atual].clientHeight >= pages[atual].scrollHeight - 4) { ir(atual + 1); }
+    else if (e.key === "ArrowLeft") ir(atual - 1);
+  });
+  addEventListener("resize", moverInd);
+  addEventListener("hashchange", () => { const r = achar(location.hash.slice(1)); if (r) ir(r.i, r.el, false); });
+
+  const inicial = achar(location.hash.slice(1));
+  ir(inicial ? inicial.i : 0, inicial ? inicial.el : null, false);
+  // o ZEN mostra o caminho na primeira visita
+  setTimeout(() => window.zenMascot?.say?.(innerWidth > 860 ? "Use o menu ao lado para navegar pelas telas!" : "Use o menu embaixo para trocar de tela!"), 2500);
 })();

@@ -9,7 +9,7 @@
 
   function goTo(id) {
     if (innerWidth <= 700) close();
-    $(id).scrollIntoView({ behavior: "smooth" });
+    if (!(window.zxGo && window.zxGo(id))) $(id).scrollIntoView({ behavior: "smooth" });
   }
   function briefing(solution) {
     const f = $("brief");
