@@ -1,3 +1,5 @@
+/* Comportamento original do site, executado depois que o React monta a página. */
+export function initMascot() {
 /* Mascote virtual ZEN: anda sobre as palavras da página, escala letras, senta, cai,
    pode ser arrastado e abre o assistente. Coordenadas = posição dos pés no documento. */
 (() => {
@@ -311,3 +313,4 @@
   setTimeout(() => speak("enter", true), 1800);
   requestAnimationFrame(tick);
 })();
+}

@@ -1,3 +1,5 @@
+/* Comportamento original do site, executado depois que o React monta a página. */
+export function initTracker() {
 /* Medição de acessos da Zentrix. Sem cookies, sem nomes, sem textos digitados e sem guardar IP na tabela.
    Fica totalmente desligada enquanto URL e CHAVE estiverem vazias.
    CHAVE = chave PÚBLICA (anon/publishable) do Supabase. Nunca colocar aqui a chave secreta. */
@@ -95,3 +97,4 @@
     else if (!document.hidden) since = Date.now();
   });
 })();
+}

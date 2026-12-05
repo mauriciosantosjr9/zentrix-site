@@ -1,3 +1,5 @@
+/* Comportamento original do site, executado depois que o React monta a página. */
+export function initApp() {
 const $ = id => document.getElementById(id);
 const WHATSAPP = "5531982498648"; // número da Zentrix: país + DDD + telefone
 $("ano").textContent = new Date().getFullYear();
@@ -400,3 +402,4 @@ addEventListener("keydown", e => {
   // o ZEN mostra o caminho na primeira visita
   setTimeout(() => window.zenMascot?.say?.(innerWidth > 860 ? "Use o menu ao lado para navegar pelas telas!" : "Use o menu embaixo para trocar de tela!"), 2500);
 })();
+}

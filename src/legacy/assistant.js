@@ -1,3 +1,5 @@
+/* Comportamento original do site, executado depois que o React monta a página. */
+export function initAssistant() {
 /* Assistente do ZEN: responde no próprio navegador, com base no conteúdo do site.
    Não envia nada a servidores. Todo texto é inserido com textContent. */
 (() => {
@@ -166,3 +168,4 @@ Prazo: ${pedido.prazo}
     Object.keys(TIPS).forEach(id => $(id) && seen.observe($(id)));
   }
 })();
+}
