@@ -1,24 +1,20 @@
 /* ===== Abertura cinematográfica (tela inicial) =====
    --p: progresso da rolagem (0 a 1). --a/--b/--c: presença de cada cena. */
-.cine{--p:0;--mx:0;--my:0;--ch:100dvh;position:relative;height:calc(var(--ch) * 3.6);
+.cine{--p:0;--mx:0;--my:0;--ch:100dvh;position:relative;height:calc(var(--ch) * 2.6);
   --a:clamp(0, (0.36 - var(--p)) * 5, 1);
   --b:clamp(0, min((var(--p) - 0.2) * 6, (0.8 - var(--p)) * 6), 1);
   --c:clamp(0, (var(--p) - 0.6) * 5, 1)}
 .cine-palco{position:sticky;top:0;height:var(--ch);overflow:hidden;isolation:isolate;perspective:1100px;perspective-origin:50% 42%;background:#03050a}
 
 /* fundo: luz que muda de cor a cada cena + vinheta */
-.cine-fundo{position:absolute;inset:-10%;z-index:-3;
-  background:
-    radial-gradient(circle at 50% 46%, color-mix(in srgb, #0a6c9a calc(55% * var(--a) + 20%), transparent), transparent 52%),
-    radial-gradient(ellipse at 50% 60%, color-mix(in srgb, #2f8cff calc(45% * var(--b)), transparent), transparent 62%),
-    radial-gradient(circle at 80% 20%, color-mix(in srgb, #00e5ff calc(22% * var(--c)), transparent), transparent 45%),
-    #03050a}
+.cine-fundo{position:absolute;inset:-10%;z-index:-3;background:radial-gradient(circle at 50% 46%,#0a6c9a99,transparent 52%),#03050a}
+.cine-fundo::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#2f8cff73,transparent 62%),radial-gradient(circle at 80% 20%,#00e5ff38,transparent 45%);opacity:calc(var(--b) + var(--c));will-change:opacity}
 .cine-fundo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#000c 100%)}
 
 /* chão quadriculado em perspectiva, andando com a rolagem */
 .cine-chao{position:absolute;left:-50%;right:-50%;bottom:-30%;height:80%;z-index:-2;
   background-image:linear-gradient(#00e5ff55 1px,transparent 1px),linear-gradient(90deg,#00e5ff55 1px,transparent 1px);
-  background-size:70px 70px;background-position:0 calc(var(--p) * 1400px);
+  background-size:70px 70px;
   transform:rotateX(76deg);transform-origin:50% 0;
   mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);
   opacity:calc(0.85 - var(--b) * 0.5);animation:cineChao 6s linear infinite}
@@ -27,12 +23,12 @@
 /* nome da marca gigante atrás do ZEN, que "atravessa" a câmera */
 .cine-marca{position:absolute;left:50%;top:44%;z-index:-1;width:min(84vw,1100px);margin:0;
   translate:-50% -50%;transform:scale(calc(1 + var(--p) * 3.2));opacity:clamp(0, (0.24 - var(--p)) * 5, 0.9);
-  filter:drop-shadow(0 0 40px #00e5ff55) blur(calc(var(--p) * 14px));pointer-events:none}
+  filter:drop-shadow(0 0 40px #00e5ff55);pointer-events:none;will-change:transform,opacity}
 .cine-marca img{width:100%;height:auto;display:block}
 
 /* tipografia gigante em diagonal, deslizando em sentidos opostos */
 .cine-faixas{position:absolute;inset:-20% -40%;z-index:-1;display:flex;flex-direction:column;justify-content:center;gap:1vw;
-  transform:rotate(-12deg) scale(calc(0.9 + var(--b) * 0.15));opacity:var(--b);pointer-events:none}
+  transform:rotate(-12deg) scale(calc(0.9 + var(--b) * 0.15));opacity:var(--b);pointer-events:none;will-change:transform,opacity}
 .cine-faixa{white-space:nowrap;font:700 clamp(3.4rem,10vw,9.5rem)/0.95 Sora,"Segoe UI",system-ui,sans-serif;letter-spacing:-.04em;
   transform:translateX(calc((var(--p) - 0.5) * 70% * (1 - 2 * mod(var(--i), 2)) - 25%))}
 .cine-faixa:nth-child(odd) span{color:transparent;-webkit-text-stroke:1.5px #00e5ffaa}
@@ -102,7 +98,7 @@
 body.cine-on #mascot-layer{opacity:0;visibility:hidden}
 
 @media (max-width:700px){
-  .cine{height:calc(var(--ch) * 3.2)}
+  .cine{height:calc(var(--ch) * 2)}
   .cine-zen{--s:min(44vh,78vw)}
   .cine-letras b{--r:min(44vw,220px)}
   .cine-tela{--x:calc((var(--i) - 1) * 30vw);width:44vw}
@@ -110,6 +106,15 @@ body.cine-on #mascot-layer{opacity:0;visibility:hidden}
   .cine-legenda span{white-space:normal;max-width:86vw}
   .cine-explorar{width:84px;height:84px;bottom:24px}
   .cine-pontos{display:none}
+  /* celular: tira o que custa caro para a placa de vídeo e mantém o movimento liso */
+  .cine-grao,.cine-chao{display:none}
+  .cine-marca{filter:none}
+  .cine-zen-sprite{filter:none}
+  .cine-zen:hover{filter:none}
+  .cine-faixa:nth-child(even) span{background:none;color:#8ff4ffcc}
+  .cine-letras b{text-shadow:2px 2px 0 #93a3b8,4px 4px 0 #5a6a80,0 0 18px #00e5ff55;animation:none}
+  .cine-tela{box-shadow:0 20px 40px -20px #000;transform:translateX(var(--x)) translateZ(calc((1 - var(--c)) * -900px - 120px)) rotateY(calc((1 - var(--i)) * 18deg))}
+  .cine-explorar{backdrop-filter:none;background:#05070de6}
 }
 @media (prefers-reduced-motion:reduce){
   .cine{height:var(--ch)}

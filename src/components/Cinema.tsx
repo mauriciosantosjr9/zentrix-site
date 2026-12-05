@@ -16,44 +16,61 @@ export default function Cinema() {
     const el = raiz.current!;
     const pagina = el.closest(".page") as HTMLElement | null;
     const rolador: HTMLElement | Window = pagina && getComputedStyle(pagina).overflowY === "auto" ? pagina : window;
-    let alvo = 0, atual = 0, quadro = 0;
+    let alvo = 0, atual = 0, quadro = 0, alturaAntes = 0, antes = 0, cenaAntes = -1;
+    let pausado = false, pausei = false;
+    const toque = matchMedia("(pointer: coarse)").matches;
 
+    // o ZEN que passeia pelo site some (e para de medir a página) enquanto o filme está na tela
+    const aplicar = () => {
+      const ativa = !pagina || pagina.classList.contains("ativa");
+      const emCena = ativa && atual < 0.94;
+      const zen = (window as unknown as { zenMascot?: { hidden: boolean; setHidden: (v: boolean) => void } }).zenMascot;
+      if (emCena === pausado || !zen) return;
+      document.body.classList.toggle("cine-on", emCena);
+      if (emCena && !zen.hidden) { zen.setHidden(true); pausei = true; }       // não mexe se a pessoa o escondeu
+      else if (!emCena && pausei) { zen.setHidden(false); pausei = false; }
+      pausado = emCena;
+    };
     const medir = () => {
       const r = el.getBoundingClientRect();
       const topo = rolador === window ? 0 : (rolador as HTMLElement).getBoundingClientRect().top;
       const altura = rolador === window ? innerHeight : (rolador as HTMLElement).clientHeight;
-      el.style.setProperty("--ch", altura + "px");
+      if (altura !== alturaAntes) { alturaAntes = altura; el.style.setProperty("--ch", altura + "px"); }
       alvo = Math.min(1, Math.max(0, (topo - r.top) / Math.max(1, r.height - altura)));
+      aplicar();
       if (!quadro) quadro = requestAnimationFrame(passo);
     };
     // suaviza a rolagem: o filme "desliza" até a posição em vez de pular
-    const passo = () => {
-      atual += (alvo - atual) * 0.12;
+    // no celular o dedo já dá inércia: a resposta é quase imediata
+    const passo = (agora: number) => {
+      const dt = Math.min(64, antes ? agora - antes : 16); antes = agora;
+      atual += (alvo - atual) * (1 - Math.pow(1 - (toque ? 0.45 : 0.2), dt / 16.7));
       if (Math.abs(alvo - atual) < 0.0005) atual = alvo;
       el.style.setProperty("--p", atual.toFixed(4));
-      setCena(atual < 0.34 ? 0 : atual < 0.67 ? 1 : 2);
-      // o ZEN que passeia pelo site some enquanto o filme está na tela
-      const ativa = !pagina || pagina.classList.contains("ativa");
-      document.body.classList.toggle("cine-on", ativa && atual < 0.94);
-      quadro = atual === alvo ? 0 : requestAnimationFrame(passo);
+      const c = atual < 0.34 ? 0 : atual < 0.67 ? 1 : 2;
+      if (c !== cenaAntes) { cenaAntes = c; setCena(c); }
+      aplicar();
+      if (atual === alvo) { quadro = 0; antes = 0; } else quadro = requestAnimationFrame(passo);
     };
     const ponteiro = (e: PointerEvent) => {
       el.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3));
       el.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
     };
-    const tela = () => medir();
+    const tela = () => { medir(); setTimeout(medir, 1100); };
 
     rolador.addEventListener("scroll", medir, { passive: true });
     addEventListener("resize", medir);
     addEventListener("pointermove", ponteiro, { passive: true });
     document.addEventListener("zx:tela", tela);
     medir();
+    const inicio = setTimeout(medir, 800); // o roteador e o ZEN ficam prontos logo depois
     return () => {
       rolador.removeEventListener("scroll", medir);
       removeEventListener("resize", medir);
       removeEventListener("pointermove", ponteiro);
       document.removeEventListener("zx:tela", tela);
       cancelAnimationFrame(quadro);
+      clearTimeout(inicio);
       document.body.classList.remove("cine-on");
     };
   }, []);
