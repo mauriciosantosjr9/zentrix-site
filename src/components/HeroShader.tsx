@@ -90,16 +90,47 @@ function useFundoLiquido(ref: React.RefObject<HTMLCanvasElement | null>) {
 
 export default function HeroShader() {
   const fundo = useRef<HTMLCanvasElement>(null);
+  const grupo = useRef<HTMLDivElement>(null);
   useFundoLiquido(fundo);
+
+  // os cards inclinam em 3D seguindo o mouse e cada um acende um reflexo onde o cursor passa
+  useEffect(() => {
+    const g = grupo.current!, hs = g.closest(".hs") as HTMLElement;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let quadro = 0, ex = 0, ey = 0;
+    const mover = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      ex = e.clientX; ey = e.clientY;
+      if (quadro) return;
+      quadro = requestAnimationFrame(() => {
+        quadro = 0;
+        const r = g.getBoundingClientRect();
+        const nx = Math.max(-1, Math.min(1, (ex - (r.left + r.width / 2)) / (innerWidth / 2)));
+        const ny = Math.max(-1, Math.min(1, (ey - (r.top + r.height / 2)) / (innerHeight / 2)));
+        g.style.setProperty("--ry", (nx * 9).toFixed(2) + "deg");
+        g.style.setProperty("--rx", (-ny * 7).toFixed(2) + "deg");
+        g.querySelectorAll<HTMLElement>(".hs-tela").forEach((c) => {
+          const b = c.getBoundingClientRect();
+          c.style.setProperty("--gx", ((ex - b.left) / b.width * 100).toFixed(1) + "%");
+          c.style.setProperty("--gy", ((ey - b.top) / b.height * 100).toFixed(1) + "%");
+        });
+      });
+    };
+    const sair = () => { g.style.setProperty("--rx", "0deg"); g.style.setProperty("--ry", "0deg"); };
+    hs.addEventListener("pointermove", mover, { passive: true });
+    hs.addEventListener("pointerleave", sair);
+    return () => { hs.removeEventListener("pointermove", mover); hs.removeEventListener("pointerleave", sair); cancelAnimationFrame(quadro); };
+  }, []);
 
   return (
     <section className="hs" aria-labelledby="hs-titulo">
       <canvas className="hs-fundo" ref={fundo} aria-hidden="true" />
       <div className="hs-conteudo">
-        <div className="hs-telas" aria-hidden="true">
+        <div className="hs-telas" ref={grupo} aria-hidden="true">
           {PROJETOS.map(([img, nome], i) => (
             <figure className="hs-tela" key={img} style={{ "--i": i } as React.CSSProperties}>
               <img src={`assets/${img}.webp`} alt="" title={nome} />
+              <span className="hs-brilho" />
             </figure>
           ))}
           {/* o traço do "Z" atravessa as três telas */}
