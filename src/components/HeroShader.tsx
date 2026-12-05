@@ -125,6 +125,8 @@ export default function HeroShader() {
   return (
     <section className="hs" aria-labelledby="hs-titulo">
       <canvas className="hs-fundo" ref={fundo} aria-hidden="true" />
+      {/* rede de linhas que segue o mouse (a mesma de antes, desenhada por cima da luz) */}
+      <canvas id="net" aria-hidden="true" />
       <div className="hs-conteudo">
         <div className="hs-telas" ref={grupo} aria-hidden="true">
           {PROJETOS.map(([img, nome], i) => (

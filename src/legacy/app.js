@@ -135,9 +135,9 @@ if (!calm) {
     if (e.pointerType !== "mouse") return;
     const r = hero.getBoundingClientRect();
     mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
-    $("stage").style.transform = `perspective(900px) rotateY(${(mouse.x / r.width - .5) * 16}deg) rotateX(${(.5 - mouse.y / r.height) * 12}deg)`;
+    if ($("stage")) $("stage").style.transform = `perspective(900px) rotateY(${(mouse.x / r.width - .5) * 16}deg) rotateX(${(.5 - mouse.y / r.height) * 12}deg)`;
   });
-  hero.addEventListener("pointerleave", () => { mouse = null; $("stage").style.transform = ""; });
+  hero.addEventListener("pointerleave", () => { mouse = null; if ($("stage")) $("stage").style.transform = ""; });
   }
 }
 // trilha ambiente original, sintetizada no navegador (sem gravações de terceiros)
