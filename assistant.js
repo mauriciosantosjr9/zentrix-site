@@ -91,7 +91,7 @@
 
 
   /* ===== Atendimento rápido: 2 toques + nome, e o WhatsApp abre já com o pedido definido ===== */
-  const WA = "553182498648";
+  const WA = "5531982498648";
   const PACOTES = [
     ["Zentrix Web · R$ 394,50", "Zentrix Web (R$ 394,50)"],
     ["Zentrix Web 3D · R$ 724,50", "Zentrix Web 3D (R$ 724,50)"],

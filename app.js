@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const WHATSAPP = "553182498648"; // número da Zentrix: país + DDD + telefone
+const WHATSAPP = "5531982498648"; // número da Zentrix: país + DDD + telefone
 $("ano").textContent = new Date().getFullYear();
 
 function setOpen(button, panelOpen) { button.setAttribute("aria-expanded", panelOpen); }
