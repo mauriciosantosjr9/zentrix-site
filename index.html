@@ -388,6 +388,13 @@ main,footer{position:relative;z-index:2}
 .bf-add{margin:0 0 12px;padding:8px 10px;border:1px dashed #ffffff26;border-radius:10px;font-size:.78rem;line-height:1.4;color:#c3ccd1;text-align:center}
 .bf-add b{color:#fff}.bf-add s{margin-left:4px;color:#8a959b;font-size:.72rem}
 .bf-extras{grid-template-columns:1fr!important}
+
+.chat-actions.lead button.on{background:var(--cyan);color:#03101a;border-color:var(--cyan)}
+.chat-actions.lead button:disabled:not(.on){opacity:.35;cursor:default}
+.lead-nome{display:flex;gap:6px;align-self:stretch}
+.lead-nome input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid #00e5ff66;background:#0b1422;color:var(--txt);font:inherit;font-size:.88rem}
+.lead-nome button{padding:9px 14px;border-radius:10px;border:0;background:#25d366;color:#04140a;font:700 .8rem Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#chip-lead{background:var(--cyan);color:#03101a;border-color:var(--cyan);font-weight:700}
 </style>
 </head>
 <body>
@@ -459,7 +466,7 @@ main,footer{position:relative;z-index:2}
         <p class="bf-add">+ Identidade visual completa por <b>R$ 295,00</b> <s>R$ 590,00</s></p>
         <div class="bf-price"><div class="bf-old"><s>R$ 789,00</s><span class="bf-off">-50%</span></div>
           <p><small>por apenas</small><b>R$ 394<i>,50</i></b></p></div>
-        <a class="bf-buy" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix%21%20Quero%20o%20pacote%20Web%20da%20Black%20Friday." target="_blank" rel="noopener noreferrer">Quero este</a>
+        <a class="bf-buy" data-pkg="Zentrix Web (R$ 394,50)" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix%21%20Quero%20o%20pacote%20Web%20da%20Black%20Friday." target="_blank" rel="noopener noreferrer">Quero este</a>
       </article>
       <article class="bf-card" style="--i:1">
         <div class="bf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg></div>
@@ -468,7 +475,7 @@ main,footer{position:relative;z-index:2}
         <p class="bf-add">+ Identidade visual completa por <b>R$ 295,00</b> <s>R$ 590,00</s></p>
         <div class="bf-price"><div class="bf-old"><s>R$ 1.449,00</s><span class="bf-off">-50%</span></div>
           <p><small>por apenas</small><b>R$ 724<i>,50</i></b></p></div>
-        <a class="bf-buy" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix%21%20Quero%20o%20pacote%20Web%203D%20da%20Black%20Friday." target="_blank" rel="noopener noreferrer">Quero este</a>
+        <a class="bf-buy" data-pkg="Zentrix Web 3D (R$ 724,50)" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix%21%20Quero%20o%20pacote%20Web%203D%20da%20Black%20Friday." target="_blank" rel="noopener noreferrer">Quero este</a>
       </article>
       <article class="bf-card" style="--i:2">
         <div class="bf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></div>
@@ -477,7 +484,7 @@ main,footer{position:relative;z-index:2}
         <p class="bf-add">+ Identidade visual completa por <b>R$ 295,00</b> <s>R$ 590,00</s></p>
         <div class="bf-price"><div class="bf-old"><s>R$ 2.949,00</s><span class="bf-off">-50%</span></div>
           <p><small>por apenas</small><b>R$ 1.474<i>,50</i></b></p></div>
-        <a class="bf-buy" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix%21%20Quero%20o%20pacote%20Business%20da%20Black%20Friday." target="_blank" rel="noopener noreferrer">Quero este</a>
+        <a class="bf-buy" data-pkg="Zentrix Business (R$ 1.474,50)" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix%21%20Quero%20o%20pacote%20Business%20da%20Black%20Friday." target="_blank" rel="noopener noreferrer">Quero este</a>
       </article>
       <article class="bf-card bf-gold" style="--i:3"><span class="bf-tag">Mais completo</span>
         <div class="bf-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></div>
@@ -485,7 +492,7 @@ main,footer{position:relative;z-index:2}
         <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Tudo do pacote Business</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Criação de logomarca</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Identidade visual completa</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Paleta de cores e tipografia</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Aplicativo Shimeji personalizado</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Estruturação completa da presença digital</li></ul>
         <div class="bf-price"><div class="bf-old"><s>R$ 3.999,00</s><span class="bf-off">-50%</span></div>
           <p><small>por apenas</small><b>R$ 1.999<i>,50</i></b></p></div>
-        <a class="bf-buy" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix%21%20Quero%20o%20pacote%20Complete%20da%20Black%20Friday." target="_blank" rel="noopener noreferrer">Quero este</a>
+        <a class="bf-buy" data-pkg="Zentrix Complete (R$ 1.999,50)" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix%21%20Quero%20o%20pacote%20Complete%20da%20Black%20Friday." target="_blank" rel="noopener noreferrer">Quero este</a>
       </article>
     </div>
     <div class="bf-extras">
@@ -564,10 +571,12 @@ main,footer{position:relative;z-index:2}
     </div>
     <form id="brief">
       <label>Seu nome<input name="nome" required autocomplete="name"></label>
-      <label>Nome da empresa<input name="empresa" required autocomplete="organization"></label>
-      <label>Solução desejada<select name="solucao"><option>Site profissional</option><option>Personagem digital</option><option>Aplicativo</option><option>NFC</option><option>Projeto completo</option></select></label>
+      <label>Empresa (opcional)<input name="empresa" autocomplete="organization"></label>
+      <label>O que você quer contratar<select name="solucao"><option>Zentrix Web (R$ 394,50)</option><option>Zentrix Web 3D (R$ 724,50)</option><option>Zentrix Business (R$ 1.474,50)</option><option>Zentrix Complete (R$ 1.999,50)</option><option>Personagem 3D</option><option>Aplicativo Android</option><option>Chaveiro/tag NFC</option><option>Ainda não sei, quero uma indicação</option></select></label>
+      <label>Prazo<select name="prazo"><option>O quanto antes</option><option>Neste mês</option><option>Só pesquisando</option></select></label>
+      
+      <label>Detalhes (opcional)<textarea name="projeto" rows="3" placeholder="Ex.: loja de roupas, quero vender pelo site"></textarea></label>
       <label>Projeto de referência (opcional)<input name="projeto_referencia" placeholder="Ex.: um site do nosso portfólio"></label>
-      <label>Conte sobre seu projeto<textarea name="projeto" required></textarea></label>
       <button class="btn" type="submit">Enviar pelo WhatsApp →</button>
       <small id="status" role="status">O WhatsApp abre com o texto pronto. A mensagem só é enviada quando você confirmar no aplicativo.</small>
       <textarea id="result" readonly hidden aria-label="Briefing preparado"></textarea>
@@ -597,7 +606,7 @@ main,footer{position:relative;z-index:2}
 <section id="chat" role="dialog" aria-labelledby="chat-title" hidden>
   <header class="chat-head"><div><strong id="chat-title">ZEN</strong><small>Assistente virtual automático</small></div><button id="chat-close" type="button" aria-label="Fechar assistente">×</button></header>
   <div id="chat-log" role="log" aria-live="polite"></div>
-  <div id="chat-chips"><button type="button">Quais são as soluções?</button><button type="button">Ver portfólio</button><button type="button">Quanto custa?</button><button type="button">Como funciona?</button></div>
+  <div id="chat-chips"><button type="button" id="chip-lead">Quero contratar</button><button type="button">Quais são as soluções?</button><button type="button">Ver portfólio</button><button type="button">Quanto custa?</button><button type="button">Como funciona?</button></div>
   <form id="chat-form"><input id="chat-input" aria-label="Sua pergunta" placeholder="Escreva sua pergunta" maxlength="200" autocomplete="off"><button type="submit">Enviar</button></form>
   <div class="chat-foot"><span>Respostas automáticas. A conversa não é enviada.</span><button id="chat-mascot" type="button">Esconder mascote</button></div>
 </section>

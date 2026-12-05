@@ -15,7 +15,8 @@ $("brief").addEventListener("submit", e => {
   required.forEach(field => field.setCustomValidity(field.value.trim() ? "" : "Preencha este campo."));
   if (!e.target.reportValidity()) return;
   const d = new FormData(e.target);
-  $("result").value = `Olá, Zentrix!\nNome: ${d.get("nome")}\nEmpresa: ${d.get("empresa")}\nSolução: ${d.get("solucao")}\nProjeto: ${d.get("projeto")}${d.get("projeto_referencia") ? "\nReferência: " + d.get("projeto_referencia") : ""}`;
+  const extra = (r, v) => (v && String(v).trim() ? "\n" + r + ": " + String(v).trim() : "");
+  $("result").value = "Olá, Zentrix! Sou " + d.get("nome").trim() + ".\nTenho interesse em: " + d.get("solucao") + "\nPrazo: " + d.get("prazo") + extra("Empresa", d.get("empresa")) + extra("Detalhes", d.get("projeto")) + extra("Referência", d.get("projeto_referencia")) + "\n(Vim pelo site)";
   $("result").hidden = $("copy").hidden = false;
   document.dispatchEvent(new CustomEvent("zx:briefing"));
   // abre a conversa com o briefing preenchido; a pessoa confirma o envio no WhatsApp
