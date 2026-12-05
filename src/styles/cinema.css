@@ -39,6 +39,9 @@
 /* enquanto a abertura está na tela, o ZEN que passeia pelo site descansa */
 #mascot-layer{transition:opacity .4s}
 body.cine-on #mascot-layer{opacity:0;visibility:hidden}
+/* e o contrário: quando o ZEN interativo aparece, o robô da abertura some (nunca os dois juntos) */
+.cine-zen{transition:translate .6s cubic-bezier(.2,.8,.2,1),opacity .35s}
+body:not(.cine-on) .cine-zen{opacity:0;pointer-events:none}
 
 @media (max-width:700px){
   .cine{height:calc(var(--ch) * 1.5)}

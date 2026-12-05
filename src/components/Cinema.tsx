@@ -19,13 +19,12 @@ export default function Cinema() {
 
     // o ZEN que passeia pelo site descansa (e para de medir a página) enquanto a abertura está na tela
     const aplicar = () => {
+      const emCena = (!pagina || pagina.classList.contains("ativa")) && atual < 0.6;
+      if (emCena !== pausado) { document.body.classList.toggle("cine-on", emCena); pausado = emCena; }
       const z = zen();
-      const emCena = (!pagina || pagina.classList.contains("ativa")) && atual < 0.9;
-      if (emCena === pausado || !z) return;
-      document.body.classList.toggle("cine-on", emCena);
-      if (emCena && !z.hidden) { z.setHidden(true); pausei = true; }   // não mexe se a pessoa o escondeu
+      if (!z) return;
+      if (emCena && !pausei && !z.hidden) { z.setHidden(true); pausei = true; }   // não mexe se a pessoa o escondeu
       else if (!emCena && pausei) { z.setHidden(false); pausei = false; }
-      pausado = emCena;
     };
     const passo = (agora: number) => {
       const dt = Math.min(64, antes ? agora - antes : 16); antes = agora;
