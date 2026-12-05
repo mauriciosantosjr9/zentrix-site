@@ -398,6 +398,10 @@ main,footer{position:relative;z-index:2}
 .lead-nome input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid #00e5ff66;background:#0b1422;color:var(--txt);font:inherit;font-size:.88rem}
 .lead-nome button{padding:9px 14px;border-radius:10px;border:0;background:#25d366;color:#04140a;font:700 .8rem Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 #chip-lead{background:var(--cyan);color:#03101a;border-color:var(--cyan);font-weight:700}
+
+.bf-man{flex:1}.bf-man-l{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.bf-man-l li{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;background:#ffffff08;font-size:.82rem;color:var(--muted)}
+.bf-man-l b{color:#fff;font-size:.88rem;white-space:nowrap}.bf-man-n{display:block;margin-top:6px;font-size:.72rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -501,8 +505,8 @@ main,footer{position:relative;z-index:2}
         <a class="bf-marca-btn" href="https://wa.me/553182498648" data-pkg="Logomarca e identidade visual (R$ 150,00)">Quero minha marca</a></div>
         <div class="bf-mini"><s>R$ 300,00</s><b>R$ 150,00</b></div></div>
       <div class="bf-extra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
-        <div><h3>Manutenção mensal</h3><p>Suporte, atualizações e ajustes para o seu projeto sempre no ar.</p></div>
-        <div class="bf-mini"><small>a partir de</small><b>R$ 49,90</b></div></div>
+        <div class="bf-man"><h3>Manutenção mensal</h3><p>Suporte, atualizações e ajustes para o seu projeto sempre no ar.</p>
+          <ul class="bf-man-l"><li><span>Web</span><b>R$ 49,90</b></li><li><span>Web 3D</span><b>R$ 79,90</b></li><li><span>Business</span><b>R$ 149,90</b></li><li><span>Complete</span><b>R$ 199,90</b></li></ul><small class="bf-man-n">por mês</small></div></div>
     </div>
     <p class="bf-cta"><a class="btn" href="https://wa.me/553182498648?text=Ol%C3%A1%2C%20Zentrix!%20Quero%20aproveitar%20a%20Black%20Friday." target="_blank" rel="noopener noreferrer">Quero aproveitar a oferta</a></p>
   </div>
