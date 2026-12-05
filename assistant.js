@@ -23,13 +23,13 @@
   // a ordem importa: assuntos específicos vêm antes dos gerais
   const TOPICS = [
     { keys: /preco|valor|custa|quanto|orcamento/, text: "Na Black Friday (até 2 de janeiro) os pacotes vão de R$ 394,50 (Web) a R$ 1.999,50 (Complete). Quer que eu já te encaminhe?", actions: [["Escolher pacote", () => lead()], see("Ver pacotes", "ofertas")] },
-    { keys: /prazo|demora|quando fica|tempo para/, text: "Ainda não tenho um prazo padrão para informar. Ele depende do escopo do projeto. Descreva sua ideia no briefing.", actions: [want("Montar briefing")] },
+    { keys: /prazo|demora|quando fica|tempo para/, text: "O prazo depende do pacote e do conteúdo. Me diga o que você quer contratar que a equipe responde com o prazo pelo WhatsApp.", actions: [want("Montar briefing")] },
     { keys: /whats|contato|telefone|email|e-mail|falar com|atendente|humano/, text: "Você pode falar com a Zentrix pelo WhatsApp, ou preencher o formulário para enviar seu briefing.", actions: [["Abrir WhatsApp", () => lead()], want("Ir ao formulário")] },
     { keys: /nfc|chaveiro|tag|aproxima/, text: "No NFC, um chaveiro ou tag configurado abre o seu endereço digital quando é aproximado de um aparelho compatível.", actions: [["Quero NFC", () => lead("Chaveiro/tag NFC")]] },
     { keys: /personagem|mascote|avatar|robo/, text: "Criamos personagens personalizados para representar a sua empresa e gerar reconhecimento. Eu sou um exemplo de personagem no site!", actions: [["Quero um personagem", () => lead("Personagem 3D")]], move: "cheer" },
     { keys: /aplicativo|\bapps?\b|android/, text: "Planejamos aplicativos e experiências interativas que aproximam a sua marca do dia a dia do cliente.", actions: [["Quero um aplicativo", () => lead("Aplicativo Android")]] },
     { keys: /portfolio|projeto.*(feito|criado|pronto)|exemplo|trabalho|morada|cuidado|manipulacao/, text: "Você pode conhecer três projetos: Morada Lume, Cuidado Além do Tempo e Mestre da Manipulação.", actions: [see("Ver portfólio", "portfolio")], move: "point" },
-    { keys: /celular|mobile|responsivo/, text: "O desenvolvimento web é planejado para diferentes tamanhos de tela, inclusive celular.", actions: [see("Ver dúvidas", "duvidas")] },
+    { keys: /celular|mobile|responsivo/, text: "Sim. Todo site é feito e testado para celular, tablet e computador.", actions: [see("Ver dúvidas", "duvidas")] },
     { keys: /como funciona|processo|etapa|metodo/, text: "São quatro etapas: diagnóstico, estratégia, criação e entrega.", actions: [see("Ver o método", "processo")] },
     { keys: /site|landing|pagina|loja/, text: "Criamos landing pages e sites comerciais responsivos, com navegação clara, conteúdo estratégico e foco em conversão.", actions: [["Quero um site", () => lead("Zentrix Web (R$ 394,50)")]] },
     { keys: /servico|solucao|solucoes|oferec|fazem|faz o que|ajuda/, text: "Temos quatro soluções: sites, personagens digitais, aplicativos e NFC. Você pode começar com uma e evoluir depois.", actions: [see("Ver soluções", "solucoes"), ["Projeto completo", () => lead("Zentrix Complete (R$ 1.999,50)")]] },
@@ -114,22 +114,32 @@
     setTimeout(() => { add(texto, "bot"); if (mascot()) mascot().talking = performance.now() + 2000; depois && depois(); }, 300);
   }
   function lead(pacote) {
-    open();
+    open(); panel.classList.add("lead-on");
     const pedido = {};
     const passoPrazo = () => falar("Para quando você precisa?", () => botoes(PRAZOS.map(x => [x, x]), v => { pedido.prazo = v; passoNome(); }));
     const passoNome = () => falar("Último passo: como posso te chamar?", () => {
-      const f = document.createElement("form"); f.className = "lead-nome";
-      const i = document.createElement("input"); i.required = true; i.maxLength = 60; i.placeholder = "Seu nome"; i.autocomplete = "name"; i.setAttribute("aria-label", "Seu nome");
-      const b = document.createElement("button"); b.type = "submit"; b.textContent = "Abrir WhatsApp";
-      f.append(i, b); log.append(f); log.scrollTop = log.scrollHeight; i.focus({ preventScroll: true });
-      f.onsubmit = e => {
-        e.preventDefault(); const nome = i.value.trim(); if (!nome) return;
-        i.disabled = b.disabled = true;
-        const msg = `Olá, Zentrix! Sou ${nome}.\nTenho interesse em: ${pedido.pacote}\nPrazo: ${pedido.prazo}\n(Vim pelo site)`;
-        document.dispatchEvent(new CustomEvent("zx:assunto", { detail: "lead" }));
-        window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-        falar("Pronto! O WhatsApp abriu com sua mensagem. É só tocar em enviar.");
+      // o botão final é um link de verdade: celulares (inclusive iPhone) nunca bloqueiam
+      const f = document.createElement("div"); f.className = "lead-nome";
+      const i = document.createElement("input"); i.maxLength = 60; i.placeholder = "Seu nome"; i.autocomplete = "name"; i.enterKeyHint = "go"; i.setAttribute("aria-label", "Seu nome");
+      const b = document.createElement("a"); b.className = "wa-go"; b.dataset.direct = "1"; b.target = "_blank"; b.rel = "noopener noreferrer"; b.textContent = "Abrir WhatsApp";
+      const montar = () => {
+        const nome = i.value.trim();
+        const msg = `Olá, Zentrix!${nome ? " Sou " + nome + "." : ""}
+Tenho interesse em: ${pedido.pacote}
+Prazo: ${pedido.prazo}
+(Vim pelo site)`;
+        b.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+        b.classList.toggle("pronto", !!nome);
       };
+      i.addEventListener("input", montar); montar();
+      i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); b.click(); } });
+      b.addEventListener("click", e => {
+        if (!i.value.trim()) { e.preventDefault(); i.focus(); i.placeholder = "Digite seu nome primeiro"; return; }
+        document.dispatchEvent(new CustomEvent("zx:assunto", { detail: "lead" }));
+        falar("Pronto! O WhatsApp abriu com sua mensagem. É só tocar em enviar.");
+      });
+      f.append(i, b); log.append(f); log.scrollTop = log.scrollHeight;
+      if (innerWidth > 700) i.focus({ preventScroll: true });
     });
     if (pacote) { pedido.pacote = pacote; falar(`Ótima escolha: ${pacote}.`, passoPrazo); }
     else falar("Para te atender mais rápido: o que você quer contratar?", () => botoes(PACOTES, v => { pedido.pacote = v; passoPrazo(); }));
@@ -138,16 +148,19 @@
   // todo link de WhatsApp do site passa pelas perguntas rápidas
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href*="wa.me"]');
-    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!a || a.dataset.direct || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     lead(a.dataset.pkg || null);
   });
   // o mascote comenta a seção que está na tela (uma vez cada)
   const TIPS = { solucoes: "Quatro soluções para a sua marca!", portfolio: "Olha os projetos que já ganharam forma.", processo: "Da ideia ao lançamento, passo a passo.", duvidas: "Ficou com dúvida? Me chame.", contato: "Vamos montar seu briefing?" };
-  if ("IntersectionObserver" in window) {
-    const seen = new IntersectionObserver(list => list.forEach(entry => {
-      if (entry.isIntersecting && panel.hidden) { mascot()?.say(TIPS[entry.target.id]); seen.unobserve(entry.target); }
-    }), { rootMargin: "-40% 0px -45% 0px" });
-    Object.keys(TIPS).forEach(id => seen.observe($(id)));
+  const ditas = new Set();
+  const dica = id => { if (TIPS[id] && !ditas.has(id) && panel.hidden) { ditas.add(id); mascot()?.say(TIPS[id]); } };
+  if (document.body.classList.contains("paged")) {
+    // site em telas: a dica vem quando a pessoa abre a tela
+    document.addEventListener("zx:tela", e => { const pg = $("pg-" + e.detail); const id = pg && Object.keys(TIPS).find(k => pg.contains($(k))); if (id) setTimeout(() => dica(id), 1100); });
+  } else if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver(list => list.forEach(entry => { if (entry.isIntersecting) { dica(entry.target.id); seen.unobserve(entry.target); } }), { rootMargin: "-40% 0px -45% 0px" });
+    Object.keys(TIPS).forEach(id => $(id) && seen.observe($(id)));
   }
 })();

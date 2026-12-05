@@ -20,8 +20,12 @@ $("brief").addEventListener("submit", e => {
   $("result").hidden = $("copy").hidden = false;
   document.dispatchEvent(new CustomEvent("zx:briefing"));
   // abre a conversa com o briefing preenchido; a pessoa confirma o envio no WhatsApp
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent($("result").value)}`, "_blank", "noopener,noreferrer");
-  $("status").textContent = "Abrindo o WhatsApp. Toque em enviar na conversa. Se não abrir, use o botão verde ou copie o texto.";
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent($("result").value)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+  // link direto de reserva: se o celular bloquear a abertura automática, um toque resolve
+  const st = $("status"); st.textContent = "Abrindo o WhatsApp. Se não abrir sozinho, toque aqui: ";
+  const go = document.createElement("a"); go.className = "wa-go pronto"; go.dataset.direct = "1"; go.href = url; go.target = "_blank"; go.rel = "noopener noreferrer"; go.textContent = "Abrir WhatsApp";
+  st.append(go);
 });
 $("copy").onclick = async () => {
   let copied = false;
@@ -204,7 +208,7 @@ addEventListener("keydown", e => {
   let timer;
   function tick() {
     const agora = Date.now();
-    if (agora >= SAI) { box.hidden = true; document.querySelector('.dd-pacotes')?.remove(); document.querySelectorAll('footer a[href="#ofertas"]').forEach(a => a.remove()); clearInterval(timer); return; }
+    if (agora >= SAI) { box.hidden = true; document.querySelector('#rail a[data-pg="ofertas"]')?.remove(); document.getElementById('pg-ofertas')?.remove(); document.querySelectorAll('a[href="#pg-ofertas"]').forEach(x => { x.href = '#pg-solucoes'; const s = x.querySelector('span'); if (s) s.textContent = 'Soluções'; }); document.querySelector('.dd-pacotes')?.remove(); document.querySelectorAll('footer a[href="#ofertas"]').forEach(a => a.remove()); clearInterval(timer); return; }
     const falta = Math.max(0, FIM - agora);
     if (!falta) {
       $id("bf-label").textContent = "Última chance: preços válidos até 2 de janeiro";
@@ -319,6 +323,7 @@ addEventListener("keydown", e => {
   const links = [...rail.querySelectorAll("a[data-pg]")], ind = rail.querySelector(".rail-ind");
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let atual = -1, ocupado = false;
+  const tot = rail.querySelector(".rail-count"); if (tot) tot.lastChild.textContent = " / " + String(pages.length).padStart(2, "0");
 
   const moverInd = () => {
     const a = links[atual]; if (!a || !ind) return;
@@ -331,6 +336,7 @@ addEventListener("keydown", e => {
     const n = document.getElementById("pg-n"); if (n) n.textContent = String(atual + 1).padStart(2, "0");
     const pr = document.getElementById("progress"); if (pr) pr.style.transform = `scaleX(${(atual + 1) / pages.length})`;
     document.title = `${pages[atual].dataset.titulo} | ZENTRIX`;
+    document.dispatchEvent(new CustomEvent("zx:tela", { detail: ids[atual] }));
     moverInd();
   };
   // pede aos efeitos que dependem de rolagem (ZEN, objetos 3D) para se recalcularem

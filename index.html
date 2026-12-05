@@ -485,6 +485,12 @@ main::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;o
 main.troca::after{animation:fxLuz .9s ease-out}
 @keyframes fxLuz{0%{opacity:1;background-position:100% 0}100%{opacity:0;background-position:-50% 0}}
 @media(prefers-reduced-motion:reduce){.page.entra,.page.sai,.page.entra *{animation-duration:.01s!important;animation-delay:0s!important}main.troca::after{animation:none}}
+
+#chat.lead-on #chat-chips{display:none}
+.lead-nome{display:flex;gap:6px;align-self:stretch}
+.wa-go{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:10px;background:#25d36655;color:#04140a;font:700 .82rem Inter,system-ui,sans-serif;white-space:nowrap;text-decoration:none;transition:background .2s}
+.wa-go.pronto{background:#25d366}
+#status .wa-go{margin-left:6px;padding:6px 12px}
 </style>
 </head>
 <body>
