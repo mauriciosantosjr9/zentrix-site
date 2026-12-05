@@ -1,10 +1,12 @@
 import React from 'react';
+import Cinema from './Cinema';
 
 /* Mesma marcação e classes do index.html original. */
 export default function PageInicio() {
   return (
     <>
 <div className="page" id="pg-inicio" data-titulo="Início">
+<Cinema />
 <div className="hero">
   <canvas id="net" aria-hidden="true"></canvas>
   <div className="wrap">
