@@ -1,10 +1,7 @@
 import { useEffect, useRef } from "react";
 
-/* Abertura da tela inicial: a marca e o ZEN em destaque, com uma transição curta e suave
-   conduzida pela rolagem até o conteúdo. Poucos elementos, tudo leve para o celular. */
-
-type Zen = { hidden: boolean; setHidden: (v: boolean) => void; onOpen?: () => void };
-const zen = () => (window as unknown as { zenMascot?: Zen }).zenMascot;
+/* Abertura da tela inicial: a marca em destaque, com uma transição curta e suave
+   conduzida pela rolagem até o conteúdo. O ZEN interativo continua passeando pela tela. */
 
 export default function Cinema() {
   const raiz = useRef<HTMLDivElement>(null);
@@ -15,23 +12,13 @@ export default function Cinema() {
     // no site em telas quem rola é a própria tela (decidido na hora: o modo "telas" liga depois do React)
     const rolaATela = () => !!pagina && getComputedStyle(pagina).overflowY === "auto";
     const toque = matchMedia("(pointer: coarse)").matches;
-    let alvo = 0, atual = 0, quadro = 0, alturaAntes = 0, antes = 0, pausado = false, pausei = false;
+    let alvo = 0, atual = 0, quadro = 0, alturaAntes = 0, antes = 0;
 
-    // o ZEN que passeia pelo site descansa (e para de medir a página) enquanto a abertura está na tela
-    const aplicar = () => {
-      const emCena = (!pagina || pagina.classList.contains("ativa")) && atual < 0.6;
-      if (emCena !== pausado) { document.body.classList.toggle("cine-on", emCena); pausado = emCena; }
-      const z = zen();
-      if (!z) return;
-      if (emCena && !pausei && !z.hidden) { z.setHidden(true); pausei = true; }   // não mexe se a pessoa o escondeu
-      else if (!emCena && pausei) { z.setHidden(false); pausei = false; }
-    };
     const passo = (agora: number) => {
       const dt = Math.min(64, antes ? agora - antes : 16); antes = agora;
       atual += (alvo - atual) * (1 - Math.pow(1 - (toque ? 0.5 : 0.22), dt / 16.7));
       if (Math.abs(alvo - atual) < 0.0005) atual = alvo;
       el.style.setProperty("--p", atual.toFixed(4));
-      aplicar();
       if (atual === alvo) { quadro = 0; antes = 0; } else quadro = requestAnimationFrame(passo);
     };
     const medir = () => {
@@ -41,13 +28,7 @@ export default function Cinema() {
       const altura = naTela ? pagina!.clientHeight : innerHeight;
       if (altura !== alturaAntes) { alturaAntes = altura; el.style.setProperty("--ch", altura + "px"); }
       alvo = Math.min(1, Math.max(0, (topo - r.top) / Math.max(1, r.height - altura)));
-      aplicar();
       if (!quadro) quadro = requestAnimationFrame(passo);
-    };
-    const ponteiro = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      el.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3));
-      el.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
     };
     const tela = () => { medir(); setTimeout(medir, 1100); };
 
@@ -57,20 +38,17 @@ export default function Cinema() {
     // a altura da tela muda no celular (barra do navegador, giro): o palco acompanha
     const obs = new ResizeObserver(medir);
     obs.observe(pagina ?? document.documentElement);
-    addEventListener("pointermove", ponteiro, { passive: true });
     document.addEventListener("zx:tela", tela);
     medir();
-    const inicio = setTimeout(medir, 800); // o roteador e o ZEN ficam prontos logo depois
+    const inicio = setTimeout(medir, 800); // o modo "telas" liga logo depois
     return () => {
       pagina?.removeEventListener("scroll", medir);
       removeEventListener("scroll", medir);
       removeEventListener("resize", medir);
       obs.disconnect();
-      removeEventListener("pointermove", ponteiro);
       document.removeEventListener("zx:tela", tela);
       cancelAnimationFrame(quadro);
       clearTimeout(inicio);
-      document.body.classList.remove("cine-on");
     };
   }, []);
 
@@ -90,10 +68,6 @@ export default function Cinema() {
         <div className="cine-conteudo">
           <p className="cine-sobre">Inteligência e inovação digital</p>
           <img className="cine-marca" src="assets/nome.webp" alt="Zentrix" />
-          <button type="button" className="cine-zen" onClick={() => zen()?.onOpen?.()} aria-label="Falar com o ZEN, assistente da Zentrix">
-            <span className="cine-zen-sprite" />
-            <span className="cine-zen-sombra" />
-          </button>
           <p className="cine-legenda">Sites, personagens 3D, aplicativos e NFC para a sua marca.</p>
         </div>
 
