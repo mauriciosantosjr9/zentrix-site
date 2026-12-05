@@ -78,7 +78,7 @@
   $("chat-close").onclick = () => close(true);
   $("chat-mascot").onclick = e => {
     const hide = !mascot().hidden;
-    mascot().setHidden(hide); e.target.textContent = hide ? "Mostrar mascote" : "Esconder mascote";
+    mascot().setHidden(hide); e.target.textContent = hide ? "Mostrar mascote" : "Esconder mascote"; document.body.classList.toggle("zen-off", hide);
   };
   form.addEventListener("submit", e => {
     e.preventDefault();
@@ -87,7 +87,9 @@
   });
   chips.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.id === "chip-lead") lead(); else answer(b.textContent); });
   addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) close(true); });
-  if (mascot()) mascot().onOpen = open;
+  if (mascot()) mascot().onOpen = open; else document.body.classList.add("zen-off");
+  // o próprio ZEN abre o painel; o botão "Falar com o ZEN" só aparece se o mascote estiver escondido
+  if (mascot()?.hidden) document.body.classList.add("zen-off");
 
 
   /* ===== Atendimento rápido: 2 toques + nome, e o WhatsApp abre já com o pedido definido ===== */
