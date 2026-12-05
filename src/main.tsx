@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles/site.css";
-import "./styles/cinema.css";
+import "./styles/hero.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

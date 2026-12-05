@@ -91,7 +91,8 @@ if (!calm) {
     });
   });
 
-  // rede de partículas conectadas no topo
+  // rede de partículas conectadas no topo (só se a tela inicial antiga existir)
+  if (document.getElementById("net")) {
   const canvas = $("net"), ctx = canvas.getContext("2d"), hero = canvas.parentElement;
   let w, h, dots = [], frame = 0, visible = true, mouse = null;
   const size = () => {
@@ -137,6 +138,7 @@ if (!calm) {
     $("stage").style.transform = `perspective(900px) rotateY(${(mouse.x / r.width - .5) * 16}deg) rotateX(${(.5 - mouse.y / r.height) * 12}deg)`;
   });
   hero.addEventListener("pointerleave", () => { mouse = null; $("stage").style.transform = ""; });
+  }
 }
 // trilha ambiente original, sintetizada no navegador (sem gravações de terceiros)
 (() => {
