@@ -6,6 +6,7 @@ import PageInicio from "./components/PageInicio";
 import PageOfertas from "./components/PageOfertas";
 import PageSolucoes from "./components/PageSolucoes";
 import PagePortfolio from "./components/PagePortfolio";
+import PageBrinque from "./components/PageBrinque";
 import PageProcesso from "./components/PageProcesso";
 import PageContato from "./components/PageContato";
 import Floating from "./components/Floating";
@@ -37,6 +38,7 @@ export default function App() {
         <PageOfertas />
         <PageSolucoes />
         <PagePortfolio />
+        <PageBrinque />
         <PageProcesso />
         <PageContato />
       </main>

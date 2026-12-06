@@ -1,0 +1,50 @@
+/* ===== Tela "Brinque com o ZEN" ===== */
+.bz{padding-block:44px 28px}
+.bz .head{text-align:center;max-width:640px;margin:0 auto 26px}
+.bz-palco{--aura:#00e5ff;--giro:0deg;position:relative;isolation:isolate;overflow:hidden;height:clamp(300px,50vh,440px);max-width:980px;margin:0 auto;border-radius:24px;
+  border:1px solid #ffffff1c;background:linear-gradient(180deg,#05070d,#0a1220);box-shadow:0 30px 80px -40px #000,0 0 0 1px #00e5ff10 inset;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bz-aura{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 50% 70% at 50% 80%,color-mix(in srgb,var(--aura) 38%,transparent),transparent 70%);transition:background .6s}
+.bz-chao{position:absolute;left:-10%;right:-10%;bottom:0;height:34%;z-index:-1;transform:perspective(500px) rotateX(58deg);transform-origin:50% 100%;
+  background-image:linear-gradient(color-mix(in srgb,var(--aura) 36%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--aura) 36%,transparent) 1px,transparent 1px);background-size:44px 44px;
+  mask-image:linear-gradient(to top,#000 20%,transparent 95%)}
+.bz-zen{position:absolute;left:0;bottom:0;display:block;pointer-events:none;filter:hue-rotate(var(--giro)) drop-shadow(0 8px 18px color-mix(in srgb,var(--aura) 45%,transparent));will-change:transform}
+.bz-balao{position:absolute;left:0;top:0;z-index:2;width:max-content;max-width:min(240px,70%);padding:9px 14px;border-radius:14px;border:1px solid var(--aura);background:#0b1826f2;color:var(--txt);font-size:.86rem;line-height:1.4;opacity:0;transition:opacity .3s;pointer-events:none}
+
+.bz-painel{display:grid;gap:18px;max-width:980px;margin:22px auto 0}
+.bz-progresso{display:grid;gap:8px}
+.bz-contagem{color:var(--muted);font-size:.9rem}.bz-contagem b{color:var(--cyan);font:700 1.15rem Sora,system-ui,sans-serif}
+.bz-barra{height:6px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.bz-barra i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 14px #00e5ff88;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+.bz-truques{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.bz-truques button{padding:13px 10px;border-radius:14px;border:1px solid var(--line2);background:#0c121e;color:var(--txt);font:600 .88rem Inter,system-ui,sans-serif;cursor:pointer;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s,box-shadow .25s}
+.bz-truques button:hover:not(:disabled){transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 12px 28px -14px #00e5ff}
+.bz-truques button:disabled{opacity:.55;cursor:wait}
+.bz-truques button.feito{border-color:#00e5ff66;background:linear-gradient(160deg,#0a2230,#0c121e)}
+.bz-truques button.feito::before{content:"✓ ";color:var(--cyan)}
+
+.bz-cores{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.86rem}
+.bz-cores button{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff2a;background:var(--c);cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.bz-cores button:hover{transform:scale(1.15)}
+.bz-cores button.on{border-color:#fff;box-shadow:0 0 0 3px #05070d,0 0 18px var(--c)}
+
+.bz-convite{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:980px;margin:26px auto 0;padding:22px 26px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(160deg,#0c121e,#08101a);transition:border-color .5s,box-shadow .5s}
+.bz-convite h3{margin:0 0 6px;font-size:1.15rem}.bz-convite p{margin:0;color:var(--muted);max-width:560px}
+.bz-convite.ok{border-color:#00e5ff88;box-shadow:0 0 50px -18px #00e5ff}
+
+/* entrada da tela: salta para a frente como um brinquedo */
+.fx-brinque.entra{animation-name:fxPula}.fx-brinque.sai{animation-name:fxPulaSai}
+@keyframes fxPula{from{opacity:0;transform:scale(.7) rotate(-5deg);filter:saturate(1.8) brightness(1.5)}55%{opacity:1;transform:scale(1.04) rotate(1deg)}to{opacity:1;transform:none;filter:none}}
+@keyframes fxPulaSai{to{opacity:0;transform:scale(1.18) rotate(4deg);filter:blur(6px)}}
+
+@media (max-width:700px){
+  .bz{padding-block:18px 20px}
+  .bz .head{margin-bottom:14px}.bz .head h2{font-size:1.7rem;margin:6px 0}.bz .head p{font-size:.86rem;margin:0}
+  .bz-palco{height:clamp(270px,42vh,380px);border-radius:18px}
+  .bz-truques{grid-template-columns:repeat(3,1fr);gap:8px}
+  .bz-truques button{padding:12px 4px;font-size:.78rem}
+  .bz-convite{padding:18px}
+  .bz-convite .btn{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.bz *{transition:none!important}}
