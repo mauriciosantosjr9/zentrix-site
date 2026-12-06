@@ -33,6 +33,7 @@ export function initMascot() {
   function speak(kind, force) {
     const now = performance.now();
     if (!PHRASES[kind] || document.body.classList.contains("chat-open") || drag?.moved && kind !== "drag") return;
+    if (docked && !force) return;                                  // quietinho no canto não fica falando
     if (!force && now - lastSpeak < 6500) return;
     const list = PHRASES[kind].filter(t => t !== lastPhrase);
     const text = list[Math.floor(Math.random() * list.length)];
@@ -60,7 +61,15 @@ export function initMascot() {
   document.body.append(layer);
 
   const bigness = () => innerWidth < 600 ? 190 : 195;
-  let size = bigness(), drawn = "";
+  const DOCK = () => innerWidth < 600 ? .5 : .58;                  // quietinho no canto: menor e sem atrapalhar
+  let base = bigness(), size = base * DOCK(), drawn = "";
+  /* DINÂMICA "NÃO ATRAPALHA": o ZEN fica parado no canto inferior direito enquanto a pessoa lê ou usa o site.
+     Só sai para passear quando fica um tempo sem mexer em nada, por poucos segundos, e volta ao canto
+     assim que a pessoa rola, toca, digita ou mexe o mouse. Passeando ele nunca bloqueia cliques. */
+  let docked = true, transition = false, needDock = false, lastInput = performance.now(), lastMouse = null, awakeUntil = 0, nextRoam = performance.now() + 14000;
+  const IDLE_MS = 12000, ROAM_MS = 7000, REST_MS = 45000;
+  const dockX = () => document.documentElement.clientWidth - size * .5 - 10;
+  const dockY = () => floor() - (innerWidth <= 860 ? 148 : 78);    // acima do botão do WhatsApp e da barra de telas
   let x = 0, y = 0, anim = "", animStart = 0, flip = false, steps = null, step = null, hidden = false, drag = null, last = 0, lostSince = 0;
 
   const sheets = {};
@@ -147,6 +156,17 @@ export function initMascot() {
       jumpTo(clampX(wall - side * inner), p.top), walkTo(far), ...rest, walkTo(far + side * rnd(20, 160)), fall(), act("stand", rnd(600, 1800), "idle")];
   }
 
+  function dock(now) {
+    docked = true; needDock = false; transition = true; layer.classList.remove("roam");
+    nextRoam = now + REST_MS;
+    steps = have("vanish", "appear") ? [once("vanish"), warp(dockX(), dockY()), once("appear"), { type: "flag" }] : [warp(dockX(), dockY()), { type: "flag" }];
+    step = null;
+  }
+  function wake(now) {
+    docked = false; transition = false; layer.classList.add("roam");
+    awakeUntil = now + ROAM_MS;
+    steps = [fall(), act("stand", 500, "idle")]; step = null;
+  }
   function next(now) {
     if (!steps || !steps.length) steps = calm ? [act("stand", 4000)] : plan();
     step = steps.shift(); step.start = now; step.fx = x; step.fy = y;
@@ -189,6 +209,8 @@ export function initMascot() {
       touch(x, y - size * .35);                                   // rastro de brilho durante o voo
       done = k === 1;
       if (done) touch(x, s.ty);
+    } else if (s.type === "flag") {
+      transition = false; done = true;
     } else if (s.type === "warp") {
       done = t > 420; if (done) el.style.visibility = "";
     } else if (s.type === "fall") {
@@ -262,7 +284,16 @@ export function initMascot() {
         flip = wide; step = null; steps = null; el.style.visibility = "";
       } else if (calm) {
         play("stand", now); x = maxX() - 70; y = floor(); flip = false;
-      } else { update(now, dt); keepNear(now); }
+      } else {
+        size += (base * (docked ? DOCK() : 1) - size) * Math.min(1, dt * 5);
+        if (docked) {
+          if (!transition && now - lastInput > IDLE_MS && now > nextRoam) wake(now);
+          else if (!step && !(steps && steps.length)) steps = [act(Math.random() < .55 ? "stand" : "sit", rnd(3500, 7000))];
+        } else if (needDock || now > awakeUntil) dock(now);
+        update(now, dt);
+        if (docked && !transition) { x = dockX(); y = dockY(); flip = false; }   // fixo no canto, mesmo com a página rolando
+        else if (!docked) keepNear(now);
+      }
       if (anim) render(now);
     }
     requestAnimationFrame(tick);
@@ -281,7 +312,7 @@ export function initMascot() {
   const release = () => {
     if (!drag) return;
     const moved = drag.moved; drag = null;
-    if (moved) { steps = [fall(), act("wave", 1500)]; step = null; el.dataset.dragged = "1"; setTimeout(() => delete el.dataset.dragged, 50); }
+    if (moved) { docked = false; transition = false; layer.classList.add("roam"); awakeUntil = performance.now() + 6000; steps = [fall(), act("wave", 1500)]; step = null; el.dataset.dragged = "1"; setTimeout(() => delete el.dataset.dragged, 50); }
   };
   el.addEventListener("pointerup", release);
   el.addEventListener("pointercancel", release);
@@ -306,11 +337,21 @@ export function initMascot() {
     get hidden() { return hidden; }
   };
 
-  addEventListener("resize", () => { size = bigness(); step = null; steps = null; });
+  addEventListener("resize", () => { base = bigness(); size = base * (docked ? DOCK() : 1); step = null; steps = null; if (docked) { x = dockX(); y = dockY(); } });
   // entra caindo do alto
   x = clampX(document.documentElement.clientWidth * .82); y = scrollY + 90;
-  steps = [fall(), act("wave", 1900)];
+  x = dockX(); y = dockY();
+  steps = have("appear") ? [once("appear"), { type: "flag" }] : [{ type: "flag" }]; transition = true;
   setTimeout(() => speak("enter", true), 1800);
+
+  // qualquer sinal de que a pessoa está usando o site manda o ZEN de volta ao canto
+  const sinal = () => { lastInput = performance.now(); if (!docked && !drag) needDock = true; };
+  ["wheel", "touchstart", "touchmove", "keydown", "pointerdown"].forEach(ev => addEventListener(ev, e => { if (!el.contains(e.target)) sinal(); }, { passive: true, capture: true }));
+  addEventListener("scroll", sinal, { passive: true, capture: true });
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    if (!lastMouse || Math.hypot(e.clientX - lastMouse.x, e.clientY - lastMouse.y) > 60) { lastMouse = { x: e.clientX, y: e.clientY }; sinal(); }
+  }, { passive: true });
   requestAnimationFrame(tick);
 })();
 }

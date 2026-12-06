@@ -168,6 +168,10 @@ html{overflow-x:clip}
 #mascot-layer{position:absolute;top:0;left:0;width:0;height:0;z-index:24}
 #mascot{position:absolute;top:0;left:0;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none;pointer-events:none;will-change:transform}
 #mascot:active{cursor:grabbing}
+/* passeando, o ZEN é só decoração: nunca captura clique, toque ou seleção de texto */
+#mascot-layer.roam #mascot::after{pointer-events:none}
+#mascot-layer.roam #mascot{opacity:.9}
+#mascot{transition:opacity .4s}
 #mascot::after{content:"";position:absolute;left:28%;right:28%;top:28%;bottom:0;pointer-events:auto}
 #mascot canvas{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 10px #00e5ff55);pointer-events:none}
 #mascot-say{z-index:1;position:absolute;top:0;left:0;width:max-content;max-width:220px;padding:9px 14px;border-radius:14px;border:1px solid var(--cyan);background:#0b1826f2;font-size:.82rem;line-height:1.4;pointer-events:none}
