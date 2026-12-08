@@ -182,7 +182,7 @@ export default function ZenMeteoro() {
   return (
     <div className="zm">
       <div className="zm-topo">
-        <h3>ZEN x Meteoros</h3>
+        <h3>Ajude o ZEN a chegar à Lua</h3>
         <div className="zm-placar" role="status"><span>Pontos <b ref={placar}>{pontos}</b></span><span>Recorde <b>{recorde}</b></span></div>
       </div>
       <div className="zm-area" ref={caixa} onPointerDown={(e) => { e.preventDefault(); jogo.current.pular(); }}>
