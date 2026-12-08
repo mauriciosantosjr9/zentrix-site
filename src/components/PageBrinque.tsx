@@ -134,14 +134,16 @@ export default function PageBrinque() {
   useEffect(() => {
     let escondi = false;
     const z = () => (window as unknown as { zenMascot?: { hidden: boolean; setHidden: (v: boolean) => void } }).zenMascot;
-    const ao = (e: Event) => {
-      const aqui = (e as CustomEvent).detail === "brinque", zen = z();
+    // confere também pela aba ativa: ao recarregar já em #pg-brinque o evento pode chegar antes do mascote existir
+    const ao = (e?: Event) => {
+      const aqui = e ? (e as CustomEvent).detail === "brinque" : !!document.querySelector("#pg-brinque.ativa") || location.hash === "#pg-brinque", zen = z();
       if (!zen) return;
       if (aqui && !zen.hidden) { zen.setHidden(true); escondi = true; }
       else if (!aqui && escondi) { zen.setHidden(false); escondi = false; }
     };
     document.addEventListener("zx:tela", ao);
-    return () => document.removeEventListener("zx:tela", ao);
+    const checagens = [0, 300, 1000, 2500, 5000].map((ms) => window.setTimeout(() => ao(), ms));
+    return () => { document.removeEventListener("zx:tela", ao); checagens.forEach(clearTimeout); };
   }, []);
 
   // toque no palco: no ZEN = truque surpresa; no chão = o ZEN anda até lá
