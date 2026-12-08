@@ -36,7 +36,7 @@ export function initAssistant() {
     { keys: /site|landing|pagina|loja/, text: "Criamos landing pages e sites comerciais responsivos, com navegação clara, conteúdo estratégico e foco em conversão.", actions: [["Quero um site", () => lead("Zentrix Web (R$ 394,50)")]] },
     { keys: /servico|solucao|solucoes|oferec|fazem|faz o que|ajuda/, text: "Temos quatro soluções: sites, personagens digitais, aplicativos e NFC. Você pode começar com uma e evoluir depois.", actions: [see("Ver soluções", "solucoes"), ["Projeto completo", () => lead("Zentrix Complete (R$ 1.999,50)")]] },
     { keys: /quem (e|es) voce|voce e (uma )?(ia|pessoa|robo)|seu nome/, text: "Sou o ZEN, assistente virtual automático da Zentrix. Respondo sobre o conteúdo deste site. Não sou uma pessoa." },
-    { keys: /brincar|brinque|jogo|jogar|divert|truque/, text: "Tem uma tela só para brincar comigo! Toque no chão para eu ir até você e descubra os 9 truques.", actions: [see("Brincar com o ZEN", "brinque")], move: "cheer" },
+    { keys: /brincar|brinque|jogo|jogar|divert|truque/, text: "Tem uma tela só para brincar comigo! Toque no chão para eu ir até você e descubra os 15 truques.", actions: [see("Brincar com o ZEN", "brinque")], move: "cheer" },
     { keys: /obrigad|valeu|gostei|legal|top|parabens/, text: "Eu que agradeço! Quando quiser, ajudo a montar seu briefing.", actions: [want("Montar briefing")], move: "love" },
     { keys: /^(oi|ola|bom dia|boa tarde|boa noite|e ai)\b/, text: "Olá! Posso explicar as soluções, mostrar o portfólio ou ajudar com seu briefing. O que você procura?", move: "wave" }
   ];

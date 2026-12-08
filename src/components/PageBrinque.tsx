@@ -2,16 +2,18 @@ import ZenMeteoro from "./ZenMeteoro";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /* Tela "Brinque com o ZEN": um palco só dele. Toque no chão para o ZEN ir até você, toque nele
-   para um truque surpresa, ou escolha um dos 9 truques. Descubra todos e troque a cor do personagem:
+   para um truque surpresa, ou escolha um dos 15 truques. Descubra todos e troque a cor do personagem:
    mostra, brincando, o que um personagem pode fazer pela marca do cliente. */
 
 const QUADROS: Record<string, [number, number]> = {
   walk: [24, 960], stand: [16, 2600], cheer: [16, 1700], love: [16, 1900], fall: [8, 500], land: [10, 520],
   vanish: [12, 1200], appear: [14, 1350], glitch: [22, 2190], shock: [26, 2610], crown: [46, 4590], dab: [30, 3000], trip: [30, 3000], fly: [6, 720], wave: [16, 1900],
+  jump: [10, 700], sit: [16, 2200], point: [16, 1700],
 };
 const UMA_VEZ = new Set(["vanish", "appear", "glitch", "shock", "crown", "dab", "trip", "land"]);
 
-type Passo = { a: string; ms: number; subir?: boolean; sumir?: boolean };
+// pulo = altura do salto (fração do palco); girar = voltas no próprio eixo; mover = desliza de lado (moonwalk: anda para trás)
+type Passo = { a: string; ms: number; subir?: boolean; sumir?: boolean; pulo?: number; girar?: number; mover?: number };
 type Truque = { id: string; nome: string; falas: string[]; passos: Passo[] };
 
 const TRUQUES: Truque[] = [
@@ -23,6 +25,12 @@ const TRUQUES: Truque[] = [
   { id: "trip", nome: "Tropeçar", falas: ["Ops! Foi o cabo. Sempre é o cabo.", "Tropecei no código! Já corrigi o bug."], passos: [{ a: "trip", ms: 3000 }] },
   { id: "glitch", nome: "Glitch", falas: ["Glitch? Que glitch? Foi de propósito!", "Ensaio de holograma."], passos: [{ a: "glitch", ms: 2190 }] },
   { id: "love", nome: "Coração", falas: ["Adoro quem cuida da própria marca!", "Isso aqui é amor por pixels."], passos: [{ a: "love", ms: 1900 }] },
+  { id: "pulo", nome: "Pulo duplo", falas: ["Hop, hop! Leveza de quem roda em nuvem.", "Pulo duplo! O triplo fica pro próximo update."], passos: [{ a: "jump", ms: 700, pulo: 0.22 }, { a: "jump", ms: 760, pulo: 0.34 }, { a: "land", ms: 520 }] },
+  { id: "pirueta", nome: "Pirueta", falas: ["Rodopio carregado em 60 quadros por segundo!", "Tô até tonto... de tanto estilo."], passos: [{ a: "cheer", ms: 1500, girar: 2 }, { a: "wave", ms: 900 }] },
+  { id: "moon", nome: "Moonwalk", falas: ["Andando pra trás com estilo. Hee-hee!", "Deslizando mais macio que site otimizado."], passos: [{ a: "walk", ms: 1800, mover: 0.24 }, { a: "walk", ms: 1800, mover: -0.24 }] },
+  { id: "sentar", nome: "Sentar", falas: ["Pausa pro café... digo, pra bateria.", "Sentado, mas o servidor segue de pé!"], passos: [{ a: "sit", ms: 3000 }] },
+  { id: "apontar", nome: "Apontar", falas: ["Olha ali: o seu próximo projeto!", "Tá vendo aquele botão? Ele muda a sua marca."], passos: [{ a: "point", ms: 1700 }, { a: "point", ms: 1000 }] },
+  { id: "acenar", nome: "Acenar", falas: ["Oiê! Bem-vindo à casa do ZEN!", "Tchau, tchau... brincadeira, fica mais!"], passos: [{ a: "wave", ms: 1900, pulo: 0.06 }] },
   { id: "cheer", nome: "Torcida", falas: ["Vai, vai, vai! Essa marca vai longe!", "Aplausos para você!"], passos: [{ a: "cheer", ms: 1700 }] },
 ];
 
@@ -36,14 +44,14 @@ const CORES = [
 
 type Motor = {
   anim: string; t0: number; flip: boolean; x: number; alvo: number | null; subida: number; subidaAlvo: number;
-  oculto: boolean; ocupado: boolean; fala: string; falaAte: number; ultimoToque: number;
+  oculto: boolean; ocupado: boolean; ef: { ini: number; dur: number; pulo: number; girar: number; de: number; ate: number } | null; fala: string; falaAte: number; ultimoToque: number;
 };
 
 export default function PageBrinque() {
   const palco = useRef<HTMLDivElement>(null);
   const tela = useRef<HTMLCanvasElement>(null);
   const balao = useRef<HTMLDivElement>(null);
-  const motor = useRef<Motor>({ anim: "stand", t0: 0, flip: false, x: 0.5, alvo: null, subida: 0, subidaAlvo: 0, oculto: false, ocupado: false, fala: "", falaAte: 0, ultimoToque: 0 });
+  const motor = useRef<Motor>({ anim: "stand", t0: 0, flip: false, x: 0.5, alvo: null, subida: 0, subidaAlvo: 0, oculto: false, ocupado: false, ef: null, fala: "", falaAte: 0, ultimoToque: 0 });
   const timers = useRef<number[]>([]);
   const [feitos, setFeitos] = useState<string[]>([]);
   const [cor, setCor] = useState("ciano");
@@ -66,13 +74,16 @@ export default function PageBrinque() {
     t.passos.forEach((p) => {
       timers.current.push(window.setTimeout(() => {
         if (p.a) tocar(p.a);
+        const ate = p.mover ? Math.max(0.12, Math.min(0.88, m.x + p.mover)) : m.x;
+        m.ef = p.pulo || p.girar || p.mover ? { ini: performance.now(), dur: p.ms, pulo: p.pulo || 0, girar: p.girar || 0, de: m.x, ate } : null;
+        if (p.mover) m.flip = p.mover < 0; // olha para um lado e desliza para o outro
         m.subidaAlvo = p.subir ? 1 : 0;
         if (p.sumir) { m.oculto = true; m.x = 0.18 + Math.random() * 0.64; } else m.oculto = false;
       }, acumulado));
       acumulado += p.ms;
     });
     timers.current.push(window.setTimeout(() => {
-      m.ocupado = false; m.oculto = false; m.subidaAlvo = 0; tocar("stand"); setOcupado(false);
+      m.ocupado = false; m.oculto = false; m.ef = null; m.subidaAlvo = 0; tocar("stand"); setOcupado(false);
     }, acumulado + 40));
   }, []);
 
@@ -107,8 +118,15 @@ export default function PageBrinque() {
         desenhado = chave; pen.imageSmoothingQuality = "high"; pen.clearRect(0, 0, px, px);
         pen.drawImage(folha, (f % 6) * 360, Math.floor(f / 6) * 360, 360, 360, 0, 0, px, px);
       }
+      let salto = 0, escala = m.flip ? -1 : 1;
+      if (m.ef) {
+        const p = Math.max(0, Math.min(1, (agora - m.ef.ini) / m.ef.dur));
+        if (m.ef.pulo) salto = 4 * p * (1 - p) * m.ef.pulo * A;
+        if (m.ef.girar) escala *= Math.cos(p * Math.PI * 2 * m.ef.girar) || 0.02;
+        if (m.ef.ate !== m.ef.de) m.x = m.ef.de + (m.ef.ate - m.ef.de) * (p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2);
+      }
       const cx = Math.max(S * 0.3, Math.min(L - S * 0.3, m.x * L));
-      el.style.transform = `translate(${cx - S / 2}px, ${-m.subida * A * 0.28}px) scaleX(${m.flip ? -1 : 1})`;
+      el.style.transform = `translate(${cx - S / 2}px, ${-m.subida * A * 0.28 - salto}px) scaleX(${escala})`;
       el.style.opacity = m.oculto ? "0" : "1";
       const b = balao.current;
       if (b) {
@@ -168,7 +186,7 @@ export default function PageBrinque() {
           <div className="head">
             <span className="eyebrow">Brinque</span>
             <h2 id="bz-titulo">Brinque com o <span className="grad">ZEN</span></h2>
-            <p>Toque no chão para o ZEN ir até você, ou toque nele para um truque surpresa. Descubra os 9 truques e escolha a cor dele.</p>
+            <p>Toque no chão para o ZEN ir até você, ou toque nele para um truque surpresa. Descubra os {TRUQUES.length} truques e escolha a cor dele.</p>
           </div>
 
           <div className="bz-palco" ref={palco} onPointerDown={tocarNoPalco} style={{ "--aura": giro.cor, "--giro": giro.giro + "deg" } as React.CSSProperties}>
