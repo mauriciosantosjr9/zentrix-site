@@ -48,3 +48,15 @@
   .bz-convite .btn{width:100%;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){.bz *{transition:none!important}}
+
+/* mini jogo ZEN x Meteoros */
+.zm{margin-top:28px;border:1px solid rgba(0,229,255,.22);border-radius:18px;background:linear-gradient(180deg,rgba(4,14,28,.9),rgba(2,8,18,.95));overflow:hidden}
+.zm-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(0,229,255,.12)}
+.zm-topo h3{margin:0;font-size:1.05rem}
+.zm-placar{display:flex;gap:16px;font-size:.9rem;opacity:.85}
+.zm-placar b{color:#00e5ff;font-variant-numeric:tabular-nums}
+.zm-area{position:relative;height:clamp(190px,32vw,260px);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.zm-area canvas{display:block}
+.zm-aviso{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:rgba(2,8,18,.45);pointer-events:none;padding:0 16px}
+.zm-aviso b{font-size:1.1rem}
+.zm-aviso span{font-size:.9rem;opacity:.75}

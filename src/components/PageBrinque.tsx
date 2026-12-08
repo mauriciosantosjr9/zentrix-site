@@ -1,3 +1,4 @@
+import ZenMeteoro from "./ZenMeteoro";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /* Tela "Brinque com o ZEN": um palco só dele. Toque no chão para o ZEN ir até você, toque nele
@@ -196,6 +197,8 @@ export default function PageBrinque() {
               ))}
             </div>
           </div>
+
+          <ZenMeteoro />
 
           <div className={"bz-convite" + (completo ? " ok" : "")}>
             <div>
