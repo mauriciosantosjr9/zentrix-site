@@ -1,16 +1,26 @@
-import React from 'react';
-import HeroShader from './HeroShader';
+import { useEffect, useRef } from 'react';
+import pagina from '../../public/fita/index.html?raw';
+import initInicio from '../legacy/inicio';
+import '../styles/inicio.css';
 
-/* Mesma marcação e classes do index.html original. */
+/* A tela Início usa o mesmo conteúdo da página /fita (uma fonte só), sem o topo, as abas e a tela de carregamento. */
+const conteudo = pagina
+  .slice(pagina.indexOf('<main>') + 6, pagina.indexOf('</main>'))
+  .replaceAll('../assets/', 'assets/')
+  .replaceAll('href="/#', 'href="#');
+
 export default function PageInicio() {
+  const raiz = useRef<HTMLDivElement>(null);
+  const iniciado = useRef(false);
+  useEffect(() => {
+    if (iniciado.current) return;
+    iniciado.current = true;
+    initInicio(raiz.current!);
+  }, []);
   return (
-    <>
-<div className="page" id="pg-inicio" data-titulo="Início">
-<HeroShader />
-
-<div className="strip" aria-label="Serviços"><div className="mq"><ul><li>Desenvolvimento web</li><li>Personagens digitais</li><li>Aplicativos Android</li><li>Conectividade NFC</li><li>Identidade visual</li><li>Landing pages</li><li>Painéis administrativos</li></ul><ul aria-hidden="true"><li>Desenvolvimento web</li><li>Personagens digitais</li><li>Aplicativos Android</li><li>Conectividade NFC</li><li>Identidade visual</li><li>Landing pages</li><li>Painéis administrativos</li></ul></div></div>
-<a className="pg-next" href="#pg-ofertas"><small>Próximo</small><span>Black Friday</span><b aria-hidden="true">→</b></a>
-</div>
-    </>
+    <div className="page" id="pg-inicio" data-titulo="Início">
+      <div className="fita" ref={raiz} dangerouslySetInnerHTML={{ __html: conteudo }} />
+      <a className="pg-next" href="#pg-ofertas"><small>Próximo</small><span>Black Friday</span><b aria-hidden="true">→</b></a>
+    </div>
   );
 }
