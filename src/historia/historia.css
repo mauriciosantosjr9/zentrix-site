@@ -2,7 +2,7 @@
 html{background:#03050b}
 body{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#f4f7fb;overflow-x:hidden}
 #cena{position:fixed;inset:0;width:100%;height:100%;display:block}
-.trilho{height:430vh}
+.trilho{height:260vh}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 header{position:fixed;top:16px;left:18px;z-index:5}
 header a{display:flex;align-items:center;gap:10px}
