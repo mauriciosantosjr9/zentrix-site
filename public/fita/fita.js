@@ -158,6 +158,8 @@
   const zen = document.querySelector(".zen");
   if (!calmo) setInterval(() => { const f = Math.floor(performance.now() / 118) % 16; zen.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * 50}%`; }, 60);
 
+  // a aba Ofertas some quando a promoção acaba, como no site
+  if (Date.now() >= Date.parse("2027-01-03T00:00:00-03:00")) document.querySelector('.abas a[data-pg="ofertas"]')?.remove();
   addEventListener("resize", medir);
   medir();
   pintar(); requestAnimationFrame(quadro); requestAnimationFrame(abrir);
