@@ -11,21 +11,37 @@
   <a href="#inicio" class="selo" aria-label="Zentrix, voltar ao topo"><img src="../assets/simbolo.webp" alt=""></a>
   <a class="pill" href="/">Ver o site →</a>
 </header>
+<div class="carga" aria-hidden="true"><canvas class="mini" width="200" height="200"></canvas><b>0%</b><span>Desenrolando</span></div>
 <main>
   <section id="inicio" class="hero">
     <canvas id="colar" aria-hidden="true"></canvas>
     <p class="sobre">A gente faz <img src="../assets/simbolo.webp" alt="Zentrix"> a sua marca</p>
-    <h1>Grudar na<br>cabeça</h1>
+    <h1 aria-label="Grudar na cabeça"><span class="linha">Grudar na</span><span class="linha">cabeça</span></h1>
     <div class="adesivo"><b>Novo</b>ZEN 3D<br>sob medida</div>
     <p class="dica">Arraste para colar a fita · role para desenrolar ↓</p>
     <div class="chao"></div>
-    <div class="rolo" aria-hidden="true"><div class="face"><img src="../assets/simbolo.webp" alt=""></div></div>
+    <canvas class="rolo" aria-hidden="true"></canvas>
   </section>
 
-  <div class="faixas" aria-hidden="true">
-    <div class="faixa a"><div></div></div>
-    <div class="faixa b"><div></div></div>
-  </div>
+  <section class="desenrola" aria-label="Sites, personagens 3D, aplicativos e NFC">
+    <div class="palco">
+      <p class="chamada">Role e veja desenrolar</p>
+      <h2 class="palavra">Sites</h2>
+      <canvas class="pista" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <section class="teste">
+    <h2 class="sobe">Cole o nome<br>da sua marca</h2>
+    <p class="sobe">Digite e veja ela grudar em tudo.</p>
+    <label class="sobe"><span class="sr">Nome da sua marca</span><input id="marca" type="text" maxlength="22" placeholder="Sua marca aqui" autocomplete="off"></label>
+    <div class="faixas" aria-hidden="true">
+      <div class="faixa a"><div></div></div>
+      <div class="faixa b"><div></div></div>
+      <div class="faixa c"><div></div></div>
+    </div>
+    <a class="botao escuro sobe" id="quero" href="https://wa.me/5531982498648" target="_blank" rel="noopener noreferrer">Quero essa marca grudando →</a>
+  </section>
 
   <section class="servicos">
     <h2 class="sobe">O que a gente<br>cola na sua marca</h2>
