@@ -1,0 +1,54 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--noite:#030a16;--ciano:#00e5ff;--azul:#2f8cff;--gelo:#eef7ff}
+html{scroll-behavior:smooth}
+body{font-family:"Inter","Segoe UI",system-ui,sans-serif;background:var(--noite);color:var(--noite);overflow-x:hidden}
+h1,h2,h3,.sobre,.adesivo b{font-family:"Bahnschrift","Roboto Condensed","Arial Narrow","Segoe UI",sans-serif;font-stretch:condensed;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.92}
+.topo{position:fixed;inset:14px 16px auto;z-index:20;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.topo a{pointer-events:auto}
+.selo{width:62px;height:62px;border-radius:50%;background:var(--noite);border:3px dashed var(--ciano);display:grid;place-items:center;transition:rotate .5s}
+.selo:hover{rotate:25deg}.selo img{width:42px}
+.pill{background:var(--noite);color:var(--ciano);font-weight:800;text-decoration:none;padding:12px 20px;border-radius:99px;border:2px solid var(--ciano);box-shadow:0 5px 0 #0007}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 16px 260px;text-align:center;background:radial-gradient(circle at 50% 35%,#8ff6ff,var(--ciano) 55%,#00b9e8);overflow:hidden;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#colar{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.sobre{font-size:clamp(1rem,3vw,1.5rem);display:flex;align-items:center;gap:12px}
+.sobre img{width:54px;background:var(--noite);border-radius:50%;padding:7px}
+h1{font-size:clamp(4rem,17vw,14rem);margin-top:14px;text-shadow:0 .045em 0 #0a5f86;transform:scaleY(1.12)}
+.adesivo{position:absolute;right:5%;bottom:130px;z-index:4;width:132px;height:132px;border-radius:50%;background:var(--noite);color:var(--gelo);border:5px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;rotate:-12deg;box-shadow:0 12px 24px -8px #0008;animation:balanca 3s ease-in-out infinite}
+.adesivo b{font-size:2rem;color:var(--ciano)}
+.dica{margin-top:34px;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.chao{position:absolute;left:-20%;right:-20%;bottom:-170px;height:310px;border-radius:50% 50% 0 0;background:var(--noite);border-top:14px solid var(--azul)}
+.rolo{position:absolute;bottom:34px;left:50%;translate:-50% 0;width:190px;height:190px;border-radius:50%;z-index:4;background:repeating-radial-gradient(circle,#2f8cff 0 5px,#1d6fe0 5px 7px);box-shadow:-26px 6px 0 -2px #1553ad,0 26px 40px -10px #000c}
+.face{position:absolute;inset:44px;border-radius:50%;background:var(--noite);border:10px solid var(--gelo);display:grid;place-items:center;rotate:var(--giro,0deg)}
+.face img{width:56px}
+.faixas{position:relative;height:190px;background:var(--noite);overflow:hidden}
+.faixa{position:absolute;left:-10%;width:120%;padding:14px 0;white-space:nowrap;font-weight:900;font-size:1.5rem;text-transform:uppercase;box-shadow:0 10px 30px #000a}
+.faixa.a{top:48px;rotate:-4deg;background:var(--ciano)}
+.faixa.b{top:84px;rotate:3deg;background:var(--gelo);color:#0a4fb3}
+.faixa div{display:inline-block;will-change:translate}
+section h2{font-size:clamp(2.8rem,9vw,7rem);text-align:center}
+.servicos{background:var(--azul);padding:90px 18px 110px}
+.servicos h2{color:var(--gelo);text-shadow:0 .05em 0 #0a3f8f}
+.etiquetas{max-width:1100px;margin:56px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.etiquetas article{position:relative;padding:34px 24px 30px;border-radius:26px;border:5px solid #fff;box-shadow:0 18px 30px -14px #0009;transition:translate .3s,rotate .3s,opacity .6s}
+.etiquetas article:hover{translate:0 -10px;rotate:0deg}
+.etiquetas h3{font-size:2.3rem;margin:10px 0}
+.etiquetas span{font-weight:900}
+.c1{background:var(--ciano);rotate:-3deg}.c2{background:var(--noite);color:var(--gelo);rotate:2deg}.c3{background:var(--gelo);rotate:-1.5deg}.c4{background:#8ff6ff;rotate:3deg}
+.c2 h3,.c2 span{color:var(--ciano)}
+.mural{background:var(--gelo);padding:90px 18px 110px}
+.fotos{max-width:1150px;margin:60px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:40px}
+figure{position:relative;background:#fff;padding:12px 12px 6px;box-shadow:0 22px 40px -18px #0a2a5a99;rotate:-2.5deg}
+figure:nth-child(2){rotate:2deg}figure:nth-child(3){rotate:-1deg}
+figure::before{content:"ZENTRIX ✦ ZENTRIX";position:absolute;top:-16px;left:50%;translate:-50% 0;rotate:-4deg;width:170px;padding:7px 0;text-align:center;font-size:.7rem;font-weight:900;background:#00e5ffd9;white-space:nowrap;overflow:hidden}
+figure img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
+figcaption{font-weight:800;padding:14px 4px 10px;text-align:center}
+.fim{background:var(--noite);padding:80px 18px 90px;display:flex;flex-direction:column;align-items:center;gap:30px;text-align:center}
+.fim h2{color:var(--ciano)}
+.zen{width:240px;height:240px;background:url(../assets/mascote/wave-hd.webp) 0 0/600% 300%}
+.botao{background:var(--ciano);color:var(--noite);font-weight:900;font-size:1.1rem;text-decoration:none;padding:18px 34px;border-radius:99px;box-shadow:0 7px 0 var(--azul)}
+.botao:active{translate:0 5px;box-shadow:0 2px 0 var(--azul)}
+.js .sobe:not(.visto){opacity:0;transform:translateY(46px)}
+.sobe{transition:opacity .6s,transform .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes balanca{50%{rotate:8deg;scale:1.05}}
+@media(max-width:600px){.adesivo{width:104px;height:104px;font-size:.65rem;bottom:150px;right:2%}.adesivo b{font-size:1.5rem}.rolo{width:160px;height:160px}.face{inset:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
