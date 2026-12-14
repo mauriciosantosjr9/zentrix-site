@@ -125,7 +125,7 @@ const cartao = new THREE.Group(); {
 }
 const ondas = [0, 1].map(() => { const o = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 64), new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); mundo.add(o); return o; });
 // piso em perspectiva que corre com a rolagem
-const piso = new THREE.GridHelper(80, 60, 0x1d6fd0, 0x0e2a4a); piso.position.y = -3.6; piso.material.transparent = true; piso.material.opacity = 0.16; cena.add(piso);
+const piso = new THREE.GridHelper(80, 60, 0x1d6fd0, 0x0e2a4a); piso.position.y = -3; piso.material.transparent = true; piso.material.opacity = 0.16; cena.add(piso);
 // estrelas ao fundo para dar profundidade
 const estrelas = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(Float32Array.from({ length: 600 }, (_, i) => (rnd() - 0.5) * (i % 3 === 2 ? 30 : 50)), 3)), new THREE.PointsMaterial({ color: 0x7fb8ff, size: 0.045, transparent: true, opacity: 0.35 }));
 cena.add(estrelas);
@@ -144,8 +144,8 @@ addEventListener("pointermove", (e) => { mx = (e.clientX / innerWidth) * 2 - 1; 
 let escala = 1;
 function medir() {
   render.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-  escala = Math.min(1, camera.aspect / 1.05); mundo.scale.setScalar(Math.max(0.46, escala));
-  uni.tam.value = render.getPixelRatio() * (innerHeight / 900) * (celular ? 1.25 : 1);
+  escala = Math.min(1, camera.aspect / 1.05); mundo.scale.setScalar(Math.max(0.46, escala) * 0.78);
+  uni.tam.value = render.getPixelRatio() * (innerHeight / 900) * (celular ? 1.05 : 0.85);
 }
 addEventListener("resize", medir); medir();
 
@@ -173,7 +173,7 @@ function quadro(t) {
   giroGlobo += (dt / 1000) * 0.14 * (calmo ? 0 : 1);
   const noGiro = suave(Math.max(perto(s, 6, 0.9), perto(s, 0, 0.9)));
   pontos.rotation.y = noGiro * Math.atan2(Math.sin(giroGlobo), Math.cos(giroGlobo)) * (perto(s, 6, 0.9) > 0 ? 0.6 : 1);
-  uni.ponteiro.value.set((px * 6) / Math.max(0.46, escala), (py * 3.6) / Math.max(0.46, escala), 0);
+  uni.ponteiro.value.set((px * 6) / (Math.max(0.46, escala) * 0.78), (py * 3.6) / (Math.max(0.46, escala) * 0.78), 0);
 
   const k0 = suave(perto(s, 0)); opacidade(cristal, k0); cristal.rotation.set(anima * 0.12, anima * 0.2, 0); cristal.scale.setScalar(1 + Math.sin(anima * 1.2) * 0.025 + (1 - k0) * 0.6);
   const k3 = suave(perto(s, 3));
