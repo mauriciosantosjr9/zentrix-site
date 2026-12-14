@@ -32,21 +32,33 @@
   addEventListener("pointerup", () => { if (!atual) return; if (Math.hypot(atual.x2 - atual.x1, atual.y2 - atual.y1) > 30) { fitas.push(atual); if (fitas.length > 8) fitas.shift(); } atual = null; pintar(); });
   addEventListener("pointercancel", () => { atual = null; pintar(); });
 
-  // bobina 3D desenhada: aro de fita, lateral com volume, miolo com a marca girando
+  // o "Z" da Zentrix em 3D: camadas escuras dão a espessura, a frente gira devagar e solta riscos de luz
   const logo = new Image(); logo.src = "../assets/simbolo.webp";
-  function bobina(g, cx, cy, R, giro) {
-    const prof = R * 0.62, rx = R * 0.8;
-    const elipse = (x, r1, r2, cor) => { g.beginPath(); g.ellipse(x, cy, r1, r2, 0, 0, 7); g.fillStyle = cor; g.fill(); };
-    g.save(); g.filter = `blur(${R * 0.08}px)`; elipse(cx, R * 1.15, 0, "#0000"); g.beginPath(); g.ellipse(cx, cy + R * 1.02, R * 1.1, R * 0.12, 0, 0, 7); g.fillStyle = "rgba(0,10,30,.4)"; g.fill(); g.restore();
-    const lado = g.createLinearGradient(0, cy - R, 0, cy + R); lado.addColorStop(0, "#7fc0ff"); lado.addColorStop(0.35, "#2f8cff"); lado.addColorStop(1, "#0a2f6b");
-    elipse(cx - prof / 2, rx, R, lado); g.fillStyle = lado; g.fillRect(cx - prof / 2, cy - R, prof, R * 2); elipse(cx + prof / 2, rx, R, lado);
-    const fx = cx + prof / 2, face = g.createLinearGradient(fx - rx, cy - R, fx + rx, cy + R);
-    face.addColorStop(0, "#d9fbff"); face.addColorStop(0.5, "#4fc3ff"); face.addColorStop(1, "#1553ad");
-    elipse(fx, rx, R, face);
-    g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 1;
-    for (let k = 0.62; k < 0.98; k += 0.055) { g.beginPath(); g.ellipse(fx, cy, rx * k, R * k, 0, 0, 7); g.stroke(); }
-    elipse(fx, rx * 0.57, R * 0.57, "#eef7ff"); elipse(fx, rx * 0.46, R * 0.46, "#030a16");
-    g.save(); g.translate(fx, cy); g.scale(0.8, 1); g.rotate(giro); if (logo.complete && logo.width) { const w = R * 0.62; g.drawImage(logo, -w / 2, -w * logo.height / logo.width / 2, w, w * logo.height / logo.width); } g.restore();
+  let sombra = null;
+  function emblema(g, cx, cy, R, giro) {
+    if (!logo.complete || !logo.width) return;
+    if (!sombra) { sombra = document.createElement("canvas"); sombra.width = logo.width; sombra.height = logo.height; const q = sombra.getContext("2d"); q.drawImage(logo, 0, 0); q.globalCompositeOperation = "source-in"; q.fillStyle = "#0b3f86"; q.fillRect(0, 0, logo.width, logo.height); }
+    const w = R * 2.5, h = w * logo.height / logo.width, vira = Math.sin(giro), sx = 1 - Math.abs(vira) * 0.18;
+    g.save(); g.translate(cx, cy);
+    g.lineCap = "round";
+    for (let i = 0; i < 6; i++) { // riscos de velocidade
+      const y = -h * 0.4 + (h * 0.8 * i) / 5, fase = (giro * 1.7 + i * 0.37) % 1, x0 = -w * 0.55 - fase * R * 0.8;
+      g.strokeStyle = `rgba(0,229,255,${0.75 * (1 - Math.abs(fase))})`; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 - R * (0.3 + (i % 3) * 0.18), y); g.stroke();
+    }
+    g.transform(sx, 0, -0.08 * vira, 1, 0, 0);
+    for (let k = 14; k > 0; k--) g.drawImage(sombra, -w / 2 - k * vira * 1.6, -h / 2 + k * 0.9, w, h);
+    g.shadowColor = "rgba(0,120,255,.75)"; g.shadowBlur = R * 0.35; g.drawImage(logo, -w / 2, -h / 2, w, h);
+    g.restore();
+  }
+  // base holográfica angular sob o símbolo
+  function base(g, cx, y, R, t) {
+    g.save(); g.translate(cx, y);
+    [1, 0.72, 0.46].forEach((k, i) => {
+      const a = R * 1.45 * k, b = R * 0.2 * k;
+      g.beginPath(); g.moveTo(-a, 0); g.lineTo(-a * 0.6, -b); g.lineTo(a * 0.6, -b); g.lineTo(a, 0); g.lineTo(a * 0.6, b); g.lineTo(-a * 0.6, b); g.closePath();
+      g.setLineDash(i === 1 ? [18, 10] : []); g.lineDashOffset = -t / 30; g.strokeStyle = i ? "#00e5ff" : "#eef7ff"; g.lineWidth = 3 - i * 0.6; g.shadowColor = "#00e5ff"; g.shadowBlur = 16; g.stroke();
+    });
+    g.restore();
   }
   function ajustar(cv) {
     const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight, g = cv.getContext("2d");
@@ -59,7 +71,7 @@
   let n = 0;
   document.querySelectorAll("h1 .linha").forEach((l) => { const t = l.textContent; l.textContent = ""; [...t].forEach((ch) => { const s = document.createElement("span"); s.className = "l"; s.setAttribute("aria-hidden", "true"); s.textContent = ch === " " ? "\u00a0" : ch; s.style.setProperty("--i", n++); l.appendChild(s); }); });
 
-  // cena em que a bobina atravessa a tela desenrolando uma fita gigante, com o ZEN correndo na frente
+  // cena em que o símbolo atravessa a tela desenrolando uma fita gigante, com o ZEN correndo na frente
   const cena = document.querySelector(".desenrola"), palco = document.querySelector(".palco"), pista = document.querySelector(".pista"), palavra = document.querySelector(".palavra");
   const zenAnda = new Image(); zenAnda.src = "../assets/mascote/walk-hd.webp";
   const PASSOS = [["Sites", "#030a16", "#00e5ff"], ["Persona\u00adgens 3D", "#061b3a", "#8ff6ff"], ["Apps", "#030a16", "#2f8cff"], ["NFC", "#04142b", "#00e5ff"]];
@@ -81,7 +93,7 @@
     g.fillStyle = "#030a16"; g.font = `900 ${alt * 0.46}px "Segoe UI",system-ui,sans-serif`; g.textBaseline = "middle";
     g.fillText("ZENTRIX ✦ SUA MARCA GRUDANDO ✦ ".repeat(8), -((suave * 300) % 200), chao + R - alt / 2 + 2);
     g.restore();
-    bobina(g, x, chao, R, x / R);
+    emblema(g, x, chao, R * 0.82, x / R);
     const S = Math.min(340, w * 0.5), f = Math.floor(suave * 190) % 24, zx = x + R * 0.7 + S * 0.35;
     if (zenAnda.width) { g.save(); g.translate(zx, 0); g.scale(-1, 1); g.drawImage(zenAnda, (f % 6) * 360, Math.floor(f / 6) * 360, 360, 360, -S / 2, chao + R - S * 0.95, S, S); g.restore(); }
   }
@@ -114,11 +126,11 @@
   }
   addEventListener("click", (e) => { if (e.target.closest(".botao,.adesivo")) festa(e.clientX, e.clientY); });
 
-  // um laço só para tudo que se mexe: bobina, cena e faixas
+  // um laço só para tudo que se mexe: símbolo, cena e faixas
   let giro = 0, antes = scrollY;
   function quadro(t) {
     const y = scrollY; giro += (y - antes) * 0.012 + (calmo ? 0 : 0.008); antes = y;
-    if (y < hero.offsetHeight) { const [g, w, h] = ajustar(roloCv); bobina(g, w / 2, h * 0.5 + (calmo ? 0 : Math.sin(t / 600) * 6), h * 0.38, giro); }
+    if (y < hero.offsetHeight) { const [g, w, h] = ajustar(roloCv); const R = w * 0.3; base(g, w / 2, h * 0.84, R, t); emblema(g, w / 2, h * 0.45 + (calmo ? 0 : Math.sin(t / 600) * 7), R, giro); }
     desenrolar(t);
     const anda = (y * 0.4 + (calmo ? 0 : t * 0.04)) % 900;
     faixas.forEach((f, i) => (f.style.translate = `${i % 2 ? -900 + anda : -anda}px 0`));
@@ -130,7 +142,7 @@
   function abrir(t) {
     const p = Math.max(0, Math.min(1, (t - comeco) / (calmo ? 1 : 1100)));
     num.textContent = Math.round(p * 100) + "%";
-    const [g, w, h] = ajustar(mini); bobina(g, w / 2, h / 2, h * 0.38, p * 12);
+    const [g, w, h] = ajustar(mini); emblema(g, w / 2, h / 2, w * 0.34, p * 6.283);
     if (p < 1) requestAnimationFrame(abrir);
     else { carga.classList.add("fora"); hero.classList.add("pronto"); setTimeout(() => (carga.style.display = "none"), 900); }
   }
