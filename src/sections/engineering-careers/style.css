@@ -1,0 +1,47 @@
+/* gerado a partir da seção capturada; estilos isolados no wrapper */
+.engineering-careers-root{isolation:isolate;background:#05070d}
+@scope (.engineering-careers-root) {
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }:scope{ margin: 0; background: #05070d; color: #fff; font-family: system-ui, sans-serif; }
+h2, p { margin: 0; }
+.engineering-section { width: 100%; max-width: 1366px; margin: 0 auto; padding: 0 40px; }
+.engineering-card { padding: 56px; border: 1px solid #ffffff1a; border-radius: 24px; background: #0c121e; }
+h2 { font-size: 60px; line-height: 60px; font-weight: 600; }
+.card-details { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 128px; gap: 48px; }
+.team-copy { max-width: 510px; }
+p { font-size: 20px; line-height: 28px; font-weight: 600; }
+.portraits { display: flex; position: relative; margin-bottom: 20px; --size: 72px; }
+.portrait-group { width: var(--size); height: var(--size); position: relative; }
+.portrait-group:not(:last-child) { clip-path: polygon(100% 23.861%, 100% 23.861%, 96.93% 19.715%, 93.436% 15.883%, 89.551% 12.394%, 85.305% 9.278%, 80.728% 6.563%, 75.852% 4.277%, 70.709% 2.449%, 65.327% 1.107%, 59.74% 0.282%, 53.977% 0px, 53.977% 0px, 45.222% 0.654%, 36.916% 2.549%, 29.171% 5.581%, 22.099% 9.647%, 15.809% 14.645%, 10.414% 20.471%, 6.025% 27.022%, 2.752% 34.196%, 0.706% 41.89%, 0px 50%, 0px 50%, 0.706% 58.11%, 2.752% 65.804%, 6.025% 72.978%, 10.414% 79.529%, 15.809% 85.355%, 22.099% 90.353%, 29.171% 94.419%, 36.916% 97.451%, 45.222% 99.346%, 53.977% 100%, 53.977% 100%, 59.74% 99.718%, 65.327% 98.893%, 70.709% 97.551%, 75.852% 95.723%, 80.728% 93.437%, 85.305% 90.722%, 89.551% 87.606%, 93.436% 84.117%, 96.93% 80.285%, 100% 76.139%, 100% 76.139%, 98.711% 73.769%, 97.543% 71.336%, 96.498% 68.843%, 95.581% 66.294%, 94.795% 63.691%, 94.145% 61.039%, 93.632% 58.341%, 93.261% 55.599%, 93.036% 52.818%, 92.96% 50%, 92.96% 50%, 93.036% 47.182%, 93.261% 44.401%, 93.632% 41.659%, 94.145% 38.961%, 94.795% 36.309%, 95.581% 33.706%, 96.498% 31.157%, 97.543% 28.664%, 98.711% 26.231%, 100% 23.861%); }
+.portrait { position: absolute; inset: 0; width: var(--size); height: var(--size); border-radius: 50%; overflow: hidden; background: #141d2e; opacity: 0; transition: opacity 1s ease; }
+.portrait.active { opacity: 1; }
+.portrait-group:nth-child(2) .portrait { transition-delay: .4s; }
+.portrait-group:nth-child(3) .portrait { transition-delay: .8s; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.actions { display: flex; gap: 12px; }
+.button { display: inline-flex; align-items: center; justify-content: center; position: relative; padding: 12px 24px; border-radius: 100px; font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: .02em; white-space: nowrap; color: #fff; text-decoration: none; transition: background-color .1s ease-out, color .1s ease-out, transform .1s ease-out; }
+.learn { background: #141d2e; }
+.learn:hover { background: #1d2940; }
+.learn:active { background: #263450; }
+.apply { background: #2f8cff; }
+.apply:hover { background: #4a9bff; }
+.apply:active { background: #1a68cc; }
+.button:active { transform: scale(.97); }
+.button:focus-visible { outline: 2px solid #3899ff; outline-offset: 3px; }
+@media (max-width: 1079px) {
+  .portraits { --size: 60px; }
+  .button { font-size: 14px; padding: 10px 20px; }
+  .engineering-card { padding: 36px; border-radius: 16px; }
+  h2 { font-size: 48px; line-height: 48px; }
+  .card-details { margin-top: 96px; }
+  p { font-size: 18px; line-height: 28px; }
+}
+@media (max-width: 822px) {
+  .engineering-section { max-width: 480px; padding: 0 24px; }
+  .engineering-card { padding: 28px; }
+  h2 { font-size: 36px; line-height: 40px; }
+  .card-details { flex-direction: column; align-items: stretch; gap: 20px; margin-top: 80px; }
+  .portraits { --size: 60px; }
+  p { font-size: 16px; line-height: 1.15; }
+}
+.apply,.apply:hover,.apply:active{background:linear-gradient(90deg,#00e5ff,#2f8cff);color:#03101c}
+}
