@@ -4,7 +4,7 @@ import "./historia.css";
 
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const celular = Math.min(innerWidth, innerHeight) < 700;
-const N = celular ? 9000 : 20000;
+const N = celular ? 8000 : 15000;
 const CAP = 8; // ideia, perdida, marca, site, personagem, celular+NFC, mundo, convite
 
 const tela = document.getElementById("cena");
@@ -86,21 +86,23 @@ const pontos = new THREE.Points(geo, new THREE.ShaderMaterial({
   vertexShader: `
     attribute vec3 alvo; attribute float semente; uniform float mistura, tempo, tam; uniform vec3 ponteiro; varying float vS; varying float vM;
     void main(){
-      float m = clamp((mistura - semente*0.35)/0.65, 0.0, 1.0); m = m*m*(3.0-2.0*m);
+      // atraso pela altura: a forma nova se monta como uma onda, de baixo para cima
+      float atraso = clamp(alvo.y*0.08 + 0.5, 0.0, 1.0)*0.22 + semente*0.08;
+      float m = clamp((mistura - atraso)/0.7, 0.0, 1.0); m = m*m*m*(m*(m*6.0-15.0)+10.0);
       vec3 p = mix(position, alvo, m);
       float voo = sin(m*3.14159);
-      p += voo * 1.6 * vec3(sin(semente*40.0+tempo*0.7), cos(semente*71.0+tempo*0.5), sin(semente*23.0));
-      p += 0.035 * vec3(sin(tempo*1.3+semente*90.0), cos(tempo*1.1+semente*57.0), sin(tempo+semente*33.0));
-      vec3 d = p - ponteiro; float l = length(d.xy); p.xy += normalize(d.xy+0.0001) * max(0.0, 1.1-l) * 0.55;
+      p += voo * 0.55 * vec3(sin(p.y*0.9+semente*2.0), cos(p.x*0.7+semente*2.0), sin(p.x*0.8+p.y*0.6));
+      p += 0.012 * vec3(sin(tempo*0.6+semente*90.0), cos(tempo*0.5+semente*57.0), sin(tempo*0.4+semente*33.0));
+      vec3 d = p - ponteiro; float l = length(d.xy); p.xy += normalize(d.xy+0.0001) * max(0.0, 1.0-l) * 0.2;
       vec4 mv = modelViewMatrix * vec4(p,1.0);
-      gl_PointSize = tam * (2.6 + semente*4.6) * (1.0 + voo) * (10.0 / -mv.z);
+      gl_PointSize = tam * (2.3 + semente*3.2) * (1.0 + voo*0.3) * (10.0 / -mv.z);
       gl_Position = projectionMatrix * mv; vS = semente; vM = voo;
     }`,
   fragmentShader: `
     uniform float forca; varying float vS; varying float vM;
     void main(){
       float d = length(gl_PointCoord-0.5); float a = smoothstep(0.22,0.0,d) + smoothstep(0.5,0.0,d)*0.35; if(a<0.01) discard;
-      vec3 cor = mix(vec3(0.0,0.9,1.0), vec3(0.18,0.4,1.0), vS); cor = mix(cor, vec3(1.0), step(0.93,vS)); cor += vM*0.25;
+      vec3 cor = mix(vec3(0.0,0.9,1.0), vec3(0.18,0.4,1.0), vS); cor = mix(cor, vec3(1.0), step(0.93,vS)); cor += vM*0.08;
       gl_FragColor = vec4(cor, a*forca);
     }`,
 }));
@@ -121,11 +123,11 @@ const cartao = new THREE.Group(); {
   const selo = plano(simbolo, 1.1, simbolo ? (1.1 * simbolo.height) / simbolo.width : 0.7); selo.position.z = 0.06;
   cartao.add(face, bordaC, selo); mundo.add(cartao);
 }
-const ondas = [0, 1, 2].map(() => { const o = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 64), new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); mundo.add(o); return o; });
+const ondas = [0, 1].map(() => { const o = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 64), new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); mundo.add(o); return o; });
 // piso em perspectiva que corre com a rolagem
-const piso = new THREE.GridHelper(80, 60, 0x1d6fd0, 0x0e2a4a); piso.position.y = -3.6; piso.material.transparent = true; piso.material.opacity = 0.45; cena.add(piso);
+const piso = new THREE.GridHelper(80, 60, 0x1d6fd0, 0x0e2a4a); piso.position.y = -3.6; piso.material.transparent = true; piso.material.opacity = 0.16; cena.add(piso);
 // estrelas ao fundo para dar profundidade
-const estrelas = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(Float32Array.from({ length: 1500 }, (_, i) => (rnd() - 0.5) * (i % 3 === 2 ? 30 : 50)), 3)), new THREE.PointsMaterial({ color: 0x7fb8ff, size: 0.05, transparent: true, opacity: 0.7 }));
+const estrelas = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(Float32Array.from({ length: 600 }, (_, i) => (rnd() - 0.5) * (i % 3 === 2 ? 30 : 50)), 3)), new THREE.PointsMaterial({ color: 0x7fb8ff, size: 0.045, transparent: true, opacity: 0.35 }));
 cena.add(estrelas);
 
 const opacidade = (obj, o) => { obj.visible = o > 0.005; obj.traverse((f) => f.material && (f.material.opacity = o)); };
@@ -135,8 +137,8 @@ const suave = (x) => x * x * (3 - 2 * x);
 /* ---------- navegação ---------- */
 const nav = document.querySelector(".pontos"), fim = document.querySelector(".fim"), rolar = document.querySelector(".rolar");
 const limite = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-const botoes = Array.from({ length: CAP }, (_, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Capítulo " + (i + 1)); b.onclick = () => scrollTo({ top: (limite() * i) / (CAP - 1), behavior: "smooth" }); nav.appendChild(b); return b; });
-let mx = 0, my = 0;
+const botoes = Array.from({ length: CAP }, (_, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Capítulo " + (i + 1)); b.onclick = () => scrollTo({ top: (limite() * i) / (CAP - 1), behavior: calmo ? "auto" : "smooth" }); nav.appendChild(b); return b; });
+let mx = 0, my = 0, giroGlobo = 0;
 addEventListener("pointermove", (e) => { mx = (e.clientX / innerWidth) * 2 - 1; my = -(e.clientY / innerHeight) * 2 + 1; }, { passive: true });
 
 let escala = 1;
@@ -148,46 +150,51 @@ function medir() {
 addEventListener("resize", medir); medir();
 
 /* ---------- o filme ---------- */
-let s = 0, par = -1, antes = performance.now(), px = 0, py = 0;
+let s = 0, vel = 0, par = -1, antes = performance.now(), px = 0, py = 0;
 function quadro(t) {
   const dt = Math.min(64, t - antes); antes = t;
   const alvoS = (scrollY / limite()) * (CAP - 1);
-  s += (alvoS - s) * (calmo ? 1 : 1 - Math.exp(-dt / 160));
+  // mola sem rebote: acelera e freia com suavidade, mesmo com a roda do mouse aos saltos
+  if (calmo) s = alvoS;
+  else { const h = dt / 1000, k = 5.2; vel += (k * k * (alvoS - s) - 2 * k * vel) * h; s += vel * h; }
+  s = Math.min(CAP - 1, Math.max(0, s));
   // cada capítulo "segura" um pouco antes de se transformar no próximo
-  const i = Math.min(CAP - 2, Math.floor(s)), f = Math.min(1, Math.max(0, (s - i - 0.18) / 0.64));
+  const i = Math.min(CAP - 2, Math.floor(s)), f = Math.min(1, Math.max(0, (s - i - 0.1) / 0.8));
   if (i !== par) { par = i; geo.attributes.position.array.set(FORMAS[i]); geo.attributes.alvo.array.set(FORMAS[i + 1]); geo.attributes.position.needsUpdate = geo.attributes.alvo.needsUpdate = true; }
   const seg = t / 1000, anima = calmo ? 0 : seg;
   uni.mistura.value = f; uni.tempo.value = anima;
   // quando a peça sólida aparece, as partículas recuam
   uni.forca.value = 1 - 0.78 * suave(perto(s, 4, 0.45));
 
-  px += (mx - px) * 0.05; py += (my - py) * 0.05;
-  const orbita = Math.sin(s * 0.9) * 0.35;
-  camera.position.set(Math.sin(orbita) * 12 + px * 0.9, 0.4 + py * 0.6 + Math.sin(s * 1.3) * 0.5, Math.cos(orbita) * 12 - 2.2 * perto(s, 0, 1) + 1.5 * perto(s, 1, 1));
+  const atraso = 1 - Math.exp(-dt / 420); px += (mx - px) * atraso; py += (my - py) * atraso;
+  const orbita = Math.sin(s * 0.55) * 0.14;
+  camera.position.set(Math.sin(orbita) * 12 + px * 0.35, 0.35 + py * 0.22, Math.cos(orbita) * 12 - 2.2 * suave(perto(s, 0, 1)) + 0.6 * suave(perto(s, 1, 1)));
   camera.lookAt(0, 0, 0);
-  pontos.rotation.y = perto(s, 6, 0.9) * anima * 0.25 + perto(s, 0, 0.9) * anima * 0.4 + Math.sin(anima * 0.3) * 0.08;
+  giroGlobo += (dt / 1000) * 0.14 * (calmo ? 0 : 1);
+  const noGiro = suave(Math.max(perto(s, 6, 0.9), perto(s, 0, 0.9)));
+  pontos.rotation.y = noGiro * Math.atan2(Math.sin(giroGlobo), Math.cos(giroGlobo)) * (perto(s, 6, 0.9) > 0 ? 0.6 : 1);
   uni.ponteiro.value.set((px * 6) / Math.max(0.46, escala), (py * 3.6) / Math.max(0.46, escala), 0);
 
-  const k0 = suave(perto(s, 0)); opacidade(cristal, k0); cristal.rotation.set(anima * 0.4, anima * 0.6, 0); cristal.scale.setScalar(1 + Math.sin(anima * 3) * 0.06 + (1 - k0) * 2);
+  const k0 = suave(perto(s, 0)); opacidade(cristal, k0); cristal.rotation.set(anima * 0.12, anima * 0.2, 0); cristal.scale.setScalar(1 + Math.sin(anima * 1.2) * 0.025 + (1 - k0) * 0.6);
   const k3 = suave(perto(s, 3));
   telas.forEach((p, n) => {
     const lado = n - 1, abre = 1 - k3;
     opacidade(p, k3);
-    p.position.set(lado * (3.3 + abre * 5), (n === 1 ? 0.25 : -0.35) + Math.sin(anima + n) * 0.08 - abre * (n === 1 ? 2 : -2), n === 1 ? 1.1 : 0);
-    p.rotation.y = -lado * (0.42 + abre) + px * 0.12;
+    p.position.set(lado * (3.3 + abre * 1.4), (n === 1 ? 0.2 : -0.2) + Math.sin(anima * 0.5 + n) * 0.025 - abre * 0.5, n === 1 ? 0.9 : 0);
+    p.rotation.y = -lado * (0.3 + abre * 0.3) + px * 0.04;
   });
   const k2 = suave(perto(s, 2, 0.55)), k7 = suave(Math.min(1, Math.max(0, (s - 6.4) / 0.6)));
-  opacidade(logo, Math.max(k2, k7)); logo.position.set(0, k7 > k2 ? 0.9 : 0, 0.15); logo.scale.setScalar((k7 > k2 ? 0.66 : 1) * (0.92 + 0.08 * Math.max(k2, k7))); logo.rotation.y = Math.sin(anima * 0.8) * 0.22 + px * 0.2;
+  opacidade(logo, Math.max(k2, k7)); logo.position.set(0, k7 > k2 ? 0.9 : 0, 0.15); logo.scale.setScalar((k7 > k2 ? 0.66 : 1) * (0.92 + 0.08 * Math.max(k2, k7))); logo.rotation.y = Math.sin(anima * 0.35) * 0.09 + px * 0.07;
   uni.forca.value *= 1 - 0.6 * Math.max(k2, k7);
   const k4 = suave(perto(s, 4, 0.65)); opacidade(zen, k4); zen.position.set(0, (1 - k4) * -1 + 0.25, 0.2); zen.scale.setScalar(1.2);
   const q = calmo ? 0 : Math.floor(t / 118) % 16; zen.material.map.offset.set((q % 6) / 6, 1 - (Math.floor(q / 6) + 1) / 3);
-  aneis.forEach((a, n) => { opacidade(a, k4 * (0.9 - n * 0.22)); a.rotation.z = anima * (n % 2 ? -0.5 : 0.35); });
+  aneis.forEach((a, n) => { opacidade(a, k4 * (0.9 - n * 0.22)); a.rotation.z = anima * (n % 2 ? -0.12 : 0.09); });
   const k5 = suave(perto(s, 5)), chega = Math.min(1, Math.max(0, (s - 4.45) / 0.55));
-  opacidade(cartao, k5); cartao.position.set(5.6 - chega * 3.1, -2.4 + chega * 2.3, 0.6); cartao.rotation.set(0.15, -0.5 + chega * 0.25, -0.35 + chega * 0.3 + Math.sin(anima * 2) * 0.02);
-  ondas.forEach((o, n) => { const fase = (anima * 0.7 + n / 3) % 1; opacidade(o, k5 * chega * (1 - fase)); o.position.set(1.3, 0, 0.5); o.scale.setScalar(0.3 + fase * 2.6); });
+  opacidade(cartao, k5); cartao.position.set(4.4 - suave(chega) * 1.9, -1.3 + suave(chega) * 1.2, 0.6); cartao.rotation.set(0.15, -0.5 + chega * 0.25, -0.35 + chega * 0.3 + Math.sin(anima * 0.7) * 0.01);
+  ondas.forEach((o, n) => { const fase = (anima * 0.32 + n / 2) % 1; opacidade(o, k5 * chega * (1 - fase)); o.position.set(1.3, 0, 0.5); o.scale.setScalar(0.4 + (1 - (1 - fase) ** 2) * 2); });
 
-  piso.position.z = (s * 5 + anima * 0.3) % (80 / 60);
-  estrelas.rotation.y = s * 0.12 + anima * 0.012;
+  piso.position.z = (s * 1.4) % (80 / 60);
+  estrelas.rotation.y = s * 0.04 + anima * 0.004;
   const atual = Math.round(s);
   botoes.forEach((b, n) => b.classList.toggle("on", n === atual));
   fim.classList.toggle("on", s > CAP - 1.35);
