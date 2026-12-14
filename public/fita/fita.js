@@ -1,7 +1,7 @@
 (() => {
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hero = document.getElementById("inicio"), tela = document.getElementById("colar"), c = tela.getContext("2d");
-    const CORES = [["#030a16", "#00e5ff"], ["#2f8cff", "#ffffff"], ["#ffffff", "#0a4fb3"]];
+    const CORES = [["grad", "#03101a"], ["#111a2a", "#00e5ff"], ["#2f8cff", "#ffffff"]];
   const fitas = [];
   let atual = null, L = 0, A = 0, pedido = 0;
 
@@ -14,7 +14,7 @@
     for (let i = 1; i <= 6; i++) c.lineTo(comp + (i % 2 ? -7 : 0), -alt / 2 + (alt / 6) * i);
     c.lineTo(0, alt / 2);
     for (let i = 5; i >= 0; i--) c.lineTo(i % 2 ? 7 : 0, -alt / 2 + (alt / 6) * i);
-    c.shadowColor = "rgba(0,20,50,.35)"; c.shadowBlur = 12; c.shadowOffsetY = 5; c.fillStyle = fundo; c.fill();
+    c.shadowColor = "rgba(0,20,50,.35)"; c.shadowBlur = 12; c.shadowOffsetY = 5; const gr = c.createLinearGradient(0, 0, comp, 0); gr.addColorStop(0, "#00e5ff"); gr.addColorStop(1, "#2f8cff"); c.fillStyle = fundo === "grad" ? gr : fundo; c.fill();
     c.shadowColor = "transparent"; c.clip();
     c.fillStyle = "rgba(255,255,255,.14)"; c.fillRect(0, -alt / 2, comp, alt * 0.35);
     c.fillStyle = letra; c.font = `900 ${alt * 0.42}px "Segoe UI",system-ui,sans-serif`; c.textBaseline = "middle";
@@ -74,7 +74,7 @@
   // cena em que o símbolo atravessa a tela desenrolando uma fita gigante, com o ZEN correndo na frente
   const cena = document.querySelector(".desenrola"), palco = document.querySelector(".palco"), pista = document.querySelector(".pista"), palavra = document.querySelector(".palavra");
   const zenAnda = new Image(); zenAnda.src = "../assets/mascote/walk-hd.webp";
-  const PASSOS = [["Sites", "#030a16", "#00e5ff"], ["Persona\u00adgens 3D", "#061b3a", "#8ff6ff"], ["Apps", "#030a16", "#2f8cff"], ["NFC", "#04142b", "#00e5ff"]];
+  const PASSOS = [["Sites", "#05070d"], ["Persona\u00adgens 3D", "#090d17"], ["Apps", "#05070d"], ["NFC", "#090d17"]];
   let passo = -1, suave = 0;
   function desenrolar(t) {
     const r = cena.getBoundingClientRect();
@@ -82,7 +82,7 @@
     const alvo = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
     suave += (alvo - suave) * (calmo ? 1 : 0.14);
     const k = Math.min(3, Math.floor(suave * 4));
-    if (k !== passo) { passo = k; const [txt, fundo, cor] = PASSOS[k]; palavra.textContent = txt; palavra.style.color = cor; palco.style.background = fundo; palavra.classList.remove("troca"); void palavra.offsetWidth; palavra.classList.add("troca"); }
+    if (k !== passo) { passo = k; const [txt, fundo] = PASSOS[k]; palavra.textContent = txt; palco.style.background = fundo; palavra.classList.remove("troca"); void palavra.offsetWidth; palavra.classList.add("troca"); }
     const [g, w, h] = ajustar(pista);
     // a fita vai se abrindo sob os pés do ZEN, que caminha em cima dela até o fim da tela
     const S = Math.min(340, w * 0.5), chao = h * 0.66, alt = Math.max(44, Math.min(96, w * 0.08));
@@ -91,7 +91,8 @@
     g.beginPath(); g.moveTo(-20, onda(-20) - alt / 2);
     for (let px = -20; px <= x; px += 12) g.lineTo(px, onda(px) - alt / 2);
     for (let px = x; px >= -20; px -= 12) g.lineTo(px, onda(px) + alt / 2);
-    g.save(); g.shadowColor = "#00e5ff"; g.shadowBlur = 40; g.fillStyle = PASSOS[k][2]; g.fill(); g.shadowBlur = 0; g.clip();
+    const gf = g.createLinearGradient(0, 0, w, 0); gf.addColorStop(0, "#00e5ff"); gf.addColorStop(1, "#2f8cff");
+    g.save(); g.shadowColor = "#00e5ff88"; g.shadowBlur = 30; g.fillStyle = gf; g.fill(); g.shadowBlur = 0; g.clip();
     g.fillStyle = "#030a16"; g.font = `900 ${alt * 0.46}px "Segoe UI",system-ui,sans-serif`; g.textBaseline = "middle";
     g.fillText("ZENTRIX ✦ SUA MARCA GRUDANDO ✦ ".repeat(8), -((suave * 300) % 200), chao + alt / 2 + 2);
     g.restore();
@@ -120,7 +121,7 @@
   function festa(x, y) {
     if (calmo) return;
     for (let i = 0; i < 16; i++) {
-      const p = document.createElement("i"); p.className = "confete"; p.style.cssText = `left:${x}px;top:${y}px;background:${["#00e5ff", "#2f8cff", "#fff", "#030a16"][i % 4]}`; document.body.appendChild(p);
+      const p = document.createElement("i"); p.className = "confete"; p.style.cssText = `left:${x}px;top:${y}px;background:${["#00e5ff", "#2f8cff", "#f4f7fb", "#8ff4ff"][i % 4]}`; document.body.appendChild(p);
       const a = Math.random() * 6.28, d = 70 + Math.random() * 150;
       p.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 90}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }], { duration: 900, easing: "cubic-bezier(.15,.7,.4,1)" }).onfinish = () => p.remove();
     }
@@ -158,8 +159,6 @@
   if (!calmo) setInterval(() => { const f = Math.floor(performance.now() / 118) % 16; zen.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * 50}%`; }, 60);
 
   addEventListener("resize", medir);
-  // uma fita já colada de exemplo, para mostrar que dá para arrastar
   medir();
-  fitas.push({ x1: L * 0.55, y1: A * 0.16, x2: L * 1.05, y2: A * 0.26, cor: 0 });
   pintar(); requestAnimationFrame(quadro); requestAnimationFrame(abrir);
 })();

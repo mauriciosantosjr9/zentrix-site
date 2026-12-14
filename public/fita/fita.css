@@ -1,7 +1,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--noite:#030a16;--ciano:#00e5ff;--azul:#2f8cff;--gelo:#eef7ff}
 html{scroll-behavior:smooth}
-body{font-family:"Inter","Segoe UI",system-ui,sans-serif;background:var(--noite);color:var(--noite);overflow-x:hidden}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--noite);color:var(--noite);overflow-x:hidden}
 h1,h2,h3,.sobre,.adesivo b{font-family:"Bahnschrift","Avenir Next Condensed","Roboto Condensed",sans-serif-condensed,"Arial Narrow","Segoe UI",sans-serif;font-stretch:condensed;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.92}
 .topo{position:fixed;inset:14px 16px auto;z-index:20;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .topo a{pointer-events:auto}
@@ -96,3 +96,45 @@ figure img{pointer-events:none}
 @media(max-width:600px){.adesivo{width:auto;height:auto;bottom:250px;right:3%;padding:8px 20px 8px 16px}.adesivo b{font-size:1.2rem}.adesivo span{font-size:.6rem}}
 .adesivo{bottom:22px;right:3%;background:var(--ciano);color:var(--noite);z-index:5}.adesivo b{color:var(--noite)}
 @media(max-width:600px){.adesivo{bottom:12px;right:2%}}
+
+/* ===== paleta do site no ar: fundo noite, cartões escuros, ciano → azul só nos destaques ===== */
+:root{--bg:#05070d;--bg2:#090d17;--card:#0c121e;--line:#ffffff14;--line2:#ffffff26;--txt:#f4f7fb;--muted:#9aa8bd;--grad:linear-gradient(95deg,var(--ciano),var(--azul))}
+body{background:var(--bg);color:var(--txt)}
+.topo{inset:0 0 auto;padding:10px 16px;background:#05070dd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.selo{background:none;clip-path:none;padding:0;height:42px;display:flex;align-items:center;gap:10px}
+.selo img{width:auto;height:38px}.selo img.n{height:17px}
+.pill{background:var(--grad);color:#03101a;border:0;border-radius:10px;box-shadow:none;padding:10px 18px}
+.hero{background:radial-gradient(circle at 50% 30%,#0e2a4a 0,#08101f 40%,var(--bg) 75%);color:var(--txt)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 35%,#000,transparent 70%)}
+.hero>*:not(canvas,.chao,.adesivo,.rolo){position:relative}
+h1{text-shadow:none}
+h1 .linha:last-child .l{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .l:hover{color:var(--ciano)}
+.sobre img{width:40px;background:none;clip-path:none;padding:0}
+.dica{color:var(--muted)}
+.chao{background:var(--bg2);border-top:1px solid #00e5ff66;box-shadow:0 -10px 60px -10px #00e5ff55}
+.adesivo{background:var(--grad);color:#03101a}.adesivo b{color:#03101a}
+.palco h2.palavra{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.desenrola{background:var(--bg)}
+.chamada{color:var(--muted)}
+.teste{background:var(--bg2);border-block:1px solid var(--line)}
+.teste h2,.servicos h2,.mural h2,.fim h2{color:var(--txt);text-shadow:none}
+.teste>p{color:var(--muted)}
+#marca{background:var(--card);color:var(--txt);border:1px solid var(--line2);border-radius:14px;box-shadow:none}
+#marca:focus{border-color:var(--ciano);box-shadow:0 0 0 4px #00e5ff22}
+.faixa.a{background:var(--grad);color:#03101a}
+.faixa.b{background:#111a2a;color:var(--ciano);border-block:1px solid #00e5ff55}
+.faixa.c{background:var(--azul);color:#fff}
+.botao,.botao.escuro{background:var(--grad);color:#03101a;border-radius:10px;box-shadow:0 12px 30px -12px var(--ciano)}
+.servicos{background:var(--bg)}
+.servicos .etiquetas article{background:linear-gradient(160deg,#111a2a,var(--card) 60%);color:var(--txt);border:1px solid var(--line);border-radius:18px}
+.servicos .etiquetas article:hover{border-color:var(--ciano)}
+.etiquetas h3{color:var(--txt)}.etiquetas span,.c2 h3{color:var(--ciano)}.etiquetas p{color:var(--muted)}
+.mural{background:var(--bg2)}
+figure{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 40px -18px #000}
+figure img{border-radius:8px}figcaption{color:var(--txt)}
+figure::before{background:var(--grad);color:#03101a}
+.fim{background:var(--bg)}
+.servicos::before,.mural::before,.fim::before{display:none}
+.servicos,.fim{border-top:1px solid var(--line)}
+.carga{background:var(--bg)}
