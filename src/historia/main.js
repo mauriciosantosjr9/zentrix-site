@@ -2,6 +2,8 @@
 import * as THREE from "three";
 import "./historia.css";
 
+// marca que a abertura já foi vista nesta visita
+try { sessionStorage.setItem("zx-historia", "1"); } catch (e) {}
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const celular = Math.min(innerWidth, innerHeight) < 700;
 const N = celular ? 8000 : 15000;

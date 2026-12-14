@@ -7,6 +7,8 @@ body{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#f4f7fb;overflow-x:
 header{position:fixed;top:16px;left:18px;z-index:5}
 header a{display:flex;align-items:center;gap:10px}
 header img{height:36px}header img.n{height:16px}
+.pular{position:fixed;top:16px;right:18px;z-index:5;padding:9px 16px;border:1px solid #ffffff2b;border-radius:10px;color:#f4f7fb;background:#ffffff0a;font-weight:600;font-size:.85rem;text-decoration:none}
+.pular:hover{border-color:#00e5ff}
 .pontos{position:fixed;right:14px;top:50%;translate:0 -50%;z-index:5;display:flex;flex-direction:column;gap:12px}
 .pontos button{width:6px;height:6px;border:0;background:#ffffff2b;rotate:45deg;cursor:pointer;transition:.3s}
 .pontos button.on{background:#00e5ff;scale:1.5;box-shadow:0 0 8px #00e5ff99}
