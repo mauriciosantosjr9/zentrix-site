@@ -84,18 +84,19 @@
     const k = Math.min(3, Math.floor(suave * 4));
     if (k !== passo) { passo = k; const [txt, fundo, cor] = PASSOS[k]; palavra.textContent = txt; palavra.style.color = cor; palco.style.background = fundo; palavra.classList.remove("troca"); void palavra.offsetWidth; palavra.classList.add("troca"); }
     const [g, w, h] = ajustar(pista);
-    const R = Math.min(170, w * 0.2), chao = h * 0.7, x = R + Math.max(0, w - R * 1.7 - Math.min(340, w * 0.5) * 0.8) * suave, alt = R * 0.62;
-    const onda = (px) => chao + R - alt / 2 + Math.sin(px / 140) * 10 * Math.min(1, (x - px) / 200);
+    // a fita vai se abrindo sob os pés do ZEN, que caminha em cima dela até o fim da tela
+    const S = Math.min(340, w * 0.5), chao = h * 0.66, alt = Math.max(44, Math.min(96, w * 0.08));
+    const zx = S * 0.4 + (w - S * 0.8) * suave, x = zx + S * 0.25;
+    const onda = (px) => chao + alt / 2 + Math.sin(px / 140) * 8;
     g.beginPath(); g.moveTo(-20, onda(-20) - alt / 2);
     for (let px = -20; px <= x; px += 12) g.lineTo(px, onda(px) - alt / 2);
     for (let px = x; px >= -20; px -= 12) g.lineTo(px, onda(px) + alt / 2);
     g.save(); g.shadowColor = "#00e5ff"; g.shadowBlur = 40; g.fillStyle = PASSOS[k][2]; g.fill(); g.shadowBlur = 0; g.clip();
     g.fillStyle = "#030a16"; g.font = `900 ${alt * 0.46}px "Segoe UI",system-ui,sans-serif`; g.textBaseline = "middle";
-    g.fillText("ZENTRIX ✦ SUA MARCA GRUDANDO ✦ ".repeat(8), -((suave * 300) % 200), chao + R - alt / 2 + 2);
+    g.fillText("ZENTRIX ✦ SUA MARCA GRUDANDO ✦ ".repeat(8), -((suave * 300) % 200), chao + alt / 2 + 2);
     g.restore();
-    emblema(g, x, chao, R * 0.82, x / R);
-    const S = Math.min(340, w * 0.5), f = Math.floor(suave * 190) % 24, zx = x + R * 0.7 + S * 0.35;
-    if (zenAnda.width) { g.save(); g.translate(zx, 0); g.scale(-1, 1); g.drawImage(zenAnda, (f % 6) * 360, Math.floor(f / 6) * 360, 360, 360, -S / 2, chao + R - S * 0.95, S, S); g.restore(); }
+    const f = Math.floor(suave * 190) % 24, pe = onda(zx) - alt / 2;
+    if (zenAnda.width) { g.save(); g.translate(zx, 0); g.scale(-1, 1); g.drawImage(zenAnda, (f % 6) * 360, Math.floor(f / 6) * 360, 360, 360, -S / 2, pe - S * 0.95, S, S); g.restore(); }
   }
 
   // o nome digitado gruda nas faixas
