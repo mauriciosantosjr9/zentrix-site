@@ -205,3 +205,14 @@
   medir();
   pintar(); requestAnimationFrame(quadro); requestAnimationFrame(abrir);
 })();
+
+/* No computador, abre a conversa direto no WhatsApp Web (o wa.me oferece baixar o aplicativo). */
+if (!/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent))
+  addEventListener("click", e => {
+    const a = e.target.closest?.('a[href^="https://wa.me/"]');
+    if (!a || e.defaultPrevented) return;
+    e.preventDefault();
+    const u = new URL(a.href), q = new URLSearchParams({ phone: u.pathname.slice(1) });
+    if (u.searchParams.get("text")) q.set("text", u.searchParams.get("text"));
+    window.open(`https://web.whatsapp.com/send?${q}`, "_blank", "noopener,noreferrer");
+  });

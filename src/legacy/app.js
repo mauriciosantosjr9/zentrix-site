@@ -1,4 +1,6 @@
 /* Comportamento original do site, executado depois que o React monta a página. */
+import { direct } from "../whatsapp";
+
 export function initApp() {
 const $ = id => document.getElementById(id);
 const WHATSAPP = "5531982498648"; // número da Zentrix: país + DDD + telefone
@@ -23,7 +25,7 @@ $("brief").addEventListener("submit", e => {
   document.dispatchEvent(new CustomEvent("zx:briefing"));
   // abre a conversa com o briefing preenchido; a pessoa confirma o envio no WhatsApp
   const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent($("result").value)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+  window.open(direct(url), "_blank", "noopener,noreferrer");
   // link direto de reserva: se o celular bloquear a abertura automática, um toque resolve
   const st = $("status"); st.textContent = "Abrindo o WhatsApp. Se não abrir sozinho, toque aqui: ";
   const go = document.createElement("a"); go.className = "wa-go pronto"; go.dataset.direct = "1"; go.href = url; go.target = "_blank"; go.rel = "noopener noreferrer"; go.textContent = "Abrir WhatsApp";

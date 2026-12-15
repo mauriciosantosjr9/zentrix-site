@@ -4,6 +4,7 @@ import { startEngine } from "./engine";
 import { startSpark } from "./spark";
 import { startBust } from "./bust";
 import { initTracker } from "../legacy/tracker.js";
+import "../whatsapp";
 import "./jornada.css";
 
 // links antigos (ex.: /#pg-contato) continuam funcionando no site completo

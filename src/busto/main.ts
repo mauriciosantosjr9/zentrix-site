@@ -1,6 +1,7 @@
 /* Busto do ZEN em pontos quadrados (WebGL puro). Estilo inspirado no "Point Bust" de Kedhareswer Naidu. */
 import { COUNT, DATA } from "./points";
 import "./busto.css";
+import "../whatsapp";
 
 const canvas = document.querySelector<HTMLCanvasElement>("#gl")!;
 const gl = canvas.getContext("webgl", { antialias: false })!;
