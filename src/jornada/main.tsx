@@ -1,9 +1,14 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { startEngine } from "./engine";
 import { startSpark } from "./spark";
 import { startBust } from "./bust";
+import { initTracker } from "../legacy/tracker.js";
 import "./jornada.css";
+
+// links antigos (ex.: /#pg-contato) continuam funcionando no site completo
+const old = location.hash.slice(1);
+if (/^(pg-|inicio|ofertas|solucoes|video|portfolio|brinque|processo|duvidas|contato)/.test(old)) location.replace("/site.html" + location.hash);
 
 const wa = (t: string) => `https://wa.me/5531982498648?text=${encodeURIComponent(t)}`;
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -61,11 +66,36 @@ const PLANS = [
 // mesma data de fim da oferta do site atual
 const PROMO = new Date() < new Date("2027-01-03T00:00:00-03:00");
 
+// relógio da Black Friday: mesmas datas do site atual
+function Clock() {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
+  if (now >= Date.parse("2027-01-03T00:00:00-03:00")) return null;
+  const t = Math.floor((Date.parse("2027-01-01T00:00:00-03:00") - now) / 1000);
+  const d2 = (n: number) => String(n).padStart(2, "0");
+  return (
+    <a className="clock" href="#planos" role="timer">
+      {t > 0 ? <><span>Black Friday termina em</span>
+        <b>{Math.floor(t / 86400)}<small>d</small> {d2(Math.floor(t / 3600) % 24)}<small>h</small> {d2(Math.floor(t / 60) % 60)}<small>m</small> {d2(t % 60)}<small>s</small></b></>
+        : <span>Última chance: preços válidos até 2 de janeiro</span>}
+    </a>
+  );
+}
+
+const SOCIAL = [
+  ["WhatsApp", wa("Olá, Zentrix! Vim pelo site e quero saber mais."), "M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm-3.2 4.8c.2 0 .4 0 .6.4l.8 2c.1.2 0 .4-.1.5l-.5.6c.7 1.4 1.8 2.4 3.3 3.1l.6-.7c.2-.2.4-.2.6-.1l1.9.9c.2.1.3.3.2.6-.2 1-1.2 1.7-2.1 1.7-3 0-7-3.8-7-6.700 0-1.200.9-2.300 1.700-2.300z"],
+  ["Instagram", "https://www.instagram.com/tecnologiazentrix", "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.2-2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"],
+  ["TikTok", "https://www.tiktok.com/@zentrix.tecnologia", "M14 3c.3 2.4 1.9 4.1 4.500 4.300v3c-1.700 0-3.200-.5-4.500-1.500v6.200a5.500 5.500 0 1 1-5.500-5.500h.8v3.100a2.500 2.500 0 1 0 1.700 2.400V3z"],
+];
+
+let tracked = false;
+
 function App() {
   const video = useRef<HTMLDialogElement>(null);
   const light = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     startEngine();
+    if (!tracked) { tracked = true; initTracker(); }
     startSpark(light.current!, [...document.querySelectorAll<HTMLElement>("[data-scene]")]);
   }, []);
   const manifesto = () => { video.current!.showModal(); video.current!.querySelector("video")!.play().catch(() => {}); };
@@ -80,11 +110,19 @@ function App() {
       <header>
         <a className="brand" href="#despertar" aria-label="Zentrix"><img src="/assets/simbolo.webp" alt="" /><img src="/assets/nome.webp" alt="Zentrix" /></a>
         <nav aria-label="Principal">
-          <a href="#despertar">A Jornada</a><a href="#criacao">Soluções</a><a href="#projetos">Projetos</a><a href="#ecossistema">Ecossistema</a><a href="#planos">Planos</a><a href="/#pg-brinque">Brinque com o ZEN</a>
-        </nav>
-        <a className="btn ghost" href="/#pg-contato">Iniciar Projeto ↗</a>
+          <a href="#despertar">A Jornada</a><a href="#criacao">Soluções</a><a href="#projetos">Projetos</a><a href="#ecossistema">Ecossistema</a><a href="#planos">Planos</a></nav>
+        <a className="btn ghost game" href="/site.html#pg-brinque">🎮 Jogo<span> do ZEN</span></a>
+        <a className="btn ghost" href="/site.html#pg-contato">Iniciar<span> Projeto</span> ↗</a>
         <div className="bar" />
       </header>
+      <Clock />
+      <div className="float">
+        {SOCIAL.map(([name, url, d]) => (
+          <a key={name} className={name.toLowerCase()} href={url} aria-label={name} title={name} {...ext}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d={d} /></svg>
+          </a>
+        ))}
+      </div>
       <aside className="dots" aria-label="Capítulos">
         {["despertar", "desafio", "criacao", "vida", "projetos", "ecossistema", "planos", "seu"].map((id, k) => <a key={id} href={`#${id}`}><span>{CHAPTERS[k]}</span></a>)}
       </aside>
@@ -182,7 +220,7 @@ function App() {
           <div className="copy">
             <Title text="Até aqui, você conheceu a nossa história. Agora, queremos" hi="construir a sua." />
             <p>Vamos transformar a sua ideia em um projeto real, com tecnologia, estratégia e uma identidade única.</p>
-            <div className="actions"><a className="btn" href="/#pg-contato">Iniciar meu projeto →</a><a className="btn ghost" href={wa("Olá, Zentrix! Vim pelo site e quero saber mais.")} {...ext}>Falar no WhatsApp</a></div>
+            <div className="actions"><a className="btn" href="/site.html#pg-contato">Iniciar meu projeto →</a><a className="btn ghost" href={wa("Olá, Zentrix! Vim pelo site e quero saber mais.")} {...ext}>Falar no WhatsApp</a></div>
           </div>
           <div className="city" aria-hidden="true">{Array.from({ length: 22 }, (_, k) => <i key={k} style={{ height: `${18 + ((k * 37) % 62)}%` }} />)}</div>
           <Zen form="0,0.4" />
@@ -192,8 +230,8 @@ function App() {
 
       <footer>
         <img src="/assets/logo-transparente.webp" alt="ZENTRIX — Inteligência e Inovação Digital" loading="lazy" />
-        <nav><a href="/">Site atual</a><a href="/#pg-processo">Como funciona e dúvidas</a><a href="https://www.instagram.com/tecnologiazentrix" {...ext}>Instagram</a><a href={wa("Olá, Zentrix!")} {...ext}>WhatsApp (31) 98249-8648</a></nav>
-        <p>© 2026 ZENTRIX. Inteligência e Inovação Digital.</p>
+        <nav><a href="/site.html">Site completo</a><a href="/site.html#pg-processo">Como funciona e dúvidas</a><a href="https://www.instagram.com/tecnologiazentrix" {...ext}>Instagram</a><a href="https://www.tiktok.com/@zentrix.tecnologia" {...ext}>TikTok</a><a href={wa("Olá, Zentrix!")} {...ext}>WhatsApp (31) 98249-8648</a></nav>
+        <p className="legal">© 2026 ZENTRIX. Inteligência e Inovação Digital.</p>
       </footer>
 
       <dialog ref={video} onClose={e => e.currentTarget.querySelector("video")!.pause()} onClick={e => e.target === e.currentTarget && e.currentTarget.close()}>

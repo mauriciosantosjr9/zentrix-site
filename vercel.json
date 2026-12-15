@@ -2,6 +2,10 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/jornada", "destination": "/", "permanent": false },
+    { "source": "/jornada/", "destination": "/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -37,6 +37,17 @@ header .btn{padding:9px 18px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .zen{position:absolute;bottom:0;right:8%;height:88svh;width:auto;aspect-ratio:2/3;pointer-events:none}
 
+/* relógio, jogo e redes */
+.clock{position:fixed;top:74px;left:50%;translate:-50% 0;z-index:25;display:flex;align-items:center;gap:10px;white-space:nowrap;padding:4px 16px;border-radius:30px;border:1px solid #00e5ff66;background:#05070de6;font-size:.76rem;color:var(--muted)}
+.clock b{font:700 .95rem Sora,sans-serif;color:var(--cyan);font-variant-numeric:tabular-nums}.clock small{color:var(--muted);font-size:.68rem}
+header .btn.game{margin-left:auto}
+.float{position:fixed;right:12px;bottom:14px;z-index:28;display:flex;flex-direction:column;gap:10px}
+.float a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#0c121e;border:1px solid #00e5ff66;transition:transform .2s}
+.float a:hover{transform:scale(1.1)}.float svg{width:24px;height:24px;fill:#fff}
+.float .whatsapp{background:#25d366;border-color:#25d366}
+.stage{padding-top:112px}
+@media (max-width:860px){.stage{padding-top:112px}header .btn span{display:none}header{gap:8px}header .btn{padding:8px 12px;font-size:.8rem}.brand img{height:26px}.brand img+img{height:12px}.float{right:8px;bottom:42px;gap:8px}.float a{width:38px;height:38px}.float svg{width:20px;height:20px}.clock{font-size:.68rem;gap:7px;padding:3px 12px}}
+
 /* ZEN em pontos */
 .zen.bust{height:min(78svh,48vw);aspect-ratio:1;right:3%}
 .hero3d.bust{height:66%;aspect-ratio:1;bottom:12%;left:54%}
@@ -129,7 +140,7 @@ header .btn{padding:9px 18px}
 .spark{position:absolute;right:calc(8% + 45svh);top:calc(56svh);width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 40px 18px var(--cyan);scale:calc(var(--p)*1.6 - .4)}
 
 footer{display:flex;flex-direction:column;align-items:center;gap:18px;padding:48px 20px;border-top:1px solid var(--line);text-align:center;font-size:.85rem}
-footer img{width:220px}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px}
+footer img{width:220px}.medicao{background:none;border:0;color:var(--cyan);font:inherit;text-decoration:underline;cursor:pointer}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px}
 dialog{margin:auto;width:min(960px,92vw);background:var(--card);border:1px solid var(--cyan);border-radius:16px;padding:14px;color:var(--txt);text-align:center}
 dialog::backdrop{background:#000c}dialog video{width:100%;max-height:70svh;margin-bottom:10px}
 
@@ -181,6 +192,9 @@ dialog::backdrop{background:#000c}dialog video{width:100%;max-height:70svh;margi
 @media (max-width:860px){.beat{left:0;right:0;text-align:center;bottom:1.2svh;font-size:1rem}.s3 .beat{bottom:auto;top:calc(100svh - 11svh)}}
 
 @media (max-width:860px){.zen.bust{height:min(50svh,100vw);right:50%}.s1 .zen.bust{height:min(44svh,96vw)}.hero3d.bust{left:auto;right:-14%;bottom:0;height:62%}}
+
+.scene .stage{padding-top:112px}
+.s7.flow{padding-top:128px}
 
 .still .light,.still .beat{display:none}
 .still .intro{display:none}
