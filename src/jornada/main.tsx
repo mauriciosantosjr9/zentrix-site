@@ -2,6 +2,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { startEngine } from "./engine";
 import { startSpark } from "./spark";
+import { startBust } from "./bust";
 import "./jornada.css";
 
 const wa = (t: string) => `https://wa.me/5531982498648?text=${encodeURIComponent(t)}`;
@@ -35,7 +36,12 @@ function Title({ text, hi, as: H = "h2" }: { text: string; hi: string; as?: "h1"
   );
 }
 
-const Zen = ({ from, to }: { from: number; to: number }) => <canvas className="zen" data-zen={`${from},${to}`} width={640} height={960} aria-hidden="true" />;
+// ZEN em pontos; "form" = trecho da rolagem em que ele se forma (vazio = na abertura)
+function Zen({ form, className = "zen" }: { form?: string; className?: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => startBust(ref.current!), []);
+  return <canvas ref={ref} className={`${className} bust`} data-form={form} role="img" aria-label="ZEN, personagem da Zentrix, feito de pontos" />;
+}
 
 const PROJECTS = [
   ["morada", "Morada Lume", "Vitrine digital com catálogo, seleção de fragrâncias e carrinho.", "https://morada-lume.vercel.app/"],
@@ -91,7 +97,7 @@ function App() {
             <div className="actions"><a className="btn" href="#desafio">Começar a jornada →</a><button className="btn ghost" onClick={manifesto}>▶ Assistir manifesto</button></div>
           </div>
           <div className="halo" />
-          <Zen from={74} to={99} />
+          <Zen />
           <div className="cube" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map(k => <b key={k}><img src="/assets/simbolo.webp" alt="" /></b>)}</div>
         </Scene>
 
@@ -114,7 +120,7 @@ function App() {
           </div>
           <div className="forge">
             <div className="device" aria-hidden="true"><i className="nav" /><i className="banner" /><i className="l1" /><i className="l2" /><i className="c1" /><i className="c2" /><i className="c3" /><img src="/assets/simbolo.webp" alt="" /></div>
-            <img className="hero3d" src="/assets/jornada/zen/090.webp" alt="ZEN, personagem 3D da Zentrix" />
+            <Zen className="hero3d" form="0.55,0.75" />
             <div className="tag" aria-hidden="true"><img src="/assets/nome.webp" alt="" /><i /><i /><i /></div>
           </div>
           <ol className="steps">{["Ideia", "Site", "App Android", "Personagem 3D", "NFC"].map((s, k) => <li key={s} style={i(k)}>{s}</li>)}</ol>
@@ -126,7 +132,7 @@ function App() {
             <p>Criamos personagens interativos, avatares 3D e experiências que aproximam, encantam e tornam a sua marca inesquecível.</p>
           </div>
           <div className="portal" aria-hidden="true" />
-          <Zen from={0} to={73} />
+          <Zen form="0,0.45" />
         </Scene>
 
         <Scene n={5} id="projetos" label="Mundos que construímos" len={3}>
@@ -179,7 +185,7 @@ function App() {
             <div className="actions"><a className="btn" href="/#pg-contato">Iniciar meu projeto →</a><a className="btn ghost" href={wa("Olá, Zentrix! Vim pelo site e quero saber mais.")} {...ext}>Falar no WhatsApp</a></div>
           </div>
           <div className="city" aria-hidden="true">{Array.from({ length: 22 }, (_, k) => <i key={k} style={{ height: `${18 + ((k * 37) % 62)}%` }} />)}</div>
-          <Zen from={74} to={99} />
+          <Zen form="0,0.4" />
           <div className="spark" aria-hidden="true" />
         </Scene>
       </main>

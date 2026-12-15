@@ -74,7 +74,7 @@ export function startSpark(canvas: HTMLCanvasElement, scenes: HTMLElement[]) {
     g.clearRect(0, 0, w, h);
     g.globalCompositeOperation = "lighter";
     // as telas com muito texto ficam mais discretas
-    const dim = [.9, .5, .55, .7, .35, .7, .25, .9];
+    const dim = [.35, .5, .4, .3, .35, .7, .25, .55];
     const alpha = dim[a] * (1 - e) + dim[b] * e + burst * .2;
     for (let i = 0; i < N; i++) {
       const p = forms[a][i], q = forms[b][i], k = 1 + burst * rnd(i) * 1.8;

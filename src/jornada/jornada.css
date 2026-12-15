@@ -37,6 +37,10 @@ header .btn{padding:9px 18px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .zen{position:absolute;bottom:0;right:8%;height:88svh;width:auto;aspect-ratio:2/3;pointer-events:none}
 
+/* ZEN em pontos */
+.zen.bust{height:min(78svh,48vw);aspect-ratio:1;right:3%}
+.hero3d.bust{height:66%;aspect-ratio:1;bottom:12%;left:54%}
+
 /* 1 despertar */
 .s1 .stage{background:radial-gradient(circle at 68% 45%,#06425c 0,transparent 45%)}
 .halo{position:absolute;right:calc(8% + 2svh);top:14svh;width:56svh;height:56svh;border-radius:50%;border:2px solid var(--cyan);box-shadow:0 0 60px #00e5ff55,inset 0 0 60px #00e5ff33;scale:calc(1 + var(--p)*.5);translate:calc(var(--mx)*-18px) calc(var(--my)*-18px)}
@@ -175,6 +179,8 @@ dialog::backdrop{background:#000c}dialog video{width:100%;max-height:70svh;margi
 .s1 .copy{transform:none;opacity:calc(1 - max(0, var(--p) - .84)*6)}
 .beat{position:absolute;z-index:6;left:clamp(20px,6vw,90px);bottom:5svh;font:600 clamp(1.05rem,2.2vw,1.6rem) Sora,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 24px var(--cyan);opacity:clamp(0,calc((var(--p) - .5)*5),1);letter-spacing:calc(max(0, .9 - var(--p))*.12em);filter:blur(calc(max(0, .72 - var(--p))*30px))}
 @media (max-width:860px){.beat{left:0;right:0;text-align:center;bottom:1.2svh;font-size:1rem}.s3 .beat{bottom:auto;top:calc(100svh - 11svh)}}
+
+@media (max-width:860px){.zen.bust{height:min(50svh,100vw);right:50%}.s1 .zen.bust{height:min(44svh,96vw)}.hero3d.bust{left:auto;right:-14%;bottom:0;height:62%}}
 
 .still .light,.still .beat{display:none}
 .still .intro{display:none}
