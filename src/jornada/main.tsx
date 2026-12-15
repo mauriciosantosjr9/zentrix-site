@@ -85,7 +85,7 @@ function Clock() {
 const SOCIAL = [
   ["WhatsApp", wa("Olá, Zentrix! Vim pelo site e quero saber mais."), "M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm-3.2 4.8c.2 0 .4 0 .6.4l.8 2c.1.2 0 .4-.1.5l-.5.6c.7 1.4 1.8 2.4 3.3 3.1l.6-.7c.2-.2.4-.2.6-.1l1.9.9c.2.1.3.3.2.6-.2 1-1.2 1.7-2.1 1.7-3 0-7-3.8-7-6.700 0-1.200.9-2.300 1.700-2.300z"],
   ["Instagram", "https://www.instagram.com/tecnologiazentrix", "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.2-2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"],
-  ["TikTok", "https://www.tiktok.com/@zentrix.tecnologia", "M14 3c.3 2.4 1.9 4.1 4.500 4.300v3c-1.700 0-3.200-.5-4.500-1.500v6.200a5.500 5.500 0 1 1-5.500-5.500h.8v3.100a2.500 2.500 0 1 0 1.700 2.400V3z"],
+  ["TikTok", "https://www.tiktok.com/@zentrix.tec", "M14 3c.3 2.4 1.9 4.1 4.500 4.300v3c-1.700 0-3.200-.5-4.500-1.500v6.200a5.500 5.500 0 1 1-5.500-5.500h.8v3.100a2.500 2.500 0 1 0 1.700 2.400V3z"],
 ];
 
 let tracked = false;
@@ -230,7 +230,7 @@ function App() {
 
       <footer>
         <img src="/assets/logo-transparente.webp" alt="ZENTRIX — Inteligência e Inovação Digital" loading="lazy" />
-        <nav><a href="/site.html">Site completo</a><a href="/site.html#pg-processo">Como funciona e dúvidas</a><a href="https://www.instagram.com/tecnologiazentrix" {...ext}>Instagram</a><a href="https://www.tiktok.com/@zentrix.tecnologia" {...ext}>TikTok</a><a href={wa("Olá, Zentrix!")} {...ext}>WhatsApp (31) 98249-8648</a></nav>
+        <nav><a href="/site.html">Site completo</a><a href="/site.html#pg-processo">Como funciona e dúvidas</a><a href="https://www.instagram.com/tecnologiazentrix" {...ext}>Instagram</a><a href="https://www.tiktok.com/@zentrix.tec" {...ext}>TikTok</a><a href={wa("Olá, Zentrix!")} {...ext}>WhatsApp (31) 98249-8648</a></nav>
         <p className="legal">© 2026 ZENTRIX. Inteligência e Inovação Digital.</p>
       </footer>
 
